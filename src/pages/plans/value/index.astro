@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../../components/DeepGuideSection.astro';
+import plans from '../../../data/plans.json';
+import { computeUnitPricePerGb } from '../../../lib/calculators/plans';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '套餐价格数据库', path: '/plans/' },
+  { name: '性价比同口径分析', path: '/plans/value/' },
+];
+
+const monthlyTop = plans
+  .filter((p) => p.sourceStatus !== 'historical' && p.billingCycle === 'monthly' && p.trafficScope === 'monthly_reset')
+  .map((p) => ({ ...p, unit: computeUnitPricePerGb(p) }))
+  .filter((p) => p.unit !== null)
+  .sort((a, b) => (a.unit ?? 99) - (b.unit ?? 99))
+  .slice(0, 15);
+
+const onetimeTop = plans
+  .filter((p) => p.sourceStatus !== 'historical' && p.billingCycle === 'onetime' && p.trafficScope === 'onetime_total')
+  .map((p) => ({ ...p, unit: computeUnitPricePerGb(p) }))
+  .filter((p) => p.unit !== null)
+  .sort((a, b) => (a.unit ?? 99) - (b.unit ?? 99))
+  .slice(0, 15);
+---
+
+<BaseLayout
+  title="高性价比机场套餐分析：按月付与一次性分口径单价对比｜机场代理"
+  description="不把年付折算与月付混排，严格按相同周期核算名义每 GB 成本与首次现金门槛，附光速云等主流品牌客观对照。"
+  pathname="/plans/value/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>机场套餐性价比同口径分析（元 / GB）</h1>
+      <p>名义单位成本仅反映“资料标称首付 ÷ 标称流量”，不含节点倍率消耗、晚高峰波动或实际可用率；请结合首次现金风险与客户端兼容性综合评估。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">直接结论（Answer-First）</div>
+      <p style="margin:0;">
+        评估机场套餐是否划算，必须把<strong>月付每月重置</strong>、<strong>年付每月重置</strong>与<strong>一次性总量包</strong>拆开比较：低单价若建立在年付预付或极高流量配额上，实际用不完反而拉高真实每 GB 成本；而一次性流量包虽单价偏高，却避免了月底清零浪费。
+      </p>
+    </div>
+
+    <section class="card">
+      <h2>一、月付档位名义单价参考（按元/GB 升序，前 15 档）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>首次实付</th>
+              <th>每月流量</th>
+              <th>名义单价 (元/GB)</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {monthlyTop.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.planName}</td>
+                <td>¥{p.firstPayment}</td>
+                <td>{p.rawTraffic}</td>
+                <td><strong>¥{p.unit?.toFixed(3)} / GB</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>二、一次性流量包名义单价参考（按元/GB 升序，前 15 档）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>首次实付</th>
+              <th>一次性总流量</th>
+              <th>名义单价 (元/GB)</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {onetimeTop.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.planName}</td>
+                <td>¥{p.firstPayment}</td>
+                <td>{p.rawTraffic}</td>
+                <td><strong>¥{p.unit?.toFixed(3)} / GB</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <DeepGuideSection entryId="plans-value" headingId="plans-value-handbook" />
+  </div>
+</BaseLayout>

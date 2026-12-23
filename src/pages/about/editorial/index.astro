@@ -1,0 +1,37 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="编辑方法与事实证据分级规范｜机场代理"
+  h1="编辑方法与事实证据分级规范"
+  description="公开机场代理的 8 级事实状态标注、数据复算标准、冲突保留原则及人工审核发布机制。"
+  answerFirst="本站所有品牌价格、客户端平台、历史测速与知识库条目均明确区分 8 类事实状态（用户提供、服务商描述、历史记录、存在差异、未知、未实测、已核实、实测记录），不静默覆盖冲突、不以 0 填补未知项，且 AI 自检绝不替代人工审核发布。"
+  pathname="/about/editorial/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '关于本站', path: '/about/' },
+    { name: '编辑方法', path: '/about/editorial/' },
+  ]}
+  categoryLabel="治理规范"
+  relatedLinks={[
+    { label: '性能研究方法论', href: '/research/methodology/' },
+    { label: '商业披露说明', href: '/about/disclosure/' },
+  ]}
+>
+  <h2>一、八类事实状态定义</h2>
+  <ul>
+    <li><code>user_supplied</code>：由用户提供或授权文档记载的资料，尚未独立实测或实时复核。</li>
+    <li><code>vendor_reported</code>：服务商官方宣传口径（如标称带宽、解锁清单），不等同本站实测。</li>
+    <li><code>historical</code>：带有历史日期标注的过往记录（如 2026-10-19 测速、历史归档品牌）。</li>
+    <li><code>conflict</code>：不同资料之间存在数值或口径差异，并列保留并附修订注记，绝不静默覆盖。</li>
+    <li><code>unknown</code> / <code>null</code>：原始资料缺失字段，一律保留空值，绝不补 0 或臆测均值。</li>
+    <li><code>not_tested</code>：尚未在本站受控环境完成实机安装或订阅导入测试。</li>
+    <li><code>verified</code> / <code>measured</code>：仅在具备可追溯原始证据与人工复核后方可标注。</li>
+  </ul>
+
+  <h2>二、人工审核与索引边界</h2>
+  <p>
+    任何页面只有在完成事实核对、技术检查并获得明确人工审核批准后，才具备进入正式公开构建的资格；正式公开索引开关须由站长另行授权，本地预览版本强制输出 <code>noindex, nofollow</code>。
+  </p>
+</ArticleLayout>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '网络技术与协议线路', path: '/network/' },
+];
+---
+
+<BaseLayout
+  title="机场线路与代理协议技术百科：IEPL、IPLC、BGP、VLESS、Hysteria 2｜机场代理"
+  description="厘清机场常见网络线路（IEPL、IPLC、BGP 中转、直连）与传输协议（VLESS、Trojan、Shadowsocks、Hysteria 2）的定义、适用条件与证据边界。"
+  pathname="/network/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>网络技术百科：线路架构与代理协议</h1>
+      <p>
+        读懂服务商参数表中的网络术语，区分「技术定义」「品牌宣传描述」与「可验证性能证据」，避免仅凭单一缩写做消费决策。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="grid-2" style="margin-bottom:24px;">
+      <a href="/network/routes/" class="card" style="color:var(--color-text);">
+        <span class="badge badge-brand" style="margin-bottom:10px;">线路架构</span>
+        <h2>IEPL、IPLC、BGP 中转与直连的区别</h2>
+        <p class="muted">解析跨境专线、BGP 入口调度与普通公网直连的原理、成本差异及为何线路名称不等于绝对低延迟。</p>
+        <span style="color:var(--color-brand);font-weight:600;">进入线路专题 →</span>
+      </a>
+      <a href="/network/protocols/" class="card" style="color:var(--color-text);">
+        <span class="badge badge-brand" style="margin-bottom:10px;">传输协议</span>
+        <h2>VLESS、Trojan、Shadowsocks 与 Hysteria 2</h2>
+        <p class="muted">对比主流代理协议在加密方式、UDP 拥塞控制与客户端内核支持上的条件与局限。</p>
+        <span style="color:var(--color-brand);font-weight:600;">进入协议专题 →</span>
+      </a>
+    </div>
+
+    <div class="card prose">
+      <h2>延迟（ms）与下载速度（Mbps）的关系</h2>
+      <p>
+        很多用户误以为“延迟越低下载一定越快”。实际上，延迟主要决定首包响应与交互流畅度（如网页打开、SSH、语音通话），受物理光缆距离影响显著；而下载吞吐同时受带宽上限、晚高峰拥塞、TCP/QUIC 拥塞控制算法与节点并发负载制约。结合本站 <a href="/research/region-comparison/">16 家品牌 80 条五地区历史记录</a>可见，台湾相对香港延迟仅增加 15ms，但下载比例中位数已降至 21.80%，而新加坡延迟增加 19ms 却保持 81.45%，说明节点出口带宽与调度策略对下载速率的影响同样关键。
+      </p>
+    </div>
+
+    <DeepGuideSection entryId="network-hub" headingId="network-hub-handbook" />
+  </div>
+</BaseLayout>

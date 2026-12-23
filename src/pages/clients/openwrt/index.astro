@@ -1,0 +1,18 @@
+---
+import PlatformClientsPage from '../../../components/PlatformClientsPage.astro';
+---
+<PlatformClientsPage
+  platformId="openwrt"
+  platformName="OpenWrt / 软路由"
+  title="OpenWrt 与软路由代理客户端大全：OpenClash、PassWall2、Nikki、HomeProxy｜机场代理"
+  h1="OpenWrt 与软路由客户端指南：固件内核、依赖与插件选型"
+  description="对比 OpenClash、PassWall2、Nikki 与 HomeProxy 四大 OpenWrt 路由插件，明确固件版本、nftables/iptables 防火墙差异与第三方订阅前置条件。"
+  answerFirst="OpenWrt 软路由常见方案分为四大插件：OpenClash 与 Nikki 基于 Mihomo（适配 Clash YAML 订阅），PassWall2 支持 Xray/sing-box，HomeProxy 面向 ImmortalWrt/OpenWrt 原生 sing-box 架构。部署前必须确认路由器架构、可用闪存/内存以及机场套餐是否允许开放第三方订阅。"
+  archGuide="不同 OpenWrt 固件（官方 OpenWrt 23.05/24.10 vs ImmortalWrt vs 厂商定制固件）在防火墙架构（fw4/nftables vs 旧版 fw3/iptables）、内核模块（kmod-nft-tproxy 等）及 CPU 架构（x86_64 / aarch64 / mips）上差异显著，插件不可跨架构混装。"
+  channelPolicy="仅从各插件官方 GitHub 仓库或对应开源固件源安装 ipk/apk 包，切勿刷入来历不明的预装闭源“魔改固件”。操作路由器前务必先导出原厂配置备份。"
+  checklist={[
+    '核对 OpenWrt 版本、防火墙类型（fw4 nftables / fw3 iptables）与剩余闪存空间。',
+    '确认机场套餐支持标准第三方订阅（品牌专属闭源客户端无法安装于 OpenWrt）。',
+    '低性能 ARM/MIPS 路由器开启高加密或复杂分流规则可能出现 CPU 瓶颈，影响实得吞吐。',
+  ]}
+/>

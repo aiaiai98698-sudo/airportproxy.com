@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场代理 AirportProxy — 先弄清接入条件，再选择适合的机场">
+  <rect width="1200" height="630" fill="#14243E"/>
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#182B49" stroke="#2A446E" stroke-width="2"/>
+  <rect x="108" y="112" width="60" height="60" rx="14" fill="#2258D2"/>
+  <path d="M122 156 L133 139 L144 147 L154 130" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="156" r="4.8" fill="#FFFFFF"/>
+  <circle cx="154" cy="130" r="4.8" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="1.8"/>
+  <text x="188" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">机场代理</text>
+  <text x="188" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="16" font-weight="600" letter-spacing="0.08em" fill="#93C5FD">AIRPORTPROXY.COM</text>
+  <text x="108" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="56" font-weight="800" fill="#FFFFFF">机场代理，先弄清接入条件</text>
+  <text x="108" y="340" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" fill="#CBD5E1">设备与客户端 · 订阅格式兼容性 · 34家品牌与套餐 · 地区历史性能研究</text>
+  <rect x="108" y="408" width="230" height="56" rx="12" fill="#2258D2"/>
+  <text x="148" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">代理接入检查</text>
+  <rect x="360" y="408" width="280" height="56" rx="12" fill="#187A78"/>
+  <text x="396" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">同品牌地区性能研究</text>
+  <text x="108" y="520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" fill="#94A3B8">仅基于真实授权资料与可复算口径 · 站长纠错 TG @XXFF555333</text>
+</svg>

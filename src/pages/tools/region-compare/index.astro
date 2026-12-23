@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import brands from '../../../data/brands.json';
+import study from '../../../data/study-region.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策工具', path: '/tools/' },
+  { name: '地区性能比较工具', path: '/tools/region-compare/' },
+];
+
+const regions = study.regionsOrder;
+---
+
+<BaseLayout
+  title="同品牌地区性能比较工具：下载比例、延迟差与双地区门槛复算｜机场代理"
+  description="选择品牌、基准地区与对照地区，实时计算历史下载速度差、下载比例、延迟差与双地区门槛达标状态，支持一键交换基准地区。"
+  pathname="/tools/region-compare/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>同品牌地区性能比较工具</h1>
+      <p>
+        基于 2026-10-19 非晚高峰 80 条历史文字记录进行精确复算；无记录品牌明确显示“无数据”，绝不输出由历史资料推断的实时可用性。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="card" style="margin-bottom:24px;">
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="form-group">
+          <label class="form-label" for="rc-brand">选择品牌（含无记录品牌边界测试）</label>
+          <select id="rc-brand">
+            {brands.map((b) => (
+              <option value={b.brandId} selected={b.brandId === 'guangsuyun'}>
+                {b.name}{b.hasHistoricalSpeed ? '（有5区记录）' : '（无2026-10-19记录）'}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rc-base">基准地区</label>
+          <select id="rc-base">
+            {regions.map((r) => <option value={r} selected={r === '香港'}>{r}</option>)}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rc-target">对照地区</label>
+          <select id="rc-target">
+            {regions.map((r) => <option value={r} selected={r === '新加坡'}>{r}</option>)}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rc-threshold">双地区下载门槛（Mbps）</label>
+          <input type="number" id="rc-threshold" min="0" max="100000" step="10" value="300" />
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="rc-swap" class="btn btn-secondary btn-sm">交换基准与对照地区 ⇄</button>
+        <button type="button" id="rc-reset" class="btn btn-outline btn-sm">重置默认（光速云 · 香港 vs 新加坡）</button>
+      </div>
+    </div>
+
+    <div id="rc-output" aria-live="polite"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import performanceData from '../../../data/performance-lite.json';
+  import { compareRegions } from '../../../lib/calculators/region';
+
+  const brandEl = document.getElementById('rc-brand') as HTMLSelectElement;
+  const baseEl = document.getElementById('rc-base') as HTMLSelectElement;
+  const targetEl = document.getElementById('rc-target') as HTMLSelectElement;
+  const thEl = document.getElementById('rc-threshold') as HTMLInputElement;
+  const outEl = document.getElementById('rc-output')!;
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('brand') && [...brandEl.options].some((o) => o.value === params.get('brand'))) {
+    brandEl.value = params.get('brand')!;
+  }
+
+  function render() {
+    const res = compareRegions(
+      performanceData,
+      brandEl.value,
+      baseEl.value,
+      targetEl.value,
+      Number(thEl.value)
+    );
+
+    if (res.status !== 'ok') {
+      outEl.innerHTML = `<div class="notice ${res.status === 'invalid_input' ? 'notice-danger' : 'notice-warn'}">
+        <strong>${res.status === 'no_data' ? '无数据' : '输入错误'}：</strong>${res.errorMessage}<br><small>${res.caveat}</small>
+      </div>`;
+      return;
+    }
+
+    const diffSign = (res.downloadDiffMbps ?? 0) > 0 ? '+' : '';
+    const latSign = (res.latencyDiffMs ?? 0) > 0 ? '+' : '';
+
+    outEl.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <h2 style="margin:0;">${res.brandName}：${res.targetRegion} 相对 ${res.baseRegion} 对照结果</h2>
+          <span class="badge ${res.meetsThreshold ? 'badge-ok' : 'badge-warn'}">
+            双地区 ≥${res.thresholdMbps}Mbps：${res.meetsThreshold ? '同时达到（历史样本）' : '未同时达到（历史样本）'}
+          </span>
+        </div>
+        <div class="grid-4 tabular-nums" style="margin-bottom:16px;">
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">下载速度比例</div>
+            <div style="font-size:26px;font-weight:800;color:var(--color-brand);">${res.downloadRatioPct !== null ? `${res.downloadRatioPct.toFixed(2)}%` : '不计算'}</div>
+            <div class="muted" style="font-size:12px;">${res.targetRecord?.downloadMbps} ÷ ${res.baseRecord?.downloadMbps} × 100%</div>
+          </div>
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">下载速度差值</div>
+            <div style="font-size:26px;font-weight:800;">${diffSign}${res.downloadDiffMbps} Mbps</div>
+            <div class="muted" style="font-size:12px;">${res.targetRegion} − ${res.baseRegion}</div>
+          </div>
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">相对延迟差</div>
+            <div style="font-size:26px;font-weight:800;">${latSign}${res.latencyDiffMs} ms</div>
+            <div class="muted" style="font-size:12px;">${res.targetRecord?.latencyMs}ms − ${res.baseRecord?.latencyMs}ms</div>
+          </div>
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">双地区较低值 min(A,B)</div>
+            <div style="font-size:26px;font-weight:800;">${res.minDualDownloadMbps} Mbps</div>
+            <div class="muted" style="font-size:12px;">门槛：${res.thresholdMbps} Mbps</div>
+          </div>
+        </div>
+        <div class="notice notice-warn">
+          <strong>样本口径与限制：</strong>日期 ${res.observedAt}（${res.timeWindow}），${res.caveat}
+        </div>
+      </div>`;
+  }
+
+  [brandEl, baseEl, targetEl].forEach((el) => el.addEventListener('change', render));
+  thEl.addEventListener('input', render);
+
+  document.getElementById('rc-swap')?.addEventListener('click', () => {
+    const tmp = baseEl.value;
+    baseEl.value = targetEl.value;
+    targetEl.value = tmp;
+    render();
+  });
+
+  document.getElementById('rc-reset')?.addEventListener('click', () => {
+    brandEl.value = 'guangsuyun';
+    baseEl.value = '香港';
+    targetEl.value = '新加坡';
+    thEl.value = '300';
+    render();
+  });
+
+  render();
+</script>

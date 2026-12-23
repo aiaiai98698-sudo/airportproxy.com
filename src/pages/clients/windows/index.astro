@@ -1,0 +1,19 @@
+---
+import PlatformClientsPage from '../../../components/PlatformClientsPage.astro';
+---
+<PlatformClientsPage
+  platformId="windows"
+  platformName="Windows"
+  title="Windows 代理客户端大全：Clash Verge Rev、v2rayN、FlClash 对比｜机场代理"
+  h1="Windows 代理客户端指南：桌面软件、内核与架构选择"
+  description="汇总适用于 Windows 10/11 的主流代理客户端档案，涵盖 Clash Verge Rev、v2rayN、FlClash、Hiddify、Karing 等，明晰 x64/arm64 架构与系统代理/TUN 边界。"
+  answerFirst="Windows 平台主流第三方代理客户端主要分为 Mihomo 家族（Clash Verge Rev、FlClash、Clash Nyanpasu、Clash Party）、Xray/多内核工具（v2rayN）以及 sing-box 家族（Hiddify、Karing）。安装前先核对系统为 x64 还是 ARM64，再确认机场套餐下发的订阅格式（Clash YAML 或节点 URI）。"
+  archGuide="Windows 10/11 绝大多数 PC 为 x64 (amd64)，Surface 等骁龙笔记本为 arm64。同时注意是否需要以管理员权限安装服务模式以启用 TUN 虚拟网卡，避免与杀毒软件或企业 VPN 冲突。"
+  channelPolicy="请仅从 GitHub 官方 Release 页面或开发者指定官网获取安装包，并核对 SHA-256 校验值；切勿下载搜索引擎广告中的第三方打包版或关闭系统 Defender 安全防护。"
+  checklist={[
+    '确认本机 Windows 版本（建议 Windows 10 21H2+ 或 Windows 11）与 CPU 架构（x64 / arm64）。',
+    '先确认所购机场套餐提供 Clash YAML 还是 V2Ray URI，再决定使用 Clash Verge Rev 还是 v2rayN。',
+    '同时运行浏览器代理扩展（如 SwitchyOmega）或公司 VPN 时，关闭冲突的系统代理设置以免回环。',
+    '如遇到 TUN 模式无法启动，检查系统服务权限而非盲目禁用防火墙。',
+  ]}
+/>

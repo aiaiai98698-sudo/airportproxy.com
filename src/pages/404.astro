@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 页面未找到｜机场代理（airportproxy.com）"
+  description="您访问的页面不存在或已迁移。请返回首页、查看 HTML 网站地图或使用全站搜索定位目标档案。"
+  pathname="/404.html"
+  forceNoindex={true}
+>
+  <section class="container section" style="text-align:center;max-width:720px;">
+    <span class="badge badge-warn" style="margin-bottom:12px;">HTTP 404 · 页面不存在</span>
+    <h1 style="margin-bottom:12px;">未找到您访问的页面</h1>
+    <p class="muted" style="font-size:16px;margin-bottom:24px;">
+      请核对 URL 路径是否拼写正确。本站对不存在的路径返回真实 404 状态页，不采用强制跳转首页的软 404 策略。
+    </p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">返回机场代理首页</a>
+      <a href="/tools/access-check/" class="btn btn-secondary">打开接入兼容性检查器</a>
+      <a href="/search/" class="btn btn-outline">使用全站搜索</a>
+      <a href="/sitemap/" class="btn btn-outline">查看 HTML 网站地图</a>
+    </div>
+  </section>
+</BaseLayout>

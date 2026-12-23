@@ -1,0 +1,784 @@
+{
+  "studyId": "study-region-comparison-2026-10-19",
+  "title": "同一机场，不同地区的下载性能差多少？",
+  "observedAt": "2026-10-19",
+  "timeWindow": "非晚高峰",
+  "sourceNote": "用户提供的推广机场品牌清单 V2.2 各品牌 2026-10-19 非晚高峰历史文字测速资料",
+  "baseRegion": "香港",
+  "brandCount": 16,
+  "recordCount": 80,
+  "regionsOrder": [
+    "香港",
+    "台湾",
+    "新加坡",
+    "日本",
+    "美国"
+  ],
+  "regionStats": [
+    {
+      "region": "香港",
+      "sampleCount": 16,
+      "medianRatioVsHkPct": 100,
+      "medianLatencyDeltaVsHkMs": 0,
+      "medianDownloadMbps": 506.5,
+      "medianLatencyMs": 24.5,
+      "minDownloadMbps": 429,
+      "maxDownloadMbps": 548
+    },
+    {
+      "region": "台湾",
+      "sampleCount": 16,
+      "medianRatioVsHkPct": 21.8,
+      "medianLatencyDeltaVsHkMs": 15,
+      "medianDownloadMbps": 112,
+      "medianLatencyMs": 40,
+      "minDownloadMbps": 100,
+      "maxDownloadMbps": 135
+    },
+    {
+      "region": "新加坡",
+      "sampleCount": 16,
+      "medianRatioVsHkPct": 81.45,
+      "medianLatencyDeltaVsHkMs": 19,
+      "medianDownloadMbps": 410,
+      "medianLatencyMs": 44,
+      "minDownloadMbps": 287,
+      "maxDownloadMbps": 445
+    },
+    {
+      "region": "日本",
+      "sampleCount": 16,
+      "medianRatioVsHkPct": 27.09,
+      "medianLatencyDeltaVsHkMs": 30.5,
+      "medianDownloadMbps": 137.5,
+      "medianLatencyMs": 55.5,
+      "minDownloadMbps": 105,
+      "maxDownloadMbps": 150
+    },
+    {
+      "region": "美国",
+      "sampleCount": 16,
+      "medianRatioVsHkPct": 3.51,
+      "medianLatencyDeltaVsHkMs": 121.5,
+      "medianDownloadMbps": 18,
+      "medianLatencyMs": 144,
+      "minDownloadMbps": 12,
+      "maxDownloadMbps": 30
+    }
+  ],
+  "dualRegion300Mbps": [
+    {
+      "regionA": "香港",
+      "regionB": "新加坡",
+      "thresholdMbps": 300,
+      "passingCount": 15,
+      "totalBrands": 16,
+      "passingBrandIds": [
+        "guangsuyun",
+        "twilight",
+        "flycat",
+        "breezenet",
+        "xingdaomeng",
+        "u1s1",
+        "weitu",
+        "ermaoyun",
+        "worryfree",
+        "firefly",
+        "civetnet",
+        "yifanyun",
+        "sogoyun",
+        "flashleap",
+        "globalcloud"
+      ]
+    },
+    {
+      "regionA": "香港",
+      "regionB": "日本",
+      "thresholdMbps": 300,
+      "passingCount": 0,
+      "totalBrands": 16,
+      "passingBrandIds": []
+    },
+    {
+      "regionA": "香港",
+      "regionB": "台湾",
+      "thresholdMbps": 300,
+      "passingCount": 0,
+      "totalBrands": 16,
+      "passingBrandIds": []
+    },
+    {
+      "regionA": "香港",
+      "regionB": "美国",
+      "thresholdMbps": 300,
+      "passingCount": 0,
+      "totalBrands": 16,
+      "passingBrandIds": []
+    }
+  ],
+  "brandMatrix": [
+    {
+      "brandId": "guangsuyun",
+      "brandName": "光速云",
+      "displayOrder": 1,
+      "regions": {
+        "香港": {
+          "latencyMs": 22,
+          "downloadMbps": 529
+        },
+        "台湾": {
+          "latencyMs": 41,
+          "downloadMbps": 114
+        },
+        "新加坡": {
+          "latencyMs": 46,
+          "downloadMbps": 387
+        },
+        "日本": {
+          "latencyMs": 57,
+          "downloadMbps": 135
+        },
+        "美国": {
+          "latencyMs": 143,
+          "downloadMbps": 18
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 21.550094517958414,
+        "新加坡": 73.15689981096408,
+        "日本": 25.51984877126654,
+        "美国": 3.402646502835539
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 19,
+        "新加坡": 24,
+        "日本": 35,
+        "美国": 121
+      }
+    },
+    {
+      "brandId": "twilight",
+      "brandName": "暮光加速",
+      "displayOrder": 2,
+      "regions": {
+        "香港": {
+          "latencyMs": 26,
+          "downloadMbps": 509
+        },
+        "台湾": {
+          "latencyMs": 40,
+          "downloadMbps": 107
+        },
+        "新加坡": {
+          "latencyMs": 43,
+          "downloadMbps": 419
+        },
+        "日本": {
+          "latencyMs": 53,
+          "downloadMbps": 150
+        },
+        "美国": {
+          "latencyMs": 160,
+          "downloadMbps": 19
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 21.021611001964637,
+        "新加坡": 82.31827111984283,
+        "日本": 29.469548133595286,
+        "美国": 3.732809430255403
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 14,
+        "新加坡": 17,
+        "日本": 27,
+        "美国": 134
+      }
+    },
+    {
+      "brandId": "flycat",
+      "brandName": "飞猫云",
+      "displayOrder": 3,
+      "regions": {
+        "香港": {
+          "latencyMs": 21,
+          "downloadMbps": 526
+        },
+        "台湾": {
+          "latencyMs": 41,
+          "downloadMbps": 116
+        },
+        "新加坡": {
+          "latencyMs": 45,
+          "downloadMbps": 413
+        },
+        "日本": {
+          "latencyMs": 54,
+          "downloadMbps": 138
+        },
+        "美国": {
+          "latencyMs": 178,
+          "downloadMbps": 14
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 22.0532319391635,
+        "新加坡": 78.51711026615969,
+        "日本": 26.23574144486692,
+        "美国": 2.6615969581749046
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 20,
+        "新加坡": 24,
+        "日本": 33,
+        "美国": 157
+      }
+    },
+    {
+      "brandId": "breezenet",
+      "brandName": "微风网络",
+      "displayOrder": 4,
+      "regions": {
+        "香港": {
+          "latencyMs": 25,
+          "downloadMbps": 546
+        },
+        "台湾": {
+          "latencyMs": 40,
+          "downloadMbps": 115
+        },
+        "新加坡": {
+          "latencyMs": 43,
+          "downloadMbps": 384
+        },
+        "日本": {
+          "latencyMs": 54,
+          "downloadMbps": 131
+        },
+        "美国": {
+          "latencyMs": 167,
+          "downloadMbps": 17
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 21.062271062271062,
+        "新加坡": 70.32967032967034,
+        "日本": 23.992673992673993,
+        "美国": 3.1135531135531136
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 15,
+        "新加坡": 18,
+        "日本": 29,
+        "美国": 142
+      }
+    },
+    {
+      "brandId": "xingdaomeng",
+      "brandName": "星岛梦",
+      "displayOrder": 6,
+      "regions": {
+        "香港": {
+          "latencyMs": 27,
+          "downloadMbps": 504
+        },
+        "台湾": {
+          "latencyMs": 41,
+          "downloadMbps": 103
+        },
+        "新加坡": {
+          "latencyMs": 44,
+          "downloadMbps": 411
+        },
+        "日本": {
+          "latencyMs": 57,
+          "downloadMbps": 136
+        },
+        "美国": {
+          "latencyMs": 177,
+          "downloadMbps": 18
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 20.436507936507937,
+        "新加坡": 81.54761904761905,
+        "日本": 26.984126984126984,
+        "美国": 3.571428571428571
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 14,
+        "新加坡": 17,
+        "日本": 30,
+        "美国": 150
+      }
+    },
+    {
+      "brandId": "u1s1",
+      "brandName": "U1S1",
+      "displayOrder": 10,
+      "regions": {
+        "香港": {
+          "latencyMs": 24,
+          "downloadMbps": 538
+        },
+        "台湾": {
+          "latencyMs": 39,
+          "downloadMbps": 107
+        },
+        "新加坡": {
+          "latencyMs": 46,
+          "downloadMbps": 414
+        },
+        "日本": {
+          "latencyMs": 57,
+          "downloadMbps": 133
+        },
+        "美国": {
+          "latencyMs": 134,
+          "downloadMbps": 20
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 19.888475836431226,
+        "新加坡": 76.95167286245353,
+        "日本": 24.721189591078065,
+        "美国": 3.717472118959108
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 15,
+        "新加坡": 22,
+        "日本": 33,
+        "美国": 110
+      }
+    },
+    {
+      "brandId": "weitu",
+      "brandName": "唯兔云",
+      "displayOrder": 11,
+      "regions": {
+        "香港": {
+          "latencyMs": 27,
+          "downloadMbps": 500
+        },
+        "台湾": {
+          "latencyMs": 37,
+          "downloadMbps": 100
+        },
+        "新加坡": {
+          "latencyMs": 44,
+          "downloadMbps": 414
+        },
+        "日本": {
+          "latencyMs": 56,
+          "downloadMbps": 147
+        },
+        "美国": {
+          "latencyMs": 179,
+          "downloadMbps": 17
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 20,
+        "新加坡": 82.8,
+        "日本": 29.4,
+        "美国": 3.4000000000000004
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 10,
+        "新加坡": 17,
+        "日本": 29,
+        "美国": 152
+      }
+    },
+    {
+      "brandId": "ermaoyun",
+      "brandName": "二猫云",
+      "displayOrder": 14,
+      "regions": {
+        "香港": {
+          "latencyMs": 22,
+          "downloadMbps": 481
+        },
+        "台湾": {
+          "latencyMs": 41,
+          "downloadMbps": 118
+        },
+        "新加坡": {
+          "latencyMs": 46,
+          "downloadMbps": 407
+        },
+        "日本": {
+          "latencyMs": 53,
+          "downloadMbps": 143
+        },
+        "美国": {
+          "latencyMs": 134,
+          "downloadMbps": 17
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 24.532224532224532,
+        "新加坡": 84.61538461538461,
+        "日本": 29.72972972972973,
+        "美国": 3.5343035343035343
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 19,
+        "新加坡": 24,
+        "日本": 31,
+        "美国": 112
+      }
+    },
+    {
+      "brandId": "xiaoming-cloud",
+      "brandName": "小明 Cloud",
+      "displayOrder": 16,
+      "regions": {
+        "香港": {
+          "latencyMs": 25,
+          "downloadMbps": 429
+        },
+        "台湾": {
+          "latencyMs": 31,
+          "downloadMbps": 104
+        },
+        "新加坡": {
+          "latencyMs": 36,
+          "downloadMbps": 287
+        },
+        "日本": {
+          "latencyMs": 67,
+          "downloadMbps": 105
+        },
+        "美国": {
+          "latencyMs": 123,
+          "downloadMbps": 12
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 24.242424242424242,
+        "新加坡": 66.8997668997669,
+        "日本": 24.475524475524477,
+        "美国": 2.797202797202797
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 6,
+        "新加坡": 11,
+        "日本": 42,
+        "美国": 98
+      }
+    },
+    {
+      "brandId": "worryfree",
+      "brandName": "无忧链接",
+      "displayOrder": 17,
+      "regions": {
+        "香港": {
+          "latencyMs": 23,
+          "downloadMbps": 531
+        },
+        "台湾": {
+          "latencyMs": 41,
+          "downloadMbps": 107
+        },
+        "新加坡": {
+          "latencyMs": 42,
+          "downloadMbps": 418
+        },
+        "日本": {
+          "latencyMs": 55,
+          "downloadMbps": 147
+        },
+        "美国": {
+          "latencyMs": 145,
+          "downloadMbps": 17
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 20.15065913370998,
+        "新加坡": 78.71939736346516,
+        "日本": 27.683615819209038,
+        "美国": 3.2015065913371
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 18,
+        "新加坡": 19,
+        "日本": 32,
+        "美国": 122
+      }
+    },
+    {
+      "brandId": "firefly",
+      "brandName": "Firefly",
+      "displayOrder": 18,
+      "regions": {
+        "香港": {
+          "latencyMs": 27,
+          "downloadMbps": 547
+        },
+        "台湾": {
+          "latencyMs": 39,
+          "downloadMbps": 135
+        },
+        "新加坡": {
+          "latencyMs": 42,
+          "downloadMbps": 445
+        },
+        "日本": {
+          "latencyMs": 57,
+          "downloadMbps": 147
+        },
+        "美国": {
+          "latencyMs": 143,
+          "downloadMbps": 30
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 24.680073126142595,
+        "新加坡": 81.35283363802559,
+        "日本": 26.87385740402194,
+        "美国": 5.484460694698354
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 12,
+        "新加坡": 15,
+        "日本": 30,
+        "美国": 116
+      }
+    },
+    {
+      "brandId": "civetnet",
+      "brandName": "灵猫网络",
+      "displayOrder": 20,
+      "regions": {
+        "香港": {
+          "latencyMs": 22,
+          "downloadMbps": 492
+        },
+        "台湾": {
+          "latencyMs": 40,
+          "downloadMbps": 109
+        },
+        "新加坡": {
+          "latencyMs": 46,
+          "downloadMbps": 409
+        },
+        "日本": {
+          "latencyMs": 57,
+          "downloadMbps": 147
+        },
+        "美国": {
+          "latencyMs": 164,
+          "downloadMbps": 19
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 22.15447154471545,
+        "新加坡": 83.130081300813,
+        "日本": 29.878048780487802,
+        "美国": 3.861788617886179
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 18,
+        "新加坡": 24,
+        "日本": 35,
+        "美国": 142
+      }
+    },
+    {
+      "brandId": "yifanyun",
+      "brandName": "一翻云",
+      "displayOrder": 21,
+      "regions": {
+        "香港": {
+          "latencyMs": 23,
+          "downloadMbps": 477
+        },
+        "台湾": {
+          "latencyMs": 40,
+          "downloadMbps": 117
+        },
+        "新加坡": {
+          "latencyMs": 42,
+          "downloadMbps": 390
+        },
+        "日本": {
+          "latencyMs": 53,
+          "downloadMbps": 136
+        },
+        "美国": {
+          "latencyMs": 180,
+          "downloadMbps": 20
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 24.528301886792452,
+        "新加坡": 81.76100628930818,
+        "日本": 28.511530398322847,
+        "美国": 4.1928721174004195
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 17,
+        "新加坡": 19,
+        "日本": 30,
+        "美国": 157
+      }
+    },
+    {
+      "brandId": "sogoyun",
+      "brandName": "SOGO云",
+      "displayOrder": 22,
+      "regions": {
+        "香港": {
+          "latencyMs": 26,
+          "downloadMbps": 488
+        },
+        "台湾": {
+          "latencyMs": 39,
+          "downloadMbps": 118
+        },
+        "新加坡": {
+          "latencyMs": 43,
+          "downloadMbps": 401
+        },
+        "日本": {
+          "latencyMs": 57,
+          "downloadMbps": 137
+        },
+        "美国": {
+          "latencyMs": 140,
+          "downloadMbps": 17
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 24.18032786885246,
+        "新加坡": 82.17213114754098,
+        "日本": 28.07377049180328,
+        "美国": 3.483606557377049
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 13,
+        "新加坡": 17,
+        "日本": 31,
+        "美国": 114
+      }
+    },
+    {
+      "brandId": "flashleap",
+      "brandName": "闪跃",
+      "displayOrder": 24,
+      "regions": {
+        "香港": {
+          "latencyMs": 23,
+          "downloadMbps": 548
+        },
+        "台湾": {
+          "latencyMs": 38,
+          "downloadMbps": 110
+        },
+        "新加坡": {
+          "latencyMs": 44,
+          "downloadMbps": 383
+        },
+        "日本": {
+          "latencyMs": 53,
+          "downloadMbps": 144
+        },
+        "美国": {
+          "latencyMs": 143,
+          "downloadMbps": 18
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 20.072992700729927,
+        "新加坡": 69.8905109489051,
+        "日本": 26.277372262773724,
+        "美国": 3.2846715328467155
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 15,
+        "新加坡": 21,
+        "日本": 30,
+        "美国": 120
+      }
+    },
+    {
+      "brandId": "globalcloud",
+      "brandName": "全球云",
+      "displayOrder": 25,
+      "regions": {
+        "香港": {
+          "latencyMs": 25,
+          "downloadMbps": 489
+        },
+        "台湾": {
+          "latencyMs": 37,
+          "downloadMbps": 117
+        },
+        "新加坡": {
+          "latencyMs": 45,
+          "downloadMbps": 430
+        },
+        "日本": {
+          "latencyMs": 55,
+          "downloadMbps": 133
+        },
+        "美国": {
+          "latencyMs": 138,
+          "downloadMbps": 18
+        }
+      },
+      "ratiosVsHk": {
+        "香港": 100,
+        "台湾": 23.92638036809816,
+        "新加坡": 87.93456032719837,
+        "日本": 27.198364008179958,
+        "美国": 3.6809815950920246
+      },
+      "latencyDeltaVsHk": {
+        "香港": 0,
+        "台湾": 12,
+        "新加坡": 20,
+        "日本": 30,
+        "美国": 113
+      }
+    }
+  ],
+  "limitations": [
+    "缺少原始完整测试截图，仅为历史文字记录。",
+    "缺少完整测试设备、本地运营商、测速服务器、时区及客户端版本记录。",
+    "同品牌各地区记录具有相关性，属于单日非晚高峰记录。",
+    "不属于实际连续切换实验，不能证明线路独立冗余或预测故障时的实际切换效果。",
+    "不能作为当前实时速度或稳定性排名依据。"
+  ]
+}

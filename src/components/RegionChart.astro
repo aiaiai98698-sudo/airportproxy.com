@@ -1,0 +1,165 @@
+---
+import study from '../data/study-region.json';
+
+interface Props {
+  showTable?: boolean;
+  compact?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { showTable = true, compact = false, headingLevel = 'h2' } = Astro.props;
+const bars = study.regionStats;
+const dualHkSg = study.dualRegion300Mbps.find((d) => d.regionB === '新加坡');
+const dualHkJp = study.dualRegion300Mbps.find((d) => d.regionB === '日本');
+---
+
+<div class="region-chart-card">
+  <div class="chart-head">
+    <div>
+      <span class="badge badge-research">派生统计图表 · 可脚本复算</span>
+      {headingLevel === 'h3' ? (
+        <h3 style="margin-top:8px;margin-bottom:4px;">同品牌各地区下载速度比例中位数（以各品牌香港记录 = 100%）</h3>
+      ) : (
+        <h2 style="font-size:20px;margin-top:8px;margin-bottom:4px;">同品牌各地区下载速度比例中位数（以各品牌香港记录 = 100%）</h2>
+      )}
+      <p class="muted" style="font-size:13.5px;margin-bottom:0;">
+        样本：{study.brandCount} 家品牌 × {study.regionsOrder.length} 地区（{study.recordCount} 条记录）｜日期：{study.observedAt}｜时段：{study.timeWindow}｜来源：推广机场品牌清单 V2.2 历史文字资料
+      </p>
+    </div>
+    <div class="chart-kpi-pair">
+      <div class="kpi-pill">
+        <span class="kpi-label">香港＋新加坡 ≥300Mbps</span>
+        <strong class="kpi-val tabular-nums">{dualHkSg?.passingCount}/{dualHkSg?.totalBrands} 家</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">香港＋日本 ≥300Mbps</span>
+        <strong class="kpi-val tabular-nums">{dualHkJp?.passingCount}/{dualHkJp?.totalBrands} 家</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-svg-wrap">
+    <svg
+      viewBox="0 0 840 250"
+      width="840"
+      height="250"
+      role="img"
+      aria-label="同品牌各地区相对香港下载速度比例中位数柱状图：香港100%，新加坡81.45%，日本27.09%，台湾21.80%，美国3.51%"
+    >
+      <rect x="0" y="0" width="840" height="250" rx="10" fill="#F8FAFD" />
+      {[0, 25, 50, 75, 100].map((tick) => {
+        const x = 104 + (tick / 100) * 460;
+        return (
+          <g>
+            <line x1={x} y1="24" x2={x} y2="210" stroke="#DCE4EE" stroke-dasharray={tick === 0 ? undefined : '4 4'} />
+            <text x={x} y="232" text-anchor="middle" font-size="12" fill="#526681">{tick}%</text>
+          </g>
+        );
+      })}
+      {bars.map((item, idx) => {
+        const y = 34 + idx * 36;
+        const barW = Math.max(4, (item.medianRatioVsHkPct / 100) * 460);
+        const fill = item.region === '香港' ? '#14243E' : item.region === '新加坡' ? '#187A78' : '#2258D2';
+        const deltaLabel = item.medianLatencyDeltaVsHkMs === 0 ? '基准 0ms' : `延迟差 +${item.medianLatencyDeltaVsHkMs}ms`;
+        return (
+          <g>
+            <text x="92" y={y + 16} text-anchor="end" font-size="14" font-weight="600" fill="#182B49">{item.region}</text>
+            <rect x="104" y={y} width={barW} height="22" rx="6" fill={fill} />
+            <text x={114 + barW} y={y + 16} font-size="13" font-weight="700" fill="#182B49">
+              {item.medianRatioVsHkPct.toFixed(2)}%（{deltaLabel}）
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+
+  {showTable && (
+    <div class="table-wrap" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>地区</th>
+            <th>样本数</th>
+            <th>相对香港下载比例中位数</th>
+            <th>相对香港延迟差中位数</th>
+            <th>下载中位数 (Mbps)</th>
+            <th>下载区间 (Mbps)</th>
+          </tr>
+        </thead>
+        <tbody class="tabular-nums">
+          {bars.map((b) => (
+            <tr>
+              <td><strong>{b.region}</strong></td>
+              <td>{b.sampleCount} 家</td>
+              <td><strong>{b.medianRatioVsHkPct.toFixed(2)}%</strong></td>
+              <td>{b.medianLatencyDeltaVsHkMs === 0 ? '基准 (0ms)' : `+${b.medianLatencyDeltaVsHkMs}ms`}</td>
+              <td>{b.medianDownloadMbps}</td>
+              <td>{b.minDownloadMbps} – {b.maxDownloadMbps}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {!compact && (
+    <p class="chart-caveat">
+      <strong>口径与局限：</strong>比例公式为 <code>指定地区下载速度 ÷ 同品牌香港下载速度 × 100%</code>，偶数样本（16家）中位数取排序后第8、9位均值。历史文字记录缺原始测速截图与测试环境说明，不代表当前实时速度、晚高峰表现或线路独立冗余。
+    </p>
+  )}
+</div>
+
+<style>
+  .region-chart-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .chart-kpi-pair {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .kpi-pill {
+    background: var(--color-research-soft);
+    border: 1px solid #B7E2DF;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--color-research);
+  }
+  .kpi-val {
+    font-size: 16px;
+    color: var(--color-text);
+  }
+  .chart-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .chart-svg-wrap svg {
+    min-width: 580px;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .chart-caveat {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+</style>

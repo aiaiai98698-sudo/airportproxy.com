@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+import brands from '../../data/brands.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '机场推荐与选型', path: '/recommend/' },
+];
+
+const top15 = brands.filter((b) => b.displayOrder <= 15);
+---
+
+<BaseLayout
+  title="机场推荐与选型指南：先核接入条件，再看品牌与套餐｜机场代理"
+  description="提供透明的机场推荐方法：商业展示顺序与客观筛选规则严格分离，按新手入门、大流量、多设备与预算提供可核查选型路径。"
+  pathname="/recommend/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>机场推荐与消费决策指南</h1>
+      <p>
+        不制造无证据的“第一名”或虚假五星评分。本站将「授权商业展示区」与「客观条件筛选」严格分离，帮助您先确认客户端与预算条件，再挑选匹配的服务商。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">直接结论（Answer-First）</div>
+      <p style="margin:0;">
+        选机场应按四个顺序排除：<strong>① 确认设备与客户端订阅格式是否兼容</strong> → <strong>② 锁定首次实际愿意支付的现金上限</strong> → <strong>③ 对照月付/年付/一次性包的流量重置口径</strong> → <strong>④ 查看历史地区数据与资料冲突注记</strong>。关闭全部商业推广后，本页的选型框架与工具筛选结果完全不变。
+      </p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:28px;">
+      <a href="/recommend/beginner/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-brand" style="margin-bottom:8px;">场景选型</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">新手入门机场怎么选</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">优先低首付月付、清晰客户端指引与避免年付资金锁定。</p>
+      </a>
+      <a href="/recommend/large-traffic/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-brand" style="margin-bottom:8px;">场景选型</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">大流量需求如何对比</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">关注倍率消耗、每月重置额与单价阈值，防止低价高倍率陷阱。</p>
+      </a>
+      <a href="/recommend/multiple-devices/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-brand" style="margin-bottom:8px;">场景选型</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">多设备与跨平台使用</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">核查设备数限制、通用第三方订阅开放度及软路由兼容性。</p>
+      </a>
+      <a href="/recommend/rankings/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-warn" style="margin-bottom:8px;">展示序＋口径</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">商业展示序与指标排行</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">完整查看 15 家商业展示顺序与客观可比规则说明。</p>
+      </a>
+    </div>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2 style="margin-bottom:4px;">授权商业展示顺序（15 家品牌）</h2>
+          <p class="muted" style="margin:0;font-size:14px;">商业展示顺序由授权资料指定，首推光速云；不代表实测速度排名或稳定性认证。</p>
+        </div>
+        <a href="/tools/plan-match/" class="btn btn-primary btn-sm">改用客观预算工具筛选 →</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>展示序</th>
+              <th>品牌</th>
+              <th>资料研究焦点</th>
+              <th>月付最低首付</th>
+              <th>年付最低首付</th>
+              <th>资料状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {top15.map((b) => (
+              <tr>
+                <td><strong>#{String(b.displayOrder).padStart(2, '0')}</strong></td>
+                <td><a href={b.canonicalUrl}><strong>{b.name}</strong></a></td>
+                <td>{b.researchFocus}</td>
+                <td>{b.minFirstPaymentMonthly !== null ? `¥${b.minFirstPaymentMonthly}` : '待核'}</td>
+                <td>{b.minFirstPaymentAnnual !== null ? `¥${b.minFirstPaymentAnnual}` : '无/待核'}</td>
+                <td><StatusBadge status={b.evidenceStatus} /></td>
+                <td><a href={b.canonicalUrl}>查看档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <DeepGuideSection entryId="recommend-hub" headingId="recommend-hub-handbook" />
+  </div>
+</BaseLayout>

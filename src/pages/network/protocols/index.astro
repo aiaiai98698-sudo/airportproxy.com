@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'network-protocols');
+if (!entry) throw new Error('Missing network-protocols');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="VLESS、Trojan、Shadowsocks 与 Hysteria 2 协议区别与客户端支持｜机场代理"
+  h1="主流代理协议深度对比：VLESS、Trojan、Shadowsocks、Hysteria 2 与 TUIC"
+  description="客观对比 VLESS（Vision/Reality）、Trojan、Shadowsocks AEAD-2022、Hysteria 2、TUIC 与 VMess 在传输机制、加密开销、弱网表现与客户端内核要求上的差异。"
+  answerFirst="代理协议决定数据包封装、加密与拥塞控制方式，不同协议对客户端内核版本有硬性要求：Shadowsocks/Trojan 兼容性最广；VLESS（含 Reality/Vision）已成为主流但要求新版 Mihomo、Xray 或 sing-box 内核；Hysteria 2 与 TUIC 基于 QUIC/UDP 在高丢包链路表现突出，但可能受局部运营商 UDP QoS 限制。"
+  pathname="/network/protocols/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '网络技术', path: '/network/' },
+    { name: '代理协议对比', path: '/network/protocols/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="网络技术"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '常见订阅格式对照', href: '/guides/subscription-formats/' },
+    { label: 'IEPL / IPLC / BGP 线路区别', href: '/network/routes/' },
+    { label: '代理接入检查器', href: '/tools/access-check/' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

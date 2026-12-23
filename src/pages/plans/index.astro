@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+import plans from '../../data/plans.json';
+import { computeUnitPricePerGb } from '../../lib/calculators/plans';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '套餐价格数据库', path: '/plans/' },
+];
+
+const activePlans = plans.filter((p) => p.sourceStatus !== 'historical');
+const historicalPlans = plans.filter((p) => p.sourceStatus === 'historical');
+
+const monthlyPlans = activePlans
+  .filter((p) => p.billingCycle === 'monthly' && p.firstPayment !== null)
+  .sort((a, b) => (a.firstPayment ?? 9999) - (b.firstPayment ?? 9999));
+
+const annualPlans = activePlans
+  .filter((p) => p.billingCycle === 'annual' && p.firstPayment !== null)
+  .sort((a, b) => (a.firstPayment ?? 9999) - (b.firstPayment ?? 9999));
+
+const onetimePlans = activePlans
+  .filter((p) => p.billingCycle === 'onetime' && p.firstPayment !== null)
+  .sort((a, b) => (a.firstPayment ?? 9999) - (b.firstPayment ?? 9999));
+---
+
+<BaseLayout
+  title="机场套餐价格数据库与价格对比｜月付、年付与一次性流量包｜机场代理"
+  description="汇总 34 家机场品牌共 231 条原始价格记录，按月付、年付、一次性流量包及历史归档严格分口径对照首次实际支付金额、流量周期与名义单位成本。"
+  pathname="/plans/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>机场套餐价格数据库（231 条原始价格行）</h1>
+      <p>
+        按「月付」「年付」「一次性流量包」及「历史归档」严格分组。只按相同付款与流量周期计算可比单价，严禁将年付月均折算冒充首次实付现金。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="grid-3" style="margin-bottom:24px;">
+      <a href="/tools/plan-match/" class="card-compact" style="color:var(--color-text);">
+        <strong>套餐与预算匹配工具 →</strong>
+        <p class="muted" style="font-size:13.5px;margin:6px 0 0;">输入真实现金预算，严格按首次实付过滤，杜绝折算误导。</p>
+      </a>
+      <a href="/tools/traffic/" class="card-compact" style="color:var(--color-text);">
+        <strong>流量与倍率计算器 →</strong>
+        <p class="muted" style="font-size:13.5px;margin:6px 0 0;">核算实际传输量、倍率计费量与套餐剩余额度。</p>
+      </a>
+      <a href="/plans/value/" class="card-compact" style="color:var(--color-text);">
+        <strong>性价比与同口径单位成本 →</strong>
+        <p class="muted" style="font-size:13.5px;margin:6px 0 0;">查看按月付、年付、一次性独立计算的元/GB 参考榜。</p>
+      </a>
+    </div>
+
+    <div class="notice notice-warn" style="margin-bottom:24px;">
+      <strong>口径声明：</strong>本数据库全部 {plans.length} 条记录来自授权文档，当前实时在售状态均标记为 <code>unverified</code>（待核实）；4 家历史归档品牌（共 {historicalPlans.length} 条记录）独立置底展示，不与常规资料混排。
+    </div>
+
+    <section class="card" id="monthly">
+      <h2>一、月付套餐价格榜（{monthlyPlans.length} 条，按首次实付升序）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>首次实付</th>
+              <th>流量额度</th>
+              <th>周期口径</th>
+              <th>名义单价 (元/GB)</th>
+              <th>资料状态</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {monthlyPlans.map((p) => {
+              const unit = computeUnitPricePerGb(p);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                  <td>{p.planName}</td>
+                  <td><strong>¥{p.firstPayment}</strong></td>
+                  <td>{p.rawTraffic || '缺失'}</td>
+                  <td>{p.rawPeriod || '每月'}</td>
+                  <td>{unit !== null ? `¥${unit.toFixed(3)}` : '—'}</td>
+                  <td><StatusBadge status={p.sourceStatus} /></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="annual" style="margin-top:24px;">
+      <h2>二、年付套餐价格榜（{annualPlans.length} 条，标明首次实付现金与折算月均）</h2>
+      <p class="muted" style="font-size:14px;">注意区分“每月重置额度”与“365 天年度总量”（例如小明 Cloud 365天-600G 为全年总额）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>首次实付（年付现金）</th>
+              <th>月均折算</th>
+              <th>流量额度</th>
+              <th>流量周期口径</th>
+              <th>名义单价 (元/GB)</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {annualPlans.map((p) => {
+              const unit = computeUnitPricePerGb(p);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                  <td>{p.planName}</td>
+                  <td><strong>¥{p.firstPayment}</strong></td>
+                  <td>{p.monthlyEquivalent !== null ? `¥${p.monthlyEquivalent}/月` : '—'}</td>
+                  <td>{p.rawTraffic || '缺失'}</td>
+                  <td>{p.trafficScope === 'annual_total' ? '全年总流量（非月重置）' : (p.rawPeriod || '每月')}</td>
+                  <td>{unit !== null ? `¥${unit.toFixed(3)}` : '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="onetime" style="margin-top:24px;">
+      <h2>三、一次性 / 不限时流量包（{onetimePlans.length} 条，总量口径不按月重置）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>首次实付</th>
+              <th>一次性总流量</th>
+              <th>口径说明</th>
+              <th>名义单价 (元/GB)</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {onetimePlans.map((p) => {
+              const unit = computeUnitPricePerGb(p);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                  <td>{p.planName}</td>
+                  <td><strong>¥{p.firstPayment}</strong></td>
+                  <td>{p.rawTraffic || '缺失'}</td>
+                  <td>{p.rawPeriod || '一次性总量'}</td>
+                  <td>{unit !== null ? `¥${unit.toFixed(3)}` : '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="historical" style="margin-top:24px;">
+      <h2>四、历史归档品牌价格记录（{historicalPlans.length} 条，单列留档）</h2>
+      <p class="muted" style="font-size:14px;">包含宇宙云、灵动云、浪网、边缘节点等历史记录；缺失流量字段保留为 null，不代表现行在售报价。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>历史计费周期</th>
+              <th>历史价格</th>
+              <th>历史流量</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {historicalPlans.slice(0, 40).map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}>{p.brandName}</a></td>
+                <td>{p.planName}</td>
+                <td>{p.rawCycle || '待核'}</td>
+                <td>{p.rawPrice || '待核'}</td>
+                <td>{p.rawTraffic || 'null（缺失）'}</td>
+                <td><StatusBadge status="historical" /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {historicalPlans.length > 40 && (
+        <p class="muted" style="font-size:13px;margin-top:10px;">
+          以上展示前 40 条历史归档行，其余历史记录可在对应品牌档案页（灵动云、浪网、边缘节点、宇宙云）完整查看。
+        </p>
+      )}
+    </section>
+
+    <DeepGuideSection entryId="plans-hub" headingId="plans-hub-handbook" />
+  </div>
+</BaseLayout>

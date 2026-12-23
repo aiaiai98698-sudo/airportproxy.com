@@ -1,0 +1,18 @@
+---
+import PlatformClientsPage from '../../../components/PlatformClientsPage.astro';
+---
+<PlatformClientsPage
+  platformId="android"
+  platformName="Android"
+  title="Android 安卓代理客户端大全：v2rayNG、FlClash、NekoBox 官方源｜机场代理"
+  h1="Android 代理客户端指南：手机平板架构与官方 APK 核验"
+  description="整理 Android 平台 v2rayNG、FlClash、Clash Meta for Android、NekoBox、sing-box、Hiddify 等官方仓库档案，区分 arm64-v8a 与通用包。"
+  answerFirst="Android 平台客户端以开源为主：偏好通用节点 URI 可选 v2rayNG，偏好 Clash YAML 规则分流可选 FlClash 或 Clash Meta for Android，需要 sing-box 内核可选 NekoBox、sing-box for Android 或 Hiddify。所有安卓设备均通过系统 VPN 服务接口接管流量。"
+  archGuide="近五年主流安卓手机与平板大多为 arm64-v8a 架构；旧机型可能为 armeabi-v7a，模拟器或 x86 平板为 x86_64。若不确定架构，可从官方仓库下载 universal 通用包。"
+  channelPolicy="务必通过官方 GitHub Releases、F-Droid 或 Google Play 官方开发者页面获取 APK，严禁从第三方网盘、论坛搬运或所谓“去广告修改版”安装代理软件。"
+  checklist={[
+    '核对安卓系统版本与设备 ABI 架构（主流为 arm64-v8a）。',
+    '注意 Android 同一时间仅允许一个本地 VPN 服务生效，开启代理客户端会断开其他 VPN。',
+    '在电池优化设置中允许客户端后台保活，否则锁屏后易出现断连或订阅无法自动更新。',
+  ]}
+/>

@@ -1,0 +1,1058 @@
+[
+  {
+    "clientId": "clash-verge-rev",
+    "name": "Clash Verge Rev",
+    "canonicalUrl": "/clients/clash-verge-rev/",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "platformRaw": "Windows、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Mihomo、Clash YAML、系统代理与TUN"
+  },
+  {
+    "clientId": "v2rayn",
+    "name": "v2rayN",
+    "canonicalUrl": "/clients/v2rayn/",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "platformRaw": "Windows、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "Xray-core",
+      "sing-box",
+      "Mihomo"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Xray JSON",
+      "sing-box JSON",
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri",
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/2dust/v2rayN",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "多核心、节点管理与配置格式"
+  },
+  {
+    "clientId": "flclash",
+    "name": "FlClash",
+    "canonicalUrl": "/clients/flclash/",
+    "platforms": [
+      "windows",
+      "macos",
+      "android",
+      "linux"
+    ],
+    "platformRaw": "Windows、Android、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/concord-net/FlClash",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "跨平台规则管理与Clash配置"
+  },
+  {
+    "clientId": "clash-nyanpasu",
+    "name": "Clash Nyanpasu",
+    "canonicalUrl": "/clients/clash-nyanpasu/",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "platformRaw": "Windows、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)",
+      "Clash-rs"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/LibNyanpasu/clash-nyanpasu",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "桌面配置增强、内核与迁移"
+  },
+  {
+    "clientId": "hiddify",
+    "name": "Hiddify",
+    "canonicalUrl": "/clients/hiddify/",
+    "platforms": [
+      "windows",
+      "macos",
+      "android",
+      "ios",
+      "linux"
+    ],
+    "platformRaw": "Windows、Android、iOS/iPadOS、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "arm64-v8a",
+      "armeabi-v7a",
+      "iOS / iPadOS (App Store)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC",
+      "WireGuard"
+    ],
+    "configFormats": [
+      "sing-box JSON",
+      "Clash YAML",
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "singbox_json",
+      "clash_yaml",
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/hiddify/hiddify-app",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "跨平台多协议及配置导入"
+  },
+  {
+    "clientId": "karing",
+    "name": "Karing",
+    "canonicalUrl": "/clients/karing/",
+    "platforms": [
+      "windows",
+      "macos",
+      "android",
+      "ios",
+      "linux"
+    ],
+    "platformRaw": "Windows、Android、iOS/iPadOS、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "arm64-v8a",
+      "armeabi-v7a",
+      "iOS / iPadOS (App Store)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "sing-box JSON",
+      "Clash YAML",
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "singbox_json",
+      "clash_yaml",
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/KaringX/karing",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "多订阅、路由规则与sing-box生态"
+  },
+  {
+    "clientId": "clash-mi",
+    "name": "Clash Mi",
+    "canonicalUrl": "/clients/clash-mi/",
+    "platforms": [
+      "windows",
+      "macos",
+      "android",
+      "ios",
+      "linux"
+    ],
+    "platformRaw": "Windows、Android、iOS/iPadOS、macOS、Linux",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "arm64-v8a",
+      "armeabi-v7a",
+      "iOS / iPadOS (App Store)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/KaringX/clashmi",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "跨平台Mihomo与YAML配置"
+  },
+  {
+    "clientId": "clash-party",
+    "name": "Clash Party",
+    "canonicalUrl": "/clients/clash-party/",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "platformRaw": "Windows（原资料）；macOS、Linux安装包需按发行版核对",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/mihomo-party-org/clash-party",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "项目更名、配置迁移及覆写"
+  },
+  {
+    "clientId": "v2rayng",
+    "name": "v2rayNG",
+    "canonicalUrl": "/clients/v2rayng/",
+    "platforms": [
+      "android"
+    ],
+    "platformRaw": "Android",
+    "architecture": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "core": [
+      "Xray-core"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Xray JSON",
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/2dust/v2rayNG",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Android节点管理、Xray与v2fly"
+  },
+  {
+    "clientId": "clash-meta-for-android",
+    "name": "Clash Meta for Android",
+    "canonicalUrl": "/clients/clash-meta-for-android/",
+    "platforms": [
+      "android"
+    ],
+    "platformRaw": "Android",
+    "architecture": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Android规则配置、VPN权限及订阅"
+  },
+  {
+    "clientId": "nekobox-android",
+    "name": "NekoBox for Android",
+    "canonicalUrl": "/clients/nekobox-android/",
+    "platforms": [
+      "android"
+    ],
+    "platformRaw": "Android",
+    "architecture": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "sing-box JSON",
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "singbox_json",
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "历史客户端、维护归档及迁移"
+  },
+  {
+    "clientId": "sing-box-android",
+    "name": "sing-box for Android",
+    "canonicalUrl": "/clients/sing-box-android/",
+    "platforms": [
+      "android"
+    ],
+    "platformRaw": "Android",
+    "architecture": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC",
+      "WireGuard"
+    ],
+    "configFormats": [
+      "sing-box JSON"
+    ],
+    "subscriptionFormats": [
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "官方图形客户端与原生配置"
+  },
+  {
+    "clientId": "shadowrocket",
+    "name": "Shadowrocket",
+    "canonicalUrl": "/clients/shadowrocket/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS（原资料）；其他Apple设备以商店为准",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "Shadowrocket 内置引擎"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Shadowrocket Conf",
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "shadowrocket_uri",
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Apple设备规则代理、订阅及购买条件"
+  },
+  {
+    "clientId": "stash",
+    "name": "Stash",
+    "canonicalUrl": "/clients/stash/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS（原资料）；Apple TV等以商店为准",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "Stash 内置引擎（兼容 Clash 规则）"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Clash风格规则、策略组与覆写"
+  },
+  {
+    "clientId": "quantumult-x",
+    "name": "Quantumult X",
+    "canonicalUrl": "/clients/quantumult-x/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS（原资料）；其他Apple设备以商店为准",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "Quantumult X 内置引擎"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "Trojan",
+      "VLESS（版本条件待核）"
+    ],
+    "configFormats": [
+      "Quantumult X Conf"
+    ],
+    "subscriptionFormats": [
+      "qx_conf",
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "规则、请求重写、脚本与DNS"
+  },
+  {
+    "clientId": "surge-ios",
+    "name": "Surge 5",
+    "canonicalUrl": "/clients/surge-ios/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "Surge 内置引擎"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "Trojan",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "Surge Conf"
+    ],
+    "subscriptionFormats": [
+      "surge_conf"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/surge-5/id1442620678",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "移动端网络诊断、规则与授权"
+  },
+  {
+    "clientId": "sing-box-ios",
+    "name": "sing-box for iOS",
+    "canonicalUrl": "/clients/sing-box-ios/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "sing-box JSON"
+    ],
+    "subscriptionFormats": [
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/apple/",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Apple官方客户端、配置及分发状态"
+  },
+  {
+    "clientId": "streisand",
+    "name": "Streisand",
+    "canonicalUrl": "/clients/streisand/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "Xray-core / sing-box（以商店版本为准）"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks"
+    ],
+    "configFormats": [
+      "节点 URI",
+      "Xray JSON"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/streisand/id6450534064",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "多协议节点及Apple端版本条件"
+  },
+  {
+    "clientId": "potatso",
+    "name": "Potatso",
+    "canonicalUrl": "/clients/potatso/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS（原资料）",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "Potatso 内置引擎"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess（以版本为准）"
+    ],
+    "configFormats": [
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/potatso/id1239860606",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "协议兼容、产品变化及软件付费"
+  },
+  {
+    "clientId": "oneclick",
+    "name": "OneClick",
+    "canonicalUrl": "/clients/oneclick/",
+    "platforms": [
+      "ios"
+    ],
+    "platformRaw": "iOS/iPadOS（原资料）；其他Apple设备以商店为准",
+    "architecture": [
+      "iOS / iPadOS (App Store)"
+    ],
+    "core": [
+      "OneClick 内置引擎"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "Trojan（待核）"
+    ],
+    "configFormats": [
+      "节点 URI"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "轻量客户端与软件身份辨别"
+  },
+  {
+    "clientId": "surge-mac",
+    "name": "Surge Mac",
+    "canonicalUrl": "/clients/surge-mac/",
+    "platforms": [
+      "macos"
+    ],
+    "platformRaw": "macOS",
+    "architecture": [
+      "Apple Silicon (arm64)",
+      "Intel (x64)"
+    ],
+    "core": [
+      "Surge Mac 内置引擎"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "Trojan",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "Surge Conf"
+    ],
+    "subscriptionFormats": [
+      "surge_conf"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://nssurge.com/support/mac/release-notes/",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "桌面网络调试、授权及版本迁移"
+  },
+  {
+    "clientId": "sing-box-macos",
+    "name": "sing-box for macOS",
+    "canonicalUrl": "/clients/sing-box-macos/",
+    "platforms": [
+      "macos"
+    ],
+    "platformRaw": "macOS",
+    "architecture": [
+      "Apple Silicon (arm64)",
+      "Intel (x64)"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "sing-box JSON"
+    ],
+    "subscriptionFormats": [
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/apple/",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Apple原生配置与独立安装包"
+  },
+  {
+    "clientId": "v2raya",
+    "name": "v2rayA",
+    "canonicalUrl": "/clients/v2raya/",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "openwrt"
+    ],
+    "platformRaw": "Linux、部分路由与网关（原资料）；项目亦列Windows、macOS",
+    "architecture": [
+      "x64",
+      "arm64",
+      "Apple Silicon (arm64)",
+      "Intel (x64)",
+      "x86_64",
+      "aarch64",
+      "mips（依固件）"
+    ],
+    "core": [
+      "V2Ray / Xray-core"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks"
+    ],
+    "configFormats": [
+      "节点 URI",
+      "Xray JSON"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/v2rayA/v2rayA",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Web管理、Linux主机及透明代理"
+  },
+  {
+    "clientId": "sing-box-desktop",
+    "name": "sing-box for Desktop",
+    "canonicalUrl": "/clients/sing-box-desktop/",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "platformRaw": "Linux（原资料）；官方目录另列Windows",
+    "architecture": [
+      "x64",
+      "arm64",
+      "x86_64",
+      "aarch64"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "sing-box JSON"
+    ],
+    "subscriptionFormats": [
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "官方桌面客户端与核心程序区分"
+  },
+  {
+    "clientId": "openclash",
+    "name": "OpenClash",
+    "canonicalUrl": "/clients/openclash/",
+    "platforms": [
+      "openwrt"
+    ],
+    "platformRaw": "OpenWrt",
+    "architecture": [
+      "x86_64",
+      "aarch64",
+      "mips（依固件）"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/vernesong/OpenClash",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "路由器规则代理与依赖核查"
+  },
+  {
+    "clientId": "passwall2",
+    "name": "PassWall2",
+    "canonicalUrl": "/clients/passwall2/",
+    "platforms": [
+      "openwrt"
+    ],
+    "platformRaw": "OpenWrt",
+    "architecture": [
+      "x86_64",
+      "aarch64",
+      "mips（依固件）"
+    ],
+    "core": [
+      "Xray-core",
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "节点 URI",
+      "Xray JSON",
+      "sing-box JSON"
+    ],
+    "subscriptionFormats": [
+      "v2ray_uri",
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/Openwrt-Passwall/openwrt-passwall2",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "LuCI、多核心及访问控制"
+  },
+  {
+    "clientId": "nikki",
+    "name": "Nikki",
+    "canonicalUrl": "/clients/nikki/",
+    "platforms": [
+      "openwrt"
+    ],
+    "platformRaw": "OpenWrt",
+    "architecture": [
+      "x86_64",
+      "aarch64",
+      "mips（依固件）"
+    ],
+    "core": [
+      "Mihomo (Clash.Meta)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria 2"
+    ],
+    "configFormats": [
+      "Clash YAML"
+    ],
+    "subscriptionFormats": [
+      "clash_yaml"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/nikkinikki-org/OpenWrt-nikki",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "Mihomo透明代理与固件前置条件"
+  },
+  {
+    "clientId": "homeproxy",
+    "name": "HomeProxy",
+    "canonicalUrl": "/clients/homeproxy/",
+    "platforms": [
+      "openwrt"
+    ],
+    "platformRaw": "OpenWrt/ImmortalWrt环境（具体固件需核实）",
+    "architecture": [
+      "x86_64",
+      "aarch64",
+      "mips（依固件）"
+    ],
+    "core": [
+      "sing-box"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria 2",
+      "TUIC"
+    ],
+    "configFormats": [
+      "sing-box JSON"
+    ],
+    "subscriptionFormats": [
+      "singbox_json"
+    ],
+    "maintenanceStatus": "user_supplied_unverified_release",
+    "evidenceStatus": "user_supplied",
+    "sourceUrl": "https://github.com/immortalwrt/homeproxy",
+    "checkedAt": "2026-12-09",
+    "researchFocus": "sing-box路由代理、固件与架构"
+  }
+]

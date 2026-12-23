@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" width="210" height="44" role="img" aria-label="机场代理 AirportProxy">
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="#2258D2"/>
+  <path d="M12 30 L19 19 L26 24 L32 14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="30" r="3.5" fill="#FFFFFF"/>
+  <circle cx="32" cy="14" r="3.5" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="54" y="24" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#182B49">机场代理</text>
+  <text x="54" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#526681">AIRPORTPROXY.COM</text>
+</svg>

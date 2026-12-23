@@ -1,0 +1,704 @@
+---
+interface NavChild {
+  label: string;
+  href: string;
+  desc: string;
+}
+
+interface NavGroup {
+  id: string;
+  label: string;
+  href: string;
+  children: NavChild[];
+}
+
+const navGroups: NavGroup[] = [
+  {
+    id: 'guides',
+    label: '接入指南',
+    href: '/guides/',
+    children: [
+      { label: '机场代理与 VPN 区别', href: '/guides/proxy-vpn/', desc: '区分代理服务、客户端、内核与协议边界' },
+      { label: '机场订阅与导入原理', href: '/guides/subscription/', desc: '理解订阅链接、更新机制与配置安全' },
+      { label: '常见订阅格式对照', href: '/guides/subscription-formats/', desc: 'Clash YAML、sing-box JSON 与节点 URI' },
+      { label: '系统代理与 TUN 模式', href: '/guides/system-proxy/', desc: '掌握系统代理、TUN 与 DNS 差异' },
+      { label: '多设备接入兼容性', href: '/guides/device-compatibility/', desc: '按设备架构与并发条件核对可用性' },
+      { label: '月付、年付与一次性包', href: '/guides/payment-cycle/', desc: '分清首次实付现金与月均折算口径' },
+      { label: '故障排查中心', href: '/diagnosis/', desc: '订阅失败、启动异常与连接超时阶段排查' },
+    ],
+  },
+  {
+    id: 'clients',
+    label: '客户端',
+    href: '/clients/',
+    children: [
+      { label: 'Windows 客户端', href: '/clients/windows/', desc: 'Clash Verge Rev、v2rayN、FlClash 等桌面软件' },
+      { label: 'macOS 客户端', href: '/clients/macos/', desc: '区分 Apple Silicon 与 Intel 架构版本' },
+      { label: 'Android 客户端', href: '/clients/android/', desc: 'v2rayNG、FlClash、NekoBox 等安卓官方源' },
+      { label: 'iOS / iPadOS 客户端', href: '/clients/ios/', desc: 'Shadowrocket、Stash、sing-box 正规商店入口' },
+      { label: 'Linux 客户端', href: '/clients/linux/', desc: '桌面端与 v2rayA 网关兼容条件' },
+      { label: 'OpenWrt 软路由', href: '/clients/openwrt/', desc: 'OpenClash、PassWall2、Nikki、HomeProxy' },
+      { label: '代理接入与兼容性检查器', href: '/tools/access-check/', desc: '6 层逐条件核查，不索取真实订阅链接' },
+    ],
+  },
+  {
+    id: 'brands',
+    label: '品牌评测',
+    href: '/brands/',
+    children: [
+      { label: '光速云旗舰深度评测', href: '/brands/guangsuyun/', desc: '七档套餐、自研/Clash 兼容与 5 区历史数据' },
+      { label: '34 家机场品牌大全', href: '/brands/', desc: '15 家商业展示序 + 19 家收录档案全透明标注' },
+      { label: '品牌横向比较工具', href: '/tools/compare/', desc: '2–4 家品牌客观对照首付、周期与未知项' },
+      { label: '机场风险与避坑指南', href: '/risk/', desc: '运营证据、首付陷阱、退款与历史归档识别' },
+    ],
+  },
+  {
+    id: 'recommend',
+    label: '套餐与推荐',
+    href: '/recommend/',
+    children: [
+      { label: '机场推荐总览', href: '/recommend/', desc: '商业展示与客观筛选规则严格分离' },
+      { label: '机场推荐排行榜', href: '/recommend/rankings/', desc: '15 家商业顺序与可比指标分栏' },
+      { label: '套餐价格数据库', href: '/plans/', desc: '231 条原始价目按周期分组对照' },
+      { label: '性价比套餐分析', href: '/plans/value/', desc: '同周期单位成本与首付口径解析' },
+      { label: '套餐与预算匹配工具', href: '/tools/plan-match/', desc: '按真实首付现金筛选，拒绝月均折算误导' },
+      { label: '流量与倍率计算器', href: '/tools/traffic/', desc: '区分实际传输量与已计费倍率用量' },
+    ],
+  },
+  {
+    id: 'research',
+    label: '线路研究',
+    href: '/research/',
+    children: [
+      { label: '同品牌地区性能研究', href: '/research/region-comparison/', desc: '16 家品牌 80 条历史记录可复算地区差异' },
+      { label: '地区性能对照计算器', href: '/tools/region-compare/', desc: '自由切换基准地区与双地区下载门槛' },
+      { label: '研究方法论与局限', href: '/research/methodology/', desc: '样本纳入规则、中位数口径与证据边界' },
+      { label: '80 条历史样本总表', href: '/research/historical-samples/', desc: '2026-10-19 非晚高峰 16 品牌原始记录' },
+      { label: '协议与线路技术百科', href: '/network/', desc: 'IEPL、IPLC、BGP、VLESS 与 Hysteria 2' },
+    ],
+  },
+  {
+    id: 'knowledge',
+    label: '知识库',
+    href: '/ai/',
+    children: [
+      { label: 'AI 工具大全（45 项）', href: '/ai/', desc: '按对话、编程、办公、图像、视频筛选与条件核对' },
+      { label: 'AI 短剧与漫剧（40 项）', href: '/ai/short-drama/', desc: '九步工作流、成本估算器与版权合规清单' },
+      { label: '免费资源库（48 项）', href: '/resources/', desc: '严格区分开源、公共服务、额度与限时试用' },
+      { label: '软件实用教程（50 任务）', href: '/software/', desc: '10 大软件领域 50 项实操任务与 48 主实体' },
+      { label: '决策工具合集', href: '/tools/', desc: '全站 6 大交互式计算与核查工具' },
+    ],
+  },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header" data-pagefind-ignore="all">
+  <div class="container header-inner">
+    <a href="/" class="brand-logo" aria-label="机场代理 AirportProxy 返回首页">
+      <img src="/assets/logo-mark.svg" alt="机场代理 Logo" width="40" height="40" />
+      <span class="brand-text">
+        <strong>机场代理</strong>
+        <small>AIRPORTPROXY</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="nav-list">
+        {navGroups.map((group) => {
+          const isActive = currentPath === group.href || (group.href !== '/' && currentPath.startsWith(group.href));
+          return (
+            <li class="nav-item" data-nav-group={group.id}>
+              <div class="nav-trigger-wrap">
+                <a href={group.href} class={`nav-link ${isActive ? 'is-active' : ''}`}>
+                  {group.label}
+                </a>
+                <button
+                  type="button"
+                  class="nav-dropdown-btn"
+                  aria-expanded="false"
+                  aria-controls={`dropdown-${group.id}`}
+                  aria-label={`展开${group.label}子菜单`}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <div class="nav-dropdown" id={`dropdown-${group.id}`} hidden>
+                <ul>
+                  {group.children.map((child) => (
+                    <li>
+                      <a href={child.href} class="dropdown-link">
+                        <span class="dropdown-title">{child.label}</span>
+                        <span class="dropdown-desc">{child.desc}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="quick-search-open" class="search-trigger" aria-label="打开全站快捷搜索 (Ctrl+K 或 Cmd+K)">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" />
+          <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>搜索全站</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="打开导航菜单"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer" hidden>
+    <div class="container mobile-drawer-inner">
+      <a href="/search/" class="btn btn-secondary" style="width:100%;margin-bottom:14px;">全站检索（品牌 / 客户端 / 知识库）</a>
+      {navGroups.map((group) => (
+        <details class="mobile-group">
+          <summary>
+            <span>{group.label}</span>
+          </summary>
+          <div class="mobile-group-links">
+            <a href={group.href} class="mobile-hub-link">进入{group.label}专题首页 →</a>
+            {group.children.map((child) => (
+              <a href={child.href} class="mobile-sub-link">{child.label}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <!-- Cmd/Ctrl + K 全局快捷 Pagefind 搜索弹窗 -->
+  <div id="quick-search-modal" class="qs-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="qs-title">
+    <div class="qs-dialog">
+      <div class="qs-head">
+        <span id="qs-title" class="sr-only">全站快捷搜索</span>
+        <input
+          type="search"
+          id="qs-input"
+          placeholder="快捷搜索全站（光速云、Clash Verge Rev、99元年付、订阅失败、AI短剧…）"
+          autocomplete="off"
+        />
+        <button type="button" id="qs-close" class="btn btn-outline btn-sm" aria-label="关闭搜索弹窗">Esc</button>
+      </div>
+      <div class="qs-chips">
+        <button type="button" class="chip-link qs-chip" data-q="光速云">光速云</button>
+        <button type="button" class="chip-link qs-chip" data-q="Clash Verge Rev">Clash Verge Rev</button>
+        <button type="button" class="chip-link qs-chip" data-q="订阅失败">订阅失败</button>
+        <button type="button" class="chip-link qs-chip" data-q="300Mbps">300Mbps</button>
+        <button type="button" class="chip-link qs-chip" data-q="99元年付">99元年付</button>
+        <a href="/search/" class="chip-link" style="margin-left:auto;color:var(--color-brand);">完整搜索页 →</a>
+      </div>
+      <div id="qs-status" class="muted" style="font-size:13px;padding:8px 16px 4px;">输入关键词实时检索 85,000+ 词离线索引…</div>
+      <div id="qs-results" class="qs-results"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand-logo:hover { text-decoration: none; }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-text strong {
+    font-size: 18px;
+    color: var(--color-text);
+    font-weight: 800;
+  }
+  .brand-text small {
+    font-size: 10px;
+    color: var(--color-muted);
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .desktop-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-trigger-wrap {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px 0 0 8px;
+    white-space: nowrap;
+  }
+  .nav-link:hover, .nav-link.is-active {
+    color: var(--color-brand);
+    background: var(--color-accent-soft);
+    text-decoration: none;
+  }
+
+  .nav-dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+  }
+  .nav-dropdown-btn:hover, .nav-dropdown-btn[aria-expanded="true"] {
+    color: var(--color-brand);
+    background: var(--color-accent-soft);
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 320px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    padding: 8px;
+    z-index: 200;
+  }
+  .nav-item:last-child .nav-dropdown,
+  .nav-item:nth-last-child(2) .nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .nav-dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dropdown-link {
+    display: flex;
+    flex-direction: column;
+    padding: 9px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+  }
+  .dropdown-link:hover {
+    background: var(--color-bg);
+    text-decoration: none;
+  }
+  .dropdown-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .dropdown-desc {
+    font-size: 12.5px;
+    color: var(--color-muted);
+    line-height: 1.45;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .search-kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+  }
+  .qs-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 27, 48, 0.56);
+    z-index: 400;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 72px 16px 24px;
+  }
+  .qs-backdrop[hidden] { display: none; }
+  .qs-dialog {
+    width: 100%;
+    max-width: 680px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(14, 27, 48, 0.25);
+    overflow: hidden;
+  }
+  .qs-head {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+    align-items: center;
+  }
+  .qs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    background: #F8FAFD;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .qs-chip { cursor: pointer; }
+  .qs-results {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 8px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :global(.qs-item) {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+  :global(.qs-item:hover) {
+    border-color: var(--color-brand);
+    background: var(--color-accent-soft);
+    text-decoration: none;
+  }
+  :global(.qs-item strong) { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  :global(.qs-item small) { display: block; font-size: 12.5px; color: var(--color-muted); }
+  :global(.qs-item mark) { background: #FEF08A; color: var(--color-text); padding: 0 2px; border-radius: 3px; }
+  .search-trigger:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    text-decoration: none;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+  }
+  .mobile-drawer-inner {
+    padding-block: 16px 24px;
+  }
+  .mobile-group {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 10px;
+  }
+  .mobile-group summary {
+    font-weight: 700;
+    font-size: 15.5px;
+    cursor: pointer;
+    padding: 6px 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+  }
+  .mobile-group summary::after {
+    content: "+";
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .mobile-group[open] summary::after {
+    content: "−";
+  }
+  .mobile-group-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0 6px 10px;
+  }
+  .mobile-hub-link {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-brand);
+    padding: 4px 0;
+  }
+  .mobile-sub-link {
+    font-size: 14.5px;
+    color: var(--color-text);
+    padding: 5px 0;
+  }
+
+  @media (max-width: 1060px) {
+    .desktop-nav { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+  }
+  @media (max-width: 480px) {
+    .search-trigger span, .search-kbd { display: none; }
+    .search-trigger { padding: 8px 11px; }
+  }
+</style>
+
+<script>
+  const navItems = document.querySelectorAll<HTMLLIElement>('.nav-item');
+
+  function closeAllDropdowns(exceptItem?: Element | null) {
+    navItems.forEach((item) => {
+      if (item === exceptItem) return;
+      const btn = item.querySelector<HTMLButtonElement>('.nav-dropdown-btn');
+      const panel = item.querySelector<HTMLDivElement>('.nav-dropdown');
+      if (btn && panel) {
+        btn.setAttribute('aria-expanded', 'false');
+        panel.hidden = true;
+      }
+    });
+  }
+
+  navItems.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('.nav-dropdown-btn');
+    const panel = item.querySelector<HTMLDivElement>('.nav-dropdown');
+    if (!btn || !panel) return;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+      closeAllDropdowns(willOpen ? item : null);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      panel.hidden = !willOpen;
+    });
+
+    let closeTimer: number | undefined;
+    item.addEventListener('mouseenter', () => {
+      if (window.innerWidth <= 1060) return;
+      window.clearTimeout(closeTimer);
+      closeAllDropdowns(item);
+      btn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+    });
+    item.addEventListener('mouseleave', () => {
+      if (window.innerWidth <= 1060) return;
+      closeTimer = window.setTimeout(() => {
+        btn.setAttribute('aria-expanded', 'false');
+        panel.hidden = true;
+      }, 150);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element)?.closest('.nav-item')) {
+      closeAllDropdowns();
+    }
+  });
+
+  const mobileBtn = document.getElementById('mobile-menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-nav-drawer');
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileBtn.getAttribute('aria-expanded') !== 'true';
+      mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileDrawer.hidden = !open;
+    });
+  }
+
+  // Quick-Search Modal (Cmd/Ctrl + K) powered by Pagefind
+  const qsOpenBtn = document.getElementById('quick-search-open');
+  const qsModal = document.getElementById('quick-search-modal');
+  const qsCloseBtn = document.getElementById('qs-close');
+  const qsInput = document.getElementById('qs-input') as HTMLInputElement | null;
+  const qsStatus = document.getElementById('qs-status');
+  const qsResults = document.getElementById('qs-results');
+
+  interface QsPfResult { url: string; excerpt: string; content?: string; meta?: { title?: string } }
+  interface QsPfApi { init?: () => Promise<void>; search: (q: string) => Promise<{ results: { data: () => Promise<QsPfResult> }[] }> }
+  let qsPf: QsPfApi | null = null;
+
+  async function loadQsPf(): Promise<QsPfApi | null> {
+    if (qsPf) return qsPf;
+    try {
+      const pfUrl = '/pagefind/pagefind.js';
+      const mod = (await import(/* @vite-ignore */ pfUrl)) as QsPfApi;
+      if (typeof mod.init === 'function') await mod.init();
+      qsPf = mod;
+      return qsPf;
+    } catch {
+      return null;
+    }
+  }
+
+  function openQuickSearch() {
+    if (!qsModal) return;
+    closeAllDropdowns();
+    qsModal.hidden = false;
+    setTimeout(() => qsInput?.focus(), 20);
+  }
+  function closeQuickSearch() {
+    if (!qsModal || qsModal.hidden) return;
+    qsModal.hidden = true;
+    qsOpenBtn?.focus();
+  }
+
+  let qsDebounce: number | undefined;
+  async function runQuickSearch(raw: string) {
+    const q = raw.trim();
+    if (!qsStatus || !qsResults) return;
+    if (!q) {
+      qsStatus.textContent = '输入关键词实时检索 85,000+ 词离线索引…';
+      qsResults.innerHTML = '';
+      return;
+    }
+    const api = await loadQsPf();
+    if (!api) {
+      qsStatus.innerHTML = '离线搜索索引仅在构建预览/正式站可用，可前往 <a href="/search/">完整搜索页</a>。';
+      return;
+    }
+    const res = await api.search(q);
+    const items = await Promise.all(res.results.slice(0, 12).map((r) => r.data()));
+    const asciiTokens = q.match(/[A-Za-z0-9]{4,}/g) || [];
+    const filtered = asciiTokens.length
+      ? items.filter((it) => {
+          const hay = `${it.meta?.title || ''} ${it.content || ''} ${it.excerpt || ''}`.toLowerCase();
+          return asciiTokens.every((t) => hay.includes(t.toLowerCase()));
+        })
+      : items;
+    if (filtered.length === 0) {
+      qsStatus.textContent = `未找到与「${q}」匹配的页面。`;
+      qsResults.innerHTML = '';
+      return;
+    }
+    qsStatus.textContent = `找到 ${filtered.length} 条相关结果（点击直接跳转）：`;
+    qsResults.innerHTML = filtered
+      .slice(0, 8)
+      .map(
+        (it) => `<a href="${it.url}" class="qs-item"><strong>${it.meta?.title || it.url}</strong><small>${it.excerpt}</small></a>`
+      )
+      .join('');
+  }
+
+  qsOpenBtn?.addEventListener('click', openQuickSearch);
+  qsCloseBtn?.addEventListener('click', closeQuickSearch);
+  qsModal?.addEventListener('click', (e) => {
+    if (e.target === qsModal) closeQuickSearch();
+  });
+  qsInput?.addEventListener('input', () => {
+    window.clearTimeout(qsDebounce);
+    qsDebounce = window.setTimeout(() => runQuickSearch(qsInput.value), 120);
+  });
+  document.querySelectorAll<HTMLButtonElement>('.qs-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (qsInput) {
+        qsInput.value = btn.dataset.q || '';
+        runQuickSearch(qsInput.value);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (qsModal?.hidden) openQuickSearch();
+      else closeQuickSearch();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeQuickSearch();
+      closeAllDropdowns();
+      if (mobileBtn && mobileDrawer && !mobileDrawer.hidden) {
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileDrawer.hidden = true;
+        mobileBtn.focus();
+      }
+    }
+  });
+</script>

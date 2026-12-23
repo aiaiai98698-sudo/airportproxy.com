@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import StatusBadge from './StatusBadge.astro';
+import DeepGuideSection from './DeepGuideSection.astro';
+import clients from '../data/clients.json';
+import { buildItemListJsonLd } from '../lib/seo/meta';
+
+interface Props {
+  platformId: 'windows' | 'macos' | 'android' | 'ios' | 'linux' | 'openwrt';
+  platformName: string;
+  title: string;
+  h1: string;
+  description: string;
+  answerFirst: string;
+  archGuide: string;
+  channelPolicy: string;
+  checklist: string[];
+}
+
+const {
+  platformId,
+  platformName,
+  title,
+  h1,
+  description,
+  answerFirst,
+  archGuide,
+  channelPolicy,
+  checklist,
+} = Astro.props;
+
+const matchedClients = clients.filter((c) => c.platforms.includes(platformId));
+const pathname = `/clients/${platformId}/`;
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '客户端大全', path: '/clients/' },
+  { name: `${platformName} 客户端`, path: pathname },
+];
+
+const jsonLd = buildItemListJsonLd({
+  name: `${platformName} 代理客户端清单（${matchedClients.length} 款）`,
+  pathname,
+  items: matchedClients.map((c) => ({ name: c.name, path: c.canonicalUrl })),
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge badge-brand">{platformName} 平台专题</span>
+        <span class="badge badge-neutral tabular-nums">共收录 {matchedClients.length} 款档案</span>
+      </div>
+      <h1>{h1}</h1>
+      <p>{description}</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">直接结论（Answer-First）</div>
+      <p style="margin:0;">{answerFirst}</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card-compact">
+        <h2 style="font-size:18px;margin-bottom:8px;">系统版本与架构要点</h2>
+        <p class="muted" style="font-size:14px;margin:0;">{archGuide}</p>
+      </div>
+      <div class="card-compact">
+        <h2 style="font-size:18px;margin-bottom:8px;">合法获取与安全边界</h2>
+        <p class="muted" style="font-size:14px;margin:0;">{channelPolicy}</p>
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom:24px;">
+      <h2>{platformName} 平台收录客户端对照表（{matchedClients.length} 款）</h2>
+      <p class="muted" style="font-size:14px;">
+        以下均来自客户端知识库 V2.0；软件支持某系统不代表任意机场订阅自动可用，请结合订阅格式与品牌档案共同核验。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>客户端</th>
+              <th>内核</th>
+              <th>常见配置格式</th>
+              <th>授权与费用</th>
+              <th>官方来源</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matchedClients.map((c) => (
+              <tr>
+                <td>
+                  <a href={c.canonicalUrl}><strong>{c.name}</strong></a>
+                  <div style="font-size:12px;color:var(--color-muted);">{c.researchFocus}</div>
+                </td>
+                <td>{c.core.join(' / ') || '见官方说明'}</td>
+                <td>{c.configFormats.join('、') || '待核'}</td>
+                <td style="font-size:13px;">{c.pricing}</td>
+                <td>
+                  {c.officialEntry ? (
+                    <a href={c.officialEntry} target="_blank" rel="noopener noreferrer">官方项目/商店 ↗</a>
+                  ) : (
+                    <StatusBadge status="unverified" />
+                  )}
+                </td>
+                <td>
+                  <a href={`/tools/access-check/?os=${platformId}&client=${c.clientId}&format=unknown&brand=guangsuyun`} class="btn btn-outline btn-sm">
+                    兼容检查
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card prose">
+      <h2>{platformName} 安装与导入前必查清单</h2>
+      <ul>
+        {checklist.map((item) => <li>{item}</li>)}
+      </ul>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href={`/tools/access-check/?os=${platformId}`} class="btn btn-primary btn-sm">以 {platformName} 启动接入检查器</a>
+        <a href="/guides/subscription-formats/" class="btn btn-outline btn-sm">查看订阅格式对照</a>
+        <a href="/diagnosis/subscription-failed/" class="btn btn-outline btn-sm">订阅导入失败排查</a>
+      </div>
+    </section>
+
+    <DeepGuideSection entryId={`clients-${platformId}`} headingId={`clients-${platformId}-handbook`} />
+  </div>
+</BaseLayout>

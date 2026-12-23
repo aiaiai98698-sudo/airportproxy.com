@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+
+interface Props {
+  entryId: string;
+}
+
+const { entryId } = Astro.props;
+const allEntities = await getCollection('entities');
+const entry = allEntities.find((e) => e.id === entryId);
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const h2Headings = rendered?.headings.filter((h) => h.depth === 2) || [];
+---
+
+{entry && Content && (
+  <section class="entity-deep-wrap" id="entity-deep-review" aria-labelledby="entity-deep-title" style="margin-top:24px;">
+    <div class="card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <span class="badge badge-brand">A 级深度评测与工程手册</span>
+        <span class="badge badge-neutral">更新日期：{entry.data.updatedAt}</span>
+      </div>
+      <h2 id="entity-deep-title" style="margin-bottom:8px;">{entry.data.sectionTitle}</h2>
+      {entry.data.sectionSubtitle && (
+        <p class="muted" style="margin-bottom:14px;font-size:14.5px;">{entry.data.sectionSubtitle}</p>
+      )}
+      {h2Headings.length > 0 && (
+        <nav class="entity-toc" aria-label="深评章节目录" data-pagefind-ignore="all">
+          {h2Headings.map((h) => (
+            <a href={`#${h.slug}`} class="chip-link">{h.text}</a>
+          ))}
+        </nav>
+      )}
+      <div class="prose entity-prose" style="margin-top:18px;">
+        <Content />
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .entity-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+  .entity-prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .entity-prose :global(blockquote) {
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: var(--color-warn-bg);
+    border-left: 4px solid var(--color-warn);
+    border-radius: 8px;
+    color: #7D460E;
+    font-size: 14px;
+  }
+</style>

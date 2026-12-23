@@ -1,0 +1,76 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import plans from '../../../data/plans.json';
+
+const entry = await getEntry('clusters', 'recommend-beginner');
+if (!entry) throw new Error('Missing recommend-beginner');
+const { Content, headings } = await render(entry);
+
+const beginnerPlans = plans
+  .filter((p) => p.sourceStatus !== 'historical' && p.billingCycle === 'monthly' && p.firstPayment !== null && p.firstPayment <= 25)
+  .sort((a, b) => (a.firstPayment ?? 99) - (b.firstPayment ?? 99))
+  .slice(0, 12);
+---
+
+<ArticleLayout
+  title="新手入门机场怎么选？低首付、客户端门槛与避坑清单｜机场代理"
+  h1="新手入门机场怎么选：先确认客户端，再选低首付月付"
+  description="面向首次接触机场代理的用户，整理客户端易用性、25元以内月付首付档位、年付折算误区及购前核查步骤。"
+  answerFirst="新手首次购买机场代理应遵循三原则：第一，先在自己的设备上安装合法官方客户端并确认支持订阅格式；第二，首次付款优先选择 15–25 元月付低门槛档位验证本地网络，避免尚未实测就支付年付；第三，切勿因“折合几元/月”的年付宣传忽略实际首付现金。"
+  pathname="/recommend/beginner/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '机场推荐', path: '/recommend/' },
+    { name: '新手入门选型', path: '/recommend/beginner/' },
+  ]}
+  categoryLabel="场景选型"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '代理接入与兼容性检查器', href: '/tools/access-check/', desc: '先核对您的设备与客户端' },
+    { label: '机场代理与 VPN 区别', href: '/guides/proxy-vpn/', desc: '5 分钟厘清代理基本概念' },
+    { label: '光速云旗舰评测', href: '/brands/guangsuyun/', desc: '查看极速版25元月付与客户端条件' },
+  ]}
+>
+  <h2>一、新手最容易踩的 3 个接入误区</h2>
+  <ol>
+    <li><strong>先付款再找软件</strong>：尤其是 iOS 用户，未提前准备正规 App Store 客户端就购买了仅提供第三方订阅的服务，导致无法导入。</li>
+    <li><strong>混淆折算月价与首次实付</strong>：例如某套餐标称折合 8.25 元/月，实为 99 元年付，首次需全额支付且通常无条件退款困难。</li>
+    <li><strong>在非官方渠道下载客户端</strong>：搜索来历不明的安装包或所谓“共享账号”会带来隐私与账号安全风险，请一律通过 <a href="/clients/">客户端档案库</a> 中的官方仓库或正规商店获取。</li>
+  </ol>
+
+  <h2>二、资料库中 25 元以内月付档位参考（按首次实付升序，前 12 档）</h2>
+  <p>以下记录全部为授权文档原始价格，当前在售状态待核验，仅供横向比较首付现金门槛：</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名称</th>
+          <th>首次实付</th>
+          <th>流量额度</th>
+          <th>查看档案</th>
+        </tr>
+      </thead>
+      <tbody class="tabular-nums">
+        {beginnerPlans.map((p) => (
+          <tr>
+            <td><strong>{p.brandName}</strong></td>
+            <td>{p.planName}</td>
+            <td>¥{p.firstPayment}</td>
+            <td>{p.rawTraffic}</td>
+            <td><a href={`/brands/${p.brandId}/`}>核查条件 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>三、推荐操作路径</h2>
+  <p>
+    建议新手先阅读 <a href="/guides/subscription/">机场订阅与导入原理</a>，随后使用 <a href="/tools/access-check/">代理接入检查器</a> 生成待核查清单，最后在 <a href="/tools/plan-match/">预算匹配工具</a> 中输入可接受的首次现金上限筛选套餐。
+  </p>
+
+  <Content />
+</ArticleLayout>

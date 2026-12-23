@@ -1,0 +1,39 @@
+:root {
+  /* Core brand palette (Section 06) */
+  --color-bg: #F3F6FA;
+  --color-hero: #14243E;
+  --color-hero-deep: #0E1B30;
+  --color-text: #182B49;
+  --color-brand: #2258D2;
+  --color-brand-hover: #1B47AE;
+  --color-muted: #526681;
+  --color-border: #DCE4EE;
+  --color-accent-soft: #EAF0FC;
+  --color-surface: #FFFFFF;
+  --color-research: #187A78;
+  --color-research-soft: #E7F5F4;
+  --color-warn: #A56018;
+  --color-warn-bg: #FDF8EE;
+  --color-warn-border: #F2DBB3;
+  --color-danger: #B42318;
+  --color-danger-bg: #FEF3F2;
+  --color-danger-border: #FECDCA;
+  --color-ok: #067647;
+  --color-ok-bg: #ECFDF3;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 84px;
+  --gap-sm: 12px;
+  --gap-md: 20px;
+  --gap-lg: 24px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(20, 36, 62, 0.05);
+  --shadow-md: 0 6px 20px rgba(20, 36, 62, 0.08);
+}

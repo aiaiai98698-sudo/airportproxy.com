@@ -1,0 +1,1356 @@
+[
+  {
+    "brandId": "guangsuyun",
+    "name": "光速云",
+    "displayOrder": 1,
+    "canonicalUrl": "/brands/guangsuyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": "2020年（资料记载）",
+    "couponCode": "AMM",
+    "planCount": 7,
+    "minFirstPaymentMonthly": 25,
+    "minFirstPaymentAnnual": 99,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL",
+      "IPLC",
+      "企业级内网专线"
+    ],
+    "clientsMentioned": [
+      "自研客户端",
+      "Clash",
+      "Shadowrocket"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料记载提供自研客户端，支持系统版本需核验",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "flclash",
+        "clash-mi",
+        "shadowrocket",
+        "stash",
+        "hiddify",
+        "karing"
+      ],
+      "subscriptionFormats": [
+        "clash_yaml",
+        "shadowrocket_uri"
+      ],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL",
+        "IPLC",
+        "企业级内网专线"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "专门主推资料详细列有极速版(25元/月)、轻量版(99元/年)、定制版(680元/月)及致敬斯诺克147永久套餐(147元一次性)；V2.2总表另载流光版(34元)、量子版(68元)、无界版(138元)。未列档位不得直接判定下架，以官网实时售卖为准。",
+      "优惠码 AMM 具体折扣与适用范围待核验；资料明确标注轻量版和147一次性套餐不打折。",
+      "轻量版99元/年折合8.25元/月，但首次实际付款仍为99元；147元一次性247GB不按月重置，需核对实际有效规则。"
+    ]
+  },
+  {
+    "brandId": "twilight",
+    "name": "暮光加速",
+    "displayOrder": 2,
+    "canonicalUrl": "/brands/twilight/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2023年（资料记载）",
+    "couponCode": "muguang5555",
+    "planCount": 9,
+    "minFirstPaymentMonthly": 20,
+    "minFirstPaymentAnnual": 109,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VLESS"
+    ],
+    "routes": [
+      "BGP",
+      "中转"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料以第三方通用订阅为主",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "flclash",
+        "v2rayn",
+        "v2rayng",
+        "shadowrocket",
+        "stash",
+        "hiddify"
+      ],
+      "subscriptionFormats": [
+        "clash_yaml",
+        "v2ray_uri"
+      ],
+      "protocols": [
+        "Shadowsocks",
+        "Trojan",
+        "VLESS"
+      ],
+      "routes": [
+        "BGP",
+        "中转"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "flycat",
+    "name": "飞猫云",
+    "displayOrder": 3,
+    "canonicalUrl": "/brands/flycat/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2023年（资料记载）",
+    "couponCode": "flycat888",
+    "planCount": 7,
+    "minFirstPaymentMonthly": 25,
+    "minFirstPaymentAnnual": 84,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "routes": [
+      "IEPL",
+      "中转"
+    ],
+    "clientsMentioned": [
+      "专属客户端",
+      "Clash"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料记载提供专属客户端",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "shadowrocket",
+        "v2rayng"
+      ],
+      "subscriptionFormats": [
+        "clash_yaml",
+        "proprietary"
+      ],
+      "protocols": [
+        "VLESS",
+        "Trojan"
+      ],
+      "routes": [
+        "IEPL",
+        "中转"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "breezenet",
+    "name": "微风网络",
+    "displayOrder": 4,
+    "canonicalUrl": "/brands/breezenet/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": "2023年（资料记载）",
+    "couponCode": "flat888",
+    "planCount": 6,
+    "minFirstPaymentMonthly": 27,
+    "minFirstPaymentAnnual": 137,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "第三方客户端订阅为主",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "v2rayn",
+        "v2rayng",
+        "shadowrocket",
+        "flclash",
+        "hiddify"
+      ],
+      "subscriptionFormats": [
+        "clash_yaml",
+        "v2ray_uri"
+      ],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "存在历史摘要冲突：旧摘要曾记录「7元/月、50GB」，而 V2.2 详细价格表记录清风年付为 137元/年（100GB/月，折合约11.42元/月）。旧摘要仅作历史修订记录保留，不覆盖现行详表。"
+    ]
+  },
+  {
+    "brandId": "dalaoyun",
+    "name": "大佬云",
+    "displayOrder": 5,
+    "canonicalUrl": "/brands/dalaoyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "dly888",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "xingdaomeng",
+    "name": "星岛梦",
+    "displayOrder": 6,
+    "canonicalUrl": "/brands/xingdaomeng/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2020年（资料记载）",
+    "couponCode": "nmw888",
+    "planCount": 9,
+    "minFirstPaymentMonthly": 25,
+    "minFirstPaymentAnnual": 96,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "jilianyun",
+    "name": "极连云",
+    "displayOrder": 7,
+    "canonicalUrl": "/brands/jilianyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "ji8888",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "speedworld",
+    "name": "速界",
+    "displayOrder": 8,
+    "canonicalUrl": "/brands/speedworld/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "sss1111",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "invisible",
+    "name": "隐形人",
+    "displayOrder": 9,
+    "canonicalUrl": "/brands/invisible/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": null,
+    "planCount": 9,
+    "minFirstPaymentMonthly": 24,
+    "minFirstPaymentAnnual": 109,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "routes": [
+      "IPLC"
+    ],
+    "clientsMentioned": [
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料记载提供专属客户端，第三方订阅支持需按套餐核验",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "shadowrocket"
+      ],
+      "subscriptionFormats": [
+        "proprietary",
+        "clash_yaml"
+      ],
+      "protocols": [
+        "VLESS",
+        "Trojan"
+      ],
+      "routes": [
+        "IPLC"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "存在流量口径冲突：旧摘要曾提及 100GB，V2.2 详细价格表记录为 24元/月 144GB。两份口径并列保留待核实。"
+    ]
+  },
+  {
+    "brandId": "u1s1",
+    "name": "U1S1",
+    "displayOrder": 10,
+    "canonicalUrl": "/brands/u1s1/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": "akaka",
+    "planCount": 5,
+    "minFirstPaymentMonthly": 20,
+    "minFirstPaymentAnnual": 96,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": true,
+    "protocols": [],
+    "routes": [
+      "IPLC"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "IPLC"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "weitu",
+    "name": "唯兔云",
+    "displayOrder": 11,
+    "canonicalUrl": "/brands/weitu/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2023年（资料记载）",
+    "couponCode": "weitu666",
+    "planCount": 10,
+    "minFirstPaymentMonthly": 14.9,
+    "minFirstPaymentAnnual": 79.9,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "Trojan"
+    ],
+    "routes": [
+      "IPLC"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "Trojan"
+      ],
+      "routes": [
+        "IPLC"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "guangnianti",
+    "name": "光年梯",
+    "displayOrder": 12,
+    "canonicalUrl": "/brands/guangnianti/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": "gnt6666",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "kuaili",
+    "name": "快狸",
+    "displayOrder": 13,
+    "canonicalUrl": "/brands/kuaili/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": null,
+    "couponCode": "kl888",
+    "planCount": 6,
+    "minFirstPaymentMonthly": 15,
+    "minFirstPaymentAnnual": 120,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "中转"
+    ],
+    "clientsMentioned": [
+      "自研客户端",
+      "Clash",
+      "Shadowrocket"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提示第三方订阅存在限制，须先确认所选套餐是否开放第三方订阅",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [
+        "proprietary"
+      ],
+      "protocols": [],
+      "routes": [
+        "中转"
+      ],
+      "evidenceStatus": "conflict"
+    },
+    "conflictNotes": [
+      "原始入口链接存在格式异常（原文含双 HTTPS 前缀），已完整保留原文并暂停商业展示，待人工核验正确入口。",
+      "资料注明第三方订阅支持存在限制，购买前需确认是否支持 Clash/Shadowrocket 等通用客户端。"
+    ]
+  },
+  {
+    "brandId": "ermaoyun",
+    "name": "二猫云",
+    "displayOrder": 14,
+    "canonicalUrl": "/brands/ermaoyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2023年（资料记载）",
+    "couponCode": "ermao5555",
+    "planCount": 6,
+    "minFirstPaymentMonthly": 20,
+    "minFirstPaymentAnnual": 89,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "定制客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "roxi",
+    "name": "Roxi",
+    "displayOrder": 15,
+    "canonicalUrl": "/brands/roxi/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": null,
+    "couponCode": null,
+    "planCount": 6,
+    "minFirstPaymentMonthly": 18.75,
+    "minFirstPaymentAnnual": 180,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "Clash",
+      "Shadowrocket"
+    ],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "shadowrocket",
+        "flclash"
+      ],
+      "subscriptionFormats": [
+        "clash_yaml"
+      ],
+      "protocols": [],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "计费周期包含月付、季付、年付及免费/VIP/SVIP多档权益，设备数与流量重置口径需结合具体档位逐项核验。"
+    ]
+  },
+  {
+    "brandId": "xiaoming-cloud",
+    "name": "小明 Cloud",
+    "displayOrder": 16,
+    "canonicalUrl": "/brands/xiaoming-cloud/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "xm688",
+    "planCount": 5,
+    "minFirstPaymentMonthly": 5,
+    "minFirstPaymentAnnual": 20,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "内网穿透"
+    ],
+    "clientsMentioned": [
+      "Clash",
+      "Shadowrocket"
+    ],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [
+        "clash-verge-rev",
+        "shadowrocket",
+        "flclash"
+      ],
+      "subscriptionFormats": [
+        "clash_yaml"
+      ],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "内网穿透"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "需严格区分月度流量与年度总流量：365天-600G（20元）与 365天-2000G（40元）为365天周期总量口径，不得误标为每月600GB或每月2000GB。"
+    ]
+  },
+  {
+    "brandId": "worryfree",
+    "name": "无忧链接",
+    "displayOrder": 17,
+    "canonicalUrl": "/brands/worryfree/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": "wuyou666",
+    "planCount": 7,
+    "minFirstPaymentMonthly": 19,
+    "minFirstPaymentAnnual": 79,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [],
+    "routes": [
+      "直连"
+    ],
+    "clientsMentioned": [
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "直连"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "价格档位（79元MINI、19元月付等）、优惠条件及专属客户端/第三方订阅边界需独立复核。"
+    ]
+  },
+  {
+    "brandId": "firefly",
+    "name": "Firefly",
+    "displayOrder": 18,
+    "canonicalUrl": "/brands/firefly/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": null,
+    "couponCode": "firefly",
+    "planCount": 26,
+    "minFirstPaymentMonthly": 25,
+    "minFirstPaymentAnnual": 96,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IPLC"
+    ],
+    "clientsMentioned": [
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IPLC"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "原始资料包含多个候选入口链接，当前均标记为多候选待核验状态，暂不启用单一商业跳转。"
+    ]
+  },
+  {
+    "brandId": "yuzoucloud",
+    "name": "宇宙云",
+    "displayOrder": 19,
+    "canonicalUrl": "/brands/yuzoucloud/",
+    "isHistoricalArchive": true,
+    "evidenceStatus": "historical",
+    "operatingSince": null,
+    "couponCode": "YUZHOU553",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [],
+      "evidenceStatus": "historical"
+    },
+    "conflictNotes": [
+      "历史归档品牌（资料记载历史96元年付等），当前在售与运营状态未核验。"
+    ]
+  },
+  {
+    "brandId": "civetnet",
+    "name": "灵猫网络",
+    "displayOrder": 20,
+    "canonicalUrl": "/brands/civetnet/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": null,
+    "planCount": 6,
+    "minFirstPaymentMonthly": 25,
+    "minFirstPaymentAnnual": 85,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": true,
+    "protocols": [],
+    "routes": [],
+    "clientsMentioned": [
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "yifanyun",
+    "name": "一翻云",
+    "displayOrder": 21,
+    "canonicalUrl": "/brands/yifanyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": "1FLYYUN",
+    "planCount": 8,
+    "minFirstPaymentMonthly": 20,
+    "minFirstPaymentAnnual": 98,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS",
+      "Shadowsocks",
+      "Hysteria 2"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS",
+        "Shadowsocks",
+        "Hysteria 2"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "sogoyun",
+    "name": "SOGO云",
+    "displayOrder": 22,
+    "canonicalUrl": "/brands/sogoyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": null,
+    "couponCode": null,
+    "planCount": 9,
+    "minFirstPaymentMonthly": 25,
+    "minFirstPaymentAnnual": 98,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL",
+      "BGP"
+    ],
+    "clientsMentioned": [
+      "自研客户端",
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL",
+        "BGP"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "kexinyun",
+    "name": "可信云",
+    "displayOrder": 23,
+    "canonicalUrl": "/brands/kexinyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "kkk333",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "flashleap",
+    "name": "闪跃",
+    "displayOrder": 24,
+    "canonicalUrl": "/brands/flashleap/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": null,
+    "couponCode": "shanyue",
+    "planCount": 5,
+    "minFirstPaymentMonthly": 24,
+    "minFirstPaymentAnnual": 96,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": true,
+    "protocols": [],
+    "routes": [
+      "IPLC"
+    ],
+    "clientsMentioned": [
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "IPLC"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "globalcloud",
+    "name": "全球云",
+    "displayOrder": 25,
+    "canonicalUrl": "/brands/globalcloud/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": null,
+    "couponCode": null,
+    "planCount": 9,
+    "minFirstPaymentMonthly": 20,
+    "minFirstPaymentAnnual": 99,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": true,
+    "protocols": [
+      "Trojan",
+      "Shadowsocks"
+    ],
+    "routes": [
+      "IEPL",
+      "IPLC",
+      "BGP",
+      "中转"
+    ],
+    "clientsMentioned": [
+      "专属客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "Trojan",
+        "Shadowsocks"
+      ],
+      "routes": [
+        "IEPL",
+        "IPLC",
+        "BGP",
+        "中转"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "shandianshu",
+    "name": "闪电鼠",
+    "displayOrder": 26,
+    "canonicalUrl": "/brands/shandianshu/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "sd88",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "yunjiexian",
+    "name": "云界线",
+    "displayOrder": 27,
+    "canonicalUrl": "/brands/yunjiexian/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "conflict",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "yjx888",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": [
+      "原始资料记录双入口候选，需在发布前由人工核验有效归属域名。"
+    ]
+  },
+  {
+    "brandId": "liulianyun",
+    "name": "榴莲云",
+    "displayOrder": 28,
+    "canonicalUrl": "/brands/liulianyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "ll88",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "shenxing",
+    "name": "神行加速",
+    "displayOrder": 29,
+    "canonicalUrl": "/brands/shenxing/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "xs0077",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "huanqiuti",
+    "name": "环球梯",
+    "displayOrder": 30,
+    "canonicalUrl": "/brands/huanqiuti/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2024年（资料记载）",
+    "couponCode": "HQ66",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "tiziyun",
+    "name": "梯子云",
+    "displayOrder": 31,
+    "canonicalUrl": "/brands/tiziyun/",
+    "isHistoricalArchive": false,
+    "evidenceStatus": "user_supplied",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": "tiziyun",
+    "planCount": 0,
+    "minFirstPaymentMonthly": null,
+    "minFirstPaymentAnnual": null,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [
+      "自研客户端"
+    ],
+    "compatibility": {
+      "proprietaryClient": true,
+      "proprietaryNote": "资料提及专属/定制客户端，具体系统版本待核验",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "user_supplied"
+    },
+    "conflictNotes": []
+  },
+  {
+    "brandId": "lingdongcloud",
+    "name": "灵动云",
+    "displayOrder": 32,
+    "canonicalUrl": "/brands/lingdongcloud/",
+    "isHistoricalArchive": true,
+    "evidenceStatus": "historical",
+    "operatingSince": "2025年（资料记载）",
+    "couponCode": null,
+    "planCount": 29,
+    "minFirstPaymentMonthly": 20,
+    "minFirstPaymentAnnual": 99,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": false,
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [
+        "VLESS",
+        "Trojan"
+      ],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "historical"
+    },
+    "conflictNotes": [
+      "历史归档品牌（2026-08-09历史价格记录），不代表当前实时在售状态。"
+    ]
+  },
+  {
+    "brandId": "wavenet",
+    "name": "浪网",
+    "displayOrder": 33,
+    "canonicalUrl": "/brands/wavenet/",
+    "isHistoricalArchive": true,
+    "evidenceStatus": "historical",
+    "operatingSince": null,
+    "couponCode": null,
+    "planCount": 29,
+    "minFirstPaymentMonthly": 30,
+    "minFirstPaymentAnnual": 119,
+    "hasOnetimePlan": true,
+    "hasHistoricalSpeed": false,
+    "protocols": [],
+    "routes": [
+      "IEPL"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "IEPL"
+      ],
+      "evidenceStatus": "historical"
+    },
+    "conflictNotes": [
+      "历史归档品牌（含历史商业2000G及部分缺失流量字段记录），缺失值保持 null，不做填补。"
+    ]
+  },
+  {
+    "brandId": "edgenova",
+    "name": "边缘节点",
+    "displayOrder": 34,
+    "canonicalUrl": "/brands/edgenova/",
+    "isHistoricalArchive": true,
+    "evidenceStatus": "historical",
+    "operatingSince": null,
+    "couponCode": "TH888",
+    "planCount": 18,
+    "minFirstPaymentMonthly": 15,
+    "minFirstPaymentAnnual": 108,
+    "hasOnetimePlan": false,
+    "hasHistoricalSpeed": false,
+    "protocols": [],
+    "routes": [
+      "IPLC",
+      "直连"
+    ],
+    "clientsMentioned": [],
+    "compatibility": {
+      "proprietaryClient": false,
+      "proprietaryNote": "资料未记载专属客户端，以第三方订阅或待核验为准",
+      "thirdPartyClients": [],
+      "subscriptionFormats": [],
+      "protocols": [],
+      "routes": [
+        "IPLC",
+        "直连"
+      ],
+      "evidenceStatus": "historical"
+    },
+    "conflictNotes": [
+      "历史归档品牌（历史极界套餐、限时月付与年付资料），当前可用性未核验。"
+    ]
+  }
+]

@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+import clients from '../../data/clients.json';
+import { buildItemListJsonLd } from '../../lib/seo/meta';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '客户端大全', path: '/clients/' },
+];
+
+const platforms = [
+  { id: 'windows', label: 'Windows', href: '/clients/windows/' },
+  { id: 'macos', label: 'macOS', href: '/clients/macos/' },
+  { id: 'android', label: 'Android', href: '/clients/android/' },
+  { id: 'ios', label: 'iOS / iPadOS', href: '/clients/ios/' },
+  { id: 'linux', label: 'Linux', href: '/clients/linux/' },
+  { id: 'openwrt', label: 'OpenWrt', href: '/clients/openwrt/' },
+];
+
+const jsonLd = buildItemListJsonLd({
+  name: '机场代理客户端大全（28 份独立软件档案）',
+  pathname: '/clients/',
+  items: clients.map((c) => ({ name: c.name, path: c.canonicalUrl })),
+});
+---
+
+<BaseLayout
+  title="机场客户端与代理软件大全｜Windows、macOS、Android、iOS、Linux、OpenWrt｜机场代理"
+  description="完整收录 28 份代理客户端档案与六大平台专题，清晰区分第三方客户端、品牌专属端、网络内核、协议与订阅格式，仅提供官方合法入口。"
+  pathname="/clients/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>机场代理客户端大全（28 份独立档案 · 六大平台）</h1>
+      <p>
+        第三方通用客户端是本地配置与连接管理工具，与机场服务、套餐权益、协议和订阅格式分属不同实体。本站仅登记核验官方仓库与正规应用商店入口。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="notice notice-info" style="margin-bottom:20px;">
+      <strong>实体分层提醒：</strong>购买机场套餐不必然包含付费客户端（如 iOS 商店软件）授权；安装某协议支持的客户端（如 VLESS）也不自动等同于兼容某品牌的封闭订阅。建议使用
+      <a href="/tools/access-check/">代理接入与兼容性检查器</a> 逐层核对。
+    </div>
+
+    <div class="grid-6" style="margin-bottom:24px;">
+      {platforms.map((p) => {
+        const cnt = clients.filter((c) => c.platforms.includes(p.id)).length;
+        return (
+          <a href={p.href} class="card-compact" style="text-align:center;color:var(--color-text);">
+            <strong style="display:block;font-size:16px;">{p.label}</strong>
+            <span class="muted tabular-nums" style="font-size:13px;">{cnt} 款档案 →</span>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="card-compact" data-pagefind-ignore="all" style="margin-bottom:20px;">
+      <div class="client-filter-row">
+        <input type="search" id="client-search" placeholder="搜索客户端名、内核（Mihomo/sing-box/Xray）或格式…" aria-label="搜索客户端" />
+        <select id="client-platform-filter" aria-label="按平台筛选">
+          <option value="all">全部六大平台（28 款）</option>
+          {platforms.map((p) => <option value={p.id}>{p.label}</option>)}
+        </select>
+        <select id="client-format-filter" aria-label="按配置格式筛选">
+          <option value="all">全部配置格式</option>
+          <option value="clash_yaml">Clash YAML</option>
+          <option value="singbox_json">sing-box JSON</option>
+          <option value="v2ray_uri">通用节点 URI / Xray</option>
+          <option value="shadowrocket_uri">Shadowrocket</option>
+          <option value="surge_conf">Surge Conf</option>
+        </select>
+        <button type="button" id="client-reset" class="btn btn-outline btn-sm">重置</button>
+      </div>
+      <div id="client-count" class="muted" style="font-size:13px;margin-top:8px;">共显示 28 款客户端</div>
+    </div>
+
+    <div class="grid-3" id="clients-grid">
+      {clients.map((c) => (
+        <article
+          class="card-compact client-card"
+          data-client-card
+          data-platforms={c.platforms.join(',')}
+          data-formats={c.subscriptionFormats.join(',')}
+          data-text={`${c.name} ${c.core.join(' ')} ${c.configFormats.join(' ')} ${c.platformRaw} ${c.researchFocus}`.toLowerCase()}
+        >
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="badge badge-neutral tabular-nums">#{String(c.order).padStart(2, '0')}</span>
+            <StatusBadge status={c.evidenceStatus} label="资料档案" />
+          </div>
+          <h2 style="font-size:18px;margin-bottom:6px;"><a href={c.canonicalUrl} style="color:var(--color-text);">{c.name}</a></h2>
+          <p class="muted" style="font-size:13px;margin-bottom:8px;">平台：{c.platformRaw}</p>
+          <p style="font-size:13.5px;margin-bottom:10px;">内核：{c.core.join(' / ') || '见官方说明'}｜格式：{c.configFormats.join('、')}</p>
+          <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href={c.canonicalUrl} class="btn btn-outline btn-sm" style="flex:1;">查看档案</a>
+            {c.officialEntry && (
+              <a href={c.officialEntry} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">官方入口 ↗</a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div id="client-empty" class="notice notice-warn" hidden style="margin-top:16px;">未找到符合条件的客户端档案，请重置筛选条件。</div>
+
+    <DeepGuideSection entryId="clients-hub" headingId="clients-hub-handbook" />
+  </div>
+</BaseLayout>
+
+<style>
+  .client-filter-row {
+    display: grid;
+    grid-template-columns: 1fr 180px 180px auto;
+    gap: 10px;
+  }
+  .client-card {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 820px) {
+    .client-filter-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const qEl = document.getElementById('client-search') as HTMLInputElement | null;
+  const pEl = document.getElementById('client-platform-filter') as HTMLSelectElement | null;
+  const fEl = document.getElementById('client-format-filter') as HTMLSelectElement | null;
+  const rEl = document.getElementById('client-reset');
+  const cntEl = document.getElementById('client-count');
+  const emptyEl = document.getElementById('client-empty');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-client-card]')];
+
+  function filterClients() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const p = pEl?.value || 'all';
+    const f = fEl?.value || 'all';
+    let n = 0;
+    for (const c of cards) {
+      const okQ = !q || (c.dataset.text || '').includes(q);
+      const okP = p === 'all' || (c.dataset.platforms || '').split(',').includes(p);
+      const okF = f === 'all' || (c.dataset.formats || '').split(',').includes(f);
+      const show = okQ && okP && okF;
+      c.hidden = !show;
+      if (show) n++;
+    }
+    if (cntEl) cntEl.textContent = `共显示 ${n} / ${cards.length} 款客户端`;
+    if (emptyEl) emptyEl.hidden = n > 0;
+  }
+
+  qEl?.addEventListener('input', filterClients);
+  pEl?.addEventListener('change', filterClients);
+  fEl?.addEventListener('change', filterClients);
+  rEl?.addEventListener('click', () => {
+    if (qEl) qEl.value = '';
+    if (pEl) pEl.value = 'all';
+    if (fEl) fEl.value = 'all';
+    filterClients();
+  });
+</script>

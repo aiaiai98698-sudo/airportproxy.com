@@ -1,0 +1,18 @@
+---
+import PlatformClientsPage from '../../../components/PlatformClientsPage.astro';
+---
+<PlatformClientsPage
+  platformId="linux"
+  platformName="Linux"
+  title="Linux 代理客户端大全：桌面图形端与 v2rayA 网关指南｜机场代理"
+  h1="Linux 代理客户端指南：发行版包格式与无桌面网关方案"
+  description="汇总适用于 Ubuntu、Debian、Fedora、Arch 及无桌面 Linux 环境的代理客户端，涵盖 Clash Verge Rev、FlClash、v2rayA 与 sing-box for Desktop。"
+  answerFirst="Linux 用户应先区分使用场景：带图形界面的桌面发行版（Ubuntu/Fedora/Arch）可选 Clash Verge Rev、FlClash 或 sing-box for Desktop；无桌面环境或局域网透明代理场景则更适合基于 Web UI 管理的 v2rayA 或直接托管 Mihomo/sing-box 核心服务。"
+  archGuide="需核对发行版包格式（.deb / .rpm / AppImage / AUR）以及处理器架构（x86_64 vs aarch64/ARM64），同时注意 Wayland 与 X11 桌面下托盘图标及系统代理环境变量（HTTP_PROXY/ALL_PROXY）的差异。"
+  channelPolicy="优先使用发行版官方源、软件官方 GitHub Release 或官方容器镜像，验证签名与权限边界，避免运行来历不明的一键闭源安装脚本。"
+  checklist={[
+    '核对发行版（Debian/Ubuntu/Fedora/Arch）与架构（x86_64/aarch64）。',
+    '命令行工具（curl、git、npm）常不自动继承桌面 GUI 系统代理，需要配合环境变量或 TUN 模式。',
+    '启用 TUN 模式需确认内核支持 tun 模块及 systemd / root 权限边界。',
+  ]}
+/>

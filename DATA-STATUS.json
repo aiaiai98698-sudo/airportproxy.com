@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-12-22",
+  "domain": "airportproxy.com",
+  "brand": "机场代理",
+  "sourcesCount": 10,
+  "sourcesFound": 10,
+  "summary": {
+    "brandsTotal": 34,
+    "brandsCommercial": 15,
+    "brandsOther": 19,
+    "rawPriceRows": 231,
+    "normalizedPlans": 231,
+    "verifiedInStockPlans": 0,
+    "brandCandidateKeywords": 816,
+    "brandCandidateFaqs": 204,
+    "clientsTotal": 28,
+    "clientPlatforms": 6,
+    "performanceBrands": 16,
+    "performanceRecords": 80,
+    "aiToolsTotal": 45,
+    "aiShortDramaTotal": 40,
+    "aiShortDramaReusedEntities": 22,
+    "freeResourcesTotal": 48,
+    "softwareTasksTotal": 50,
+    "softwareUniquePrimaryIds": 48,
+    "affiliatesTotal": 34,
+    "affiliatesEnabled": 0
+  },
+  "conflictsAndAnomalies": [
+    {
+      "brandId": "breezenet",
+      "type": "price_traffic_conflict",
+      "note": "存在历史摘要冲突：旧摘要曾记录「7元/月、50GB」，而 V2.2 详细价格表记录清风年付为 137元/年（100GB/月，折合约11.42元/月）。旧摘要仅作历史修订记录保留，不覆盖现行详表。"
+    },
+    {
+      "brandId": "invisible",
+      "type": "traffic_conflict",
+      "note": "存在流量口径冲突：旧摘要曾提及 100GB，V2.2 详细价格表记录为 24元/月 144GB。两份口径并列保留待核实。"
+    },
+    {
+      "brandId": "xiaoming-cloud",
+      "type": "period_scope_clarification",
+      "note": "需严格区分月度流量与年度总流量：365天-600G（20元）与 365天-2000G（40元）为365天周期总量口径，不得误标为每月600GB或每月2000GB。"
+    },
+    {
+      "brandId": "kuaili",
+      "type": "malformed_url_and_subscription_limit",
+      "note": "原始入口链接存在格式异常（原文含双 HTTPS 前缀），已完整保留原文并暂停商业展示，待人工核验正确入口。 资料注明第三方订阅支持存在限制，购买前需确认是否支持 Clash/Shadowrocket 等通用客户端。"
+    },
+    {
+      "brandId": "roxi",
+      "type": "billing_cycle_and_tier_verification",
+      "note": "计费周期包含月付、季付、年付及免费/VIP/SVIP多档权益，设备数与流量重置口径需结合具体档位逐项核验。"
+    },
+    {
+      "brandId": "firefly",
+      "type": "multi_candidate_url",
+      "note": "原始资料包含多个候选入口链接，当前均标记为多候选待核验状态，暂不启用单一商业跳转。"
+    },
+    {
+      "brandId": "yunjiexian",
+      "type": "multi_candidate_url",
+      "note": "原始资料记录双入口候选，需在发布前由人工核验有效归属域名。"
+    },
+    {
+      "brandId": "worryfree",
+      "type": "price_promo_subscription_unverified",
+      "note": "价格档位（79元MINI、19元月付等）、优惠条件及专属客户端/第三方订阅边界需独立复核。"
+    },
+    {
+      "brandId": "guangsuyun",
+      "type": "dual_source_tier_delta_and_promo_unverified",
+      "note": "专门主推资料详细列有极速版(25元/月)、轻量版(99元/年)、定制版(680元/月)及致敬斯诺克147永久套餐(147元一次性)；V2.2总表另载流光版(34元)、量子版(68元)、无界版(138元)。未列档位不得直接判定下架，以官网实时售卖为准。 优惠码 AMM 具体折扣与适用范围待核验；资料明确标注轻量版和147一次性套餐不打折。 轻量版99元/年折合8.25元/月，但首次实际付款仍为99元；147元一次性247GB不按月重置，需核对实际有效规则。"
+    },
+    {
+      "brandId": "yuzoucloud,lingdongcloud,wavenet,edgenova",
+      "type": "historical_archive_status",
+      "note": "4家历史归档品牌（含浪网缺失流量字段保存为null），当前在售及运营状态均未独立核验。"
+    }
+  ],
+  "files": [
+    {
+      "key": "chart_style",
+      "label": "01 机场品牌图表样式 V2.0",
+      "filename": "机场品牌图表样式.txt",
+      "sourceLocation": "private/sources/机场品牌图表样式.txt",
+      "version": "V2.0",
+      "found": true,
+      "bytes": 32798,
+      "lines": 281,
+      "sha256": "2e3aaa677574cd50eff4722ff6aef416a9bc1cf9078297e6f13cdcee0aa64d01",
+      "rawRecordCount": "规范文档",
+      "dedupEntityCount": "工程治理基准",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "content_matrix",
+      "label": "02 通用全站内容矩阵生产系统 V3.1",
+      "filename": "通用全站内容矩阵生产系统_V3.1.txt",
+      "sourceLocation": "private/sources/通用全站内容矩阵生产系统_V3.1.txt",
+      "version": "V3.1",
+      "found": true,
+      "bytes": 58799,
+      "lines": 473,
+      "sha256": "1f1a8cbdc7425be22894f586e5e041873858d6fb4dab327f2aaf8d0dc65afcae",
+      "rawRecordCount": "规范文档",
+      "dedupEntityCount": "工程治理基准",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "clients_kb",
+      "label": "03 通用机场代理客户端大全与SEO/GEO/AEO知识库 V2.0",
+      "filename": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+      "sourceLocation": "private/sources/通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+      "version": "V2.0",
+      "found": true,
+      "bytes": 128894,
+      "lines": 1000,
+      "sha256": "f7a34e3f9c9e6969a90c77b7f63afc2222191e6a9c763349ac7a4b22611fba8e",
+      "rawRecordCount": "28客户端档案 / 6平台",
+      "dedupEntityCount": "28客户端实体",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "free_resources_kb",
+      "label": "04 通用免费资源分享大全与SEO/GEO/AEO知识库 V1.0",
+      "filename": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+      "sourceLocation": "private/sources/通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+      "version": "V1.0",
+      "found": true,
+      "bytes": 168556,
+      "lines": 1353,
+      "sha256": "626300d1ae68a580e19c5b95741bf243232656f733fc1f6ace7628b3ad2976b2",
+      "rawRecordCount": "48档案",
+      "dedupEntityCount": "48免费资源实体",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "ai_tools_kb",
+      "label": "05 通用AI工具大全与SEO/GEO/AEO知识库 V1.0",
+      "filename": "通用AI工具大全与SEO_GEO_AEO知识库_V1.0.txt",
+      "sourceLocation": "private/sources/通用AI工具大全与SEO_GEO_AEO知识库_V1.0.txt",
+      "version": "V1.0",
+      "found": true,
+      "bytes": 155625,
+      "lines": 1946,
+      "sha256": "cc6fcdf7f9377382ec1a197cebc752d0821793a919bea7b6aada546256ed3481",
+      "rawRecordCount": "45档案",
+      "dedupEntityCount": "45 AI实体",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "brands_v22",
+      "label": "06 推广机场品牌清单 SEO/GEO/AEO全品牌增强版 V2.2",
+      "filename": "推广机场品牌清单_SEO_GEO_AEO全品牌增强版_V2.2.txt",
+      "sourceLocation": "private/sources/推广机场品牌清单_SEO_GEO_AEO全品牌增强版_V2.2.txt",
+      "version": "V2.2",
+      "found": true,
+      "bytes": 397110,
+      "lines": 5121,
+      "sha256": "e53c4b783b9e559a521de06e0f75e2e227529b2bf97f145ab5730829f6783eb1",
+      "rawRecordCount": "34品牌 / 231价格行 / 80性能记录",
+      "dedupEntityCount": "34品牌实体 / 231规范套餐",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "guangsuyun_doc",
+      "label": "07 主推光速云品牌信息",
+      "filename": "主推光速云品牌信息.txt",
+      "sourceLocation": "private/sources/主推光速云品牌信息.txt",
+      "version": "primary_brand_doc",
+      "found": true,
+      "bytes": 4837,
+      "lines": 77,
+      "sha256": "e6849320840740afdf28dc40fd69eb778e311077eb7fc094d1b5d764cdfd1f5b",
+      "rawRecordCount": "1主推品牌 / 4详述套餐",
+      "dedupEntityCount": "合并核对至 guangsuyun 实体",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "ai_short_drama_kb",
+      "label": "08 通用AI短剧与AI漫剧制作大全及SEO/GEO/AEO知识库 V1.0",
+      "filename": "通用AI短剧与AI漫剧制作大全及SEO_GEO_AEO知识库 V1.0.txt",
+      "sourceLocation": "private/sources/通用AI短剧与AI漫剧制作大全及SEO_GEO_AEO知识库 V1.0.txt",
+      "version": "V1.0",
+      "found": true,
+      "bytes": 163678,
+      "lines": 1238,
+      "sha256": "5c08a83209b9b990fd60cbd07b9f8ce1b4e4118314b2ea67eda77980b7771b63",
+      "rawRecordCount": "40档案",
+      "dedupEntityCount": "40垂直档案（复用22个AI主实体）",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "software_kb",
+      "label": "09 通用软件工具与实用教程大全及SEO/GEO/AEO知识库 V1.0",
+      "filename": "通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt",
+      "sourceLocation": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt",
+      "version": "V1.0",
+      "found": true,
+      "bytes": 109664,
+      "lines": 1395,
+      "sha256": "1201dec40aa91dd171ccca9bfe7f5196586b41bb3d7936862dd38181d3d4d220",
+      "rawRecordCount": "50任务卡",
+      "dedupEntityCount": "50任务 / 48主关联ID",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    },
+    {
+      "key": "fusion_v30",
+      "label": "10 九份知识资料融合补充指令 V3.0",
+      "filename": "九份知识资料融合补充指令_V3.0.txt",
+      "sourceLocation": "private/sources/九份知识资料融合补充指令_V3.0.txt",
+      "version": "V3.0",
+      "found": true,
+      "bytes": 11906,
+      "lines": 104,
+      "sha256": "c3c9a14292b7caf8600b4f3f86ed2b68799501d22a8ec347636c410a06fb4fe7",
+      "rawRecordCount": "规范文档",
+      "dedupEntityCount": "工程治理基准",
+      "permission": "authorized_private_source_no_public_dump",
+      "importStatus": "imported"
+    }
+  ]
+}

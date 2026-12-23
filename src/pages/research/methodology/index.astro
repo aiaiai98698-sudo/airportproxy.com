@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'research-methodology');
+if (!entry) throw new Error('Missing research-methodology');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="性能研究方法论与历史测速解读边界｜可复算观测规范｜机场代理"
+  h1="性能研究方法论：样本纳入规则、复算公式与证据限制"
+  description="公开机场代理数据研究口径：为什么使用同品牌比例中位数而非绝对速度排名？如何搭建可复现的本地多时段观测并防范历史测速误读？"
+  answerFirst="本站采用「同品牌内部比例（以各品牌自身香港记录为 100%）+ 16 品牌中位数」而非绝对速度排行榜，因为单日历史文字记录缺乏统一测试设备、运营商与原始截图，绝对速率不可作为跨品牌排名，但同品牌跨地区衰减结构具有清晰消费参考价值。"
+  pathname="/research/methodology/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '线路与性能研究', path: '/research/' },
+    { name: '研究方法论', path: '/research/methodology/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="研究方法论"
+  evidenceStatus="historical"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '同品牌地区对照研究', href: '/research/region-comparison/' },
+    { label: '80 条历史样本明细', href: '/research/historical-samples/' },
+    { label: '地区性能比较工具', href: '/tools/region-compare/' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

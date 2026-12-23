@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import AffiliateLink from '../../../components/AffiliateLink.astro';
+import DeepEntitySection from '../../../components/DeepEntitySection.astro';
+import brands from '../../../data/brands.json';
+import plans from '../../../data/plans.json';
+import study from '../../../data/study-region.json';
+import { buildArticleJsonLd, buildFaqJsonLd } from '../../../lib/seo/meta';
+
+export function getStaticPaths() {
+  return brands
+    .filter((b) => b.brandId !== 'guangsuyun')
+    .map((brand) => ({
+      params: { slug: brand.slug },
+      props: { brand },
+    }));
+}
+
+const { brand } = Astro.props;
+const brandPlans = plans.filter((p) => p.brandId === brand.brandId);
+const studyRow = study.brandMatrix.find((r) => r.brandId === brand.brandId) || null;
+const studyRegions = studyRow ? (studyRow.regions as Record<string, { latencyMs: number; downloadMbps: number }>) : null;
+const studyRatios = studyRow ? (studyRow.ratiosVsHk as Record<string, number | null>) : null;
+const studyDeltas = studyRow ? (studyRow.latencyDeltaVsHk as Record<string, number | null>) : null;
+const peerBrands = brands
+  .filter((b) => b.brandId !== brand.brandId)
+  .slice(0, 4);
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '品牌评测', path: '/brands/' },
+  { name: brand.name, path: brand.canonicalUrl },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  buildArticleJsonLd({
+    title: brand.seoTitle,
+    description: brand.metaDescription,
+    pathname: brand.canonicalUrl,
+    dateModified: brand.updatedAt,
+  }),
+];
+if (brand.faqs.length > 0) {
+  jsonLd.push(buildFaqJsonLd(brand.faqs));
+}
+---
+
+<BaseLayout
+  title={brand.seoTitle}
+  description={brand.metaDescription}
+  pathname={brand.canonicalUrl}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  ogType="article"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <StatusBadge status={brand.commercialTier} />
+        <StatusBadge status={brand.evidenceStatus} />
+        <span class="badge badge-warn">在售与入口待核实</span>
+      </div>
+      <h1>{brand.h1}</h1>
+      <p>{brand.metaDescription}</p>
+      <div style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#94A3B8;">
+        <span>更新日期：<time datetime={brand.updatedAt}>{brand.updatedAt}</time></span>
+        <span>原始序号：#{String(brand.displayOrder).padStart(2, '0')}</span>
+        <span>资料运营时间：{brand.operatingSince || '未记载/待核'}</span>
+        {brand.couponCode && <span>资料优惠码：{brand.couponCode}（待核）</span>}
+      </div>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">品牌档案速答（Answer-First）</div>
+      <p style="margin:0;">{brand.answerFirst || `${brand.name} 为机场代理数据库收录品牌，研究重点为：${brand.researchFocus}。当前价格、在售状态与客户端订阅条件均源自用户提供或历史归档资料，购买前须独立核实。`}</p>
+    </div>
+
+    {brand.conflictNotes.length > 0 && (
+      <div class="notice notice-warn" style="margin-bottom:20px;">
+        <strong>资料差异与修订注记（不静默覆盖）：</strong>
+        <ul style="margin:6px 0 0;padding-left:20px;">
+          {brand.conflictNotes.map((note) => <li>{note}</li>)}
+        </ul>
+      </div>
+    )}
+
+    <div class="brand-detail-grid">
+      <div class="brand-detail-main">
+        <div style="margin-bottom:20px;">
+          <AffiliateLink brandId={brand.brandId} />
+        </div>
+
+        <section class="card prose">
+          <h2>一、核心资料与客户端接入条件</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>实体字段</th>
+                  <th>资料记载</th>
+                  <th>核验状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>运营与定位</td>
+                  <td>{brand.operatingSince || '资料未明示'}；研究关注点：{brand.researchFocus}</td>
+                  <td><StatusBadge status={brand.evidenceStatus} /></td>
+                </tr>
+                <tr>
+                  <td>线路与协议资料</td>
+                  <td>线路：{brand.routes.join(' / ') || '资料未明示'}；协议：{brand.protocols.join(' / ') || '资料未明示'}</td>
+                  <td><StatusBadge status="vendor_reported" /></td>
+                </tr>
+                <tr>
+                  <td>客户端与订阅条件</td>
+                  <td>{brand.compatibility.proprietaryNote}；提及客户端：{brand.clientsMentioned.join('、') || '需购前确认'}</td>
+                  <td><StatusBadge status="needs_verification" /></td>
+                </tr>
+                <tr>
+                  <td>优惠码与入口状态</td>
+                  <td>优惠码：{brand.couponCode || '未提供'}；原始入口未独立核验，默认暂停推广展示</td>
+                  <td><StatusBadge status="unverified" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          {brand.geoFacts.length > 0 && (
+            <div style="margin-top:18px;">
+              <h3>结构化事实明细（GEO 实体台账）</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>事实关系</th>
+                      <th>记录内容</th>
+                      <th>来源口径</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {brand.geoFacts.map((f) => (
+                      <tr>
+                        <td><strong>{f.relation}</strong></td>
+                        <td>{f.value}</td>
+                        <td><span class="badge badge-neutral">{f.status}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section class="card prose" style="margin-top:24px;">
+          <h2>二、原始套餐与实际首付记录（共 {brandPlans.length} 档）</h2>
+          {brand.priceIncrementNote && (
+            <p class="muted" style="font-size:14.5px;">{brand.priceIncrementNote}</p>
+          )}
+          {brandPlans.length > 0 ? (
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>套餐名称</th>
+                    <th>计费周期</th>
+                    <th>首次实际支付</th>
+                    <th>月均折算（仅供参考）</th>
+                    <th>流量额度</th>
+                    <th>流量周期口径</th>
+                    <th>记录状态</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular-nums">
+                  {brandPlans.map((p) => (
+                    <tr>
+                      <td><strong>{p.planName}</strong></td>
+                      <td>{p.rawCycle || '待核'}</td>
+                      <td><strong>{p.rawPrice || '待核'}</strong></td>
+                      <td>{p.monthlyEquivalent !== null ? `¥${p.monthlyEquivalent}/月` : '—'}</td>
+                      <td>{p.rawTraffic || '缺失 (null)'}</td>
+                      <td>{p.rawPeriod || '待核'}</td>
+                      <td><StatusBadge status={p.sourceStatus} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div class="notice notice-warn">该品牌在当前授权文档中暂无结构化价格表行，所有未知项保持 null，不予补造。</div>
+          )}
+        </section>
+
+        {studyRow && studyRegions && studyRatios && studyDeltas && (
+          <section class="card prose" style="margin-top:24px;">
+            <h2>三、2026-10-19 五地区历史性能资料</h2>
+            <p>
+              该品牌纳入 16 家完整五地区历史对照研究（非晚高峰文字记录，无原始测速截图，不代表当下或晚高峰性能）：
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>地区</th>
+                    <th>历史延迟 (ms)</th>
+                    <th>相对香港延迟差</th>
+                    <th>历史下载 (Mbps)</th>
+                    <th>相对香港下载比例</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular-nums">
+                  {study.regionsOrder.map((reg) => {
+                    const rec = studyRegions[reg];
+                    const ratio = studyRatios[reg];
+                    const delta = studyDeltas[reg];
+                    return (
+                      <tr>
+                        <td><strong>{reg}</strong></td>
+                        <td>{rec.latencyMs} ms</td>
+                        <td>{delta === 0 ? '基准' : `+${delta} ms`}</td>
+                        <td><strong>{rec.downloadMbps} Mbps</strong></td>
+                        <td>{ratio !== null ? `${ratio.toFixed(2)}%` : '—'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:12px;">
+              <a href={`/tools/region-compare/?brand=${brand.brandId}`} class="btn btn-outline btn-sm">在地区性能工具中交互复算 {brand.name} →</a>
+            </p>
+          </section>
+        )}
+
+        <section class="card prose" style="margin-top:24px;">
+          <h2>{studyRow ? '四' : '三'}、适用条件、限制与待核事项</h2>
+          {brand.recommendedAudience && (
+            <p><strong>资料适合关注人群：</strong>{brand.recommendedAudience}</p>
+          )}
+          {brand.notRecommendedFor && (
+            <p><strong>不宜直接推荐或需核实情形：</strong>{brand.notRecommendedFor}</p>
+          )}
+          {brand.comparePeers && (
+            <p><strong>建议横向对比对象：</strong>{brand.comparePeers}</p>
+          )}
+          <ul>
+            <li>本档案不构成服务商当前运营状态承诺；单次官网不可达也不能直接定性为跑路或停止运营。</li>
+            <li>AI 工具（ChatGPT/Claude/Gemini）与流媒体（Netflix/Disney+）可用性均受节点出口与平台风控影响，未实测前仅作资料记录对待。</li>
+            <li>建议购买前先通过 <a href={`/tools/access-check/?os=windows&client=clash-verge-rev&format=unknown&brand=${brand.brandId}`}>代理接入检查器</a> 梳理客户端与订阅格式待核项。</li>
+          </ul>
+        </section>
+
+        {brand.faqs.length > 0 && (
+          <section class="card" style="margin-top:24px;">
+            <h2>{brand.name} 常见问题（AEO 问答）</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              {brand.faqs.map((f) => (
+                <details class="faq-box" open>
+                  <summary>{f.question}</summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <DeepEntitySection entryId={`brand-${brand.brandId}`} />
+      </div>
+
+      <aside class="brand-detail-aside" data-pagefind-ignore="all">
+        <div class="card-compact" style="margin-bottom:16px;">
+          <h3>快速核查工具</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href={`/tools/access-check/?os=windows&client=clash-verge-rev&format=unknown&brand=${brand.brandId}`} class="btn btn-primary btn-sm">检查 {brand.name} 接入兼容</a>
+            <a href={`/tools/compare/?brands=${brand.brandId},guangsuyun`} class="btn btn-outline btn-sm">与光速云横向对比</a>
+            <a href="/tools/plan-match/" class="btn btn-outline btn-sm">按首付预算匹配套餐</a>
+          </div>
+        </div>
+        <div class="card-compact">
+          <h3>其他品牌档案</h3>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px;">
+            {peerBrands.map((p) => (
+              <li><a href={p.canonicalUrl}>{p.name}（{p.planCount} 档）</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .brand-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 24px;
+    align-items: start;
+  }
+  .brand-detail-aside {
+    position: sticky;
+    top: 104px;
+  }
+  .faq-box {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    background: #F8FAFD;
+  }
+  .faq-box summary { font-weight: 700; cursor: pointer; }
+  .faq-box p { margin: 8px 0 0; font-size: 14.5px; color: var(--color-muted); }
+  @media (max-width: 980px) {
+    .brand-detail-grid { grid-template-columns: 1fr; }
+    .brand-detail-aside { position: static; }
+  }
+</style>

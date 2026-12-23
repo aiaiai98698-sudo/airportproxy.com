@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+import aiTools from '../../data/ai-tools.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: 'AI 工具大全', path: '/ai/' },
+];
+
+const categories = [...new Set(aiTools.map((t) => t.category).filter(Boolean))];
+---
+
+<BaseLayout
+  title="AI 工具大全与使用条件知识库（45 款结构化档案）｜机场代理"
+  description="结构化收录 45 款主流 AI 工具档案，支持按对话、搜索、编程、办公、图像、视频等分类筛选，标明官方入口、费用边界、地区限制与证据状态。"
+  pathname="/ai/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge badge-brand">扩展知识库 · 45 份原始档案</span>
+        <span class="badge badge-warn">整理日期 2026-12-09 · 账号与额度以官方为准</span>
+      </div>
+      <h1>AI 工具大全与使用条件聚合专题（45 项）</h1>
+      <p>
+        全部 45 份 AI 工具档案均以静态 HTML 完整渲染，支持分类筛选、关键词检索与清空重置。AI 产品账号资格与机场代理购买相互独立，不强制绑定。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="notice notice-info" style="margin-bottom:20px;">
+      <strong>使用边界：</strong>免费额度不等于可商用、免水印或永久免费；订阅权益不等于 API 余额。需要 AI 短剧与漫剧制作垂直专题请前往
+      <a href="/ai/short-drama/">AI 短剧与漫剧制作专题（40 项）→</a>。
+    </div>
+
+    <div class="card-compact" data-pagefind-ignore="all" style="margin-bottom:20px;">
+      <div class="hub-filter-bar">
+        <input type="search" id="ai-search" placeholder="搜索工具名称、提供方（OpenAI / Anthropic / Google）或用途…" aria-label="搜索 AI 工具" />
+        <select id="ai-cat" aria-label="按分类筛选 AI 工具">
+          <option value="all">全部分类（{aiTools.length} 项）</option>
+          {categories.map((cat) => (
+            <option value={cat}>{cat}（{aiTools.filter((t) => t.category === cat).length}）</option>
+          ))}
+        </select>
+        <button type="button" id="ai-reset" class="btn btn-outline btn-sm">清空筛选</button>
+      </div>
+      <div id="ai-count" class="muted" style="font-size:13px;margin-top:8px;">共显示 {aiTools.length} / {aiTools.length} 项 AI 工具</div>
+    </div>
+
+    <div class="grid-3" id="ai-grid">
+      {aiTools.map((t) => (
+        <article
+          class="card-compact hub-entity-card"
+          id={t.entityId}
+          data-hub-card
+          data-cat={t.category}
+          data-text={`${t.name} ${t.provider} ${t.category} ${t.answerFirst} ${t.limitations} ${t.keywords.join(' ')}`.toLowerCase()}
+        >
+          <div class="card-meta-top">
+            <span class="badge badge-brand">{t.category}</span>
+            <span class="badge badge-neutral">{t.code}</span>
+          </div>
+          <h2 style="font-size:18px;margin-bottom:4px;">{t.name}</h2>
+          <div class="muted" style="font-size:12.5px;margin-bottom:8px;">
+            提供方：{t.provider || '见官方'} ｜ 实体 ID：<code>{t.entityId}</code>
+          </div>
+          <p style="font-size:13.5px;margin-bottom:8px;">{t.answerFirst}</p>
+          {t.researchTask && (
+            <p class="muted" style="font-size:12.5px;margin-bottom:8px;"><strong>评估任务：</strong>{t.researchTask}</p>
+          )}
+          <div class="limit-box">
+            <strong>条件与限制：</strong>{t.limitations || '以官方现行条款与地区政策为准'}
+          </div>
+          <div class="card-footer-meta">
+            <span class="muted" style="font-size:12px;">状态：{t.status || '资料记录/未实测'} · 更新：{t.updatedAt}</span>
+            {t.officialUrl && (
+              <a href={t.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;">
+                访问官方入口 ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div id="ai-empty" class="notice notice-warn" hidden style="margin-top:20px;">
+      未找到符合条件的 AI 工具档案，请点击“清空筛选”或更换关键词。
+    </div>
+
+    <DeepGuideSection entryId="hub-ai" headingId="ai-hub-handbook" />
+  </div>
+</BaseLayout>
+
+<style>
+  .hub-filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 240px auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .hub-entity-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .card-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .limit-box {
+    background: var(--color-warn-bg);
+    border: 1px solid var(--color-warn-border);
+    color: #7D460E;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .card-footer-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+  }
+  @media (max-width: 720px) {
+    .hub-filter-bar { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const qEl = document.getElementById('ai-search') as HTMLInputElement | null;
+  const cEl = document.getElementById('ai-cat') as HTMLSelectElement | null;
+  const rEl = document.getElementById('ai-reset');
+  const cntEl = document.getElementById('ai-count');
+  const emptyEl = document.getElementById('ai-empty');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-hub-card]')];
+
+  function update() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const cat = cEl?.value || 'all';
+    let shown = 0;
+    for (const card of cards) {
+      const okQ = !q || (card.dataset.text || '').includes(q);
+      const okC = cat === 'all' || card.dataset.cat === cat;
+      const vis = okQ && okC;
+      card.hidden = !vis;
+      if (vis) shown++;
+    }
+    if (cntEl) cntEl.textContent = `共显示 ${shown} / ${cards.length} 项 AI 工具`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  qEl?.addEventListener('input', update);
+  cEl?.addEventListener('change', update);
+  rEl?.addEventListener('click', () => {
+    if (qEl) qEl.value = '';
+    if (cEl) cEl.value = 'all';
+    update();
+  });
+</script>

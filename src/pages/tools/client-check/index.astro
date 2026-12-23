@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import compatibility from '../../../data/compatibility.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策工具', path: '/tools/' },
+  { name: '客户端快速匹配', path: '/tools/client-check/' },
+];
+---
+
+<BaseLayout
+  title="客户端快速匹配工具：按操作系统与订阅格式筛选官方代理软件｜机场代理"
+  description="选择您的操作系统与所需订阅格式（Clash YAML / sing-box JSON / 节点 URI），立即筛选 28 款官方客户端档案并一键进入兼容性检查。"
+  pathname="/tools/client-check/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>客户端快速匹配器</h1>
+      <p>按操作系统、订阅格式与协议条件快速缩小 28 份客户端档案范围；不将软件能力自动等同于某机场套餐兼容。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="card" style="margin-bottom:20px;">
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="form-label" for="cc-os">操作系统</label>
+          <select id="cc-os">
+            {compatibility.operatingSystems.map((o) => <option value={o.id}>{o.label}</option>)}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cc-format">需要支持的订阅/配置格式</label>
+          <select id="cc-format">
+            <option value="all">不限格式</option>
+            <option value="clash_yaml">Clash YAML</option>
+            <option value="singbox_json">sing-box JSON</option>
+            <option value="v2ray_uri">通用节点 URI / Base64</option>
+            <option value="shadowrocket_uri">Shadowrocket 订阅</option>
+            <option value="surge_conf">Surge Conf</option>
+          </select>
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <button type="button" id="cc-reset" class="btn btn-outline">重置筛选</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cc-summary" class="muted" style="margin-bottom:14px;font-size:14px;"></div>
+    <div id="cc-results" class="grid-3"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import clientsData from '../../../data/clients-lite.json';
+
+  const osEl = document.getElementById('cc-os') as HTMLSelectElement;
+  const fmtEl = document.getElementById('cc-format') as HTMLSelectElement;
+  const sumEl = document.getElementById('cc-summary')!;
+  const resEl = document.getElementById('cc-results')!;
+
+  function render() {
+    const os = osEl.value;
+    const fmt = fmtEl.value;
+    const list = clientsData.filter(
+      (c) => c.platforms.includes(os) && (fmt === 'all' || c.subscriptionFormats.includes(fmt))
+    );
+    sumEl.textContent = `在 28 份客户端档案中，共匹配 ${list.length} 款符合条件的官方客户端：`;
+    if (list.length === 0) {
+      resEl.innerHTML = '<div class="notice notice-warn" style="grid-column:1/-1;">当前系统与格式组合暂无直接匹配的客户端档案，请放宽格式条件或核查转换需求。</div>';
+      return;
+    }
+    resEl.innerHTML = list
+      .map(
+        (c) => `
+      <article class="card-compact" style="display:flex;flex-direction:column;">
+        <h2 style="font-size:18px;margin-bottom:6px;"><a href="${c.canonicalUrl}" style="color:var(--color-text);">${c.name}</a></h2>
+        <p class="muted" style="font-size:13px;margin-bottom:8px;">内核：${c.core.join(' / ')}｜格式：${c.configFormats.join('、')}</p>
+        <p style="font-size:13.5px;margin-bottom:12px;">${c.researchFocus}</p>
+        <div style="margin-top:auto;display:flex;gap:8px;">
+          <a href="/tools/access-check/?os=${os}&client=${c.clientId}&format=${fmt === 'all' ? 'unknown' : fmt}" class="btn btn-primary btn-sm" style="flex:1;">带入6层检查</a>
+          <a href="${c.canonicalUrl}" class="btn btn-outline btn-sm">档案</a>
+        </div>
+      </article>`
+      )
+      .join('');
+  }
+
+  osEl.addEventListener('change', render);
+  fmtEl.addEventListener('change', render);
+  document.getElementById('cc-reset')?.addEventListener('click', () => {
+    osEl.value = 'windows';
+    fmtEl.value = 'all';
+    render();
+  });
+  render();
+</script>

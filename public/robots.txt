@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airportproxy.com/sitemap.xml

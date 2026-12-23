@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'diagnosis-subscription-failed');
+if (!entry) throw new Error('Missing diagnosis-subscription-failed');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="机场订阅失败怎么办？5 阶段排查决策树与完整工程解决手册｜机场代理"
+  h1="订阅失败的阶段化排查：从链接连通、HTTP 状态码到 YAML/JSON 格式解析"
+  description="覆盖机场订阅导入报错、拉取超时、SSL 证书错误、YAML/JSON 解析失败与节点列表为空的 5 阶段排查决策树、命令行诊断、修复与停止条件。"
+  answerFirst="订阅失败必须按 5 个递进阶段隔离定位：① 排除本机残留系统代理回环与直连故障；② 校验订阅 URL 完整性、Token 有效性及套餐剩余配额；③ 对照响应内容与客户端格式（Clash YAML vs sing-box JSON vs Base64 URI）；④ 核查客户端内核版本是否支持 VLESS Reality / Hysteria 2 等新字段；⑤ 当接口持续返回 HTTP 403/404/500/502 或证书过期时，立即停止修改本机配置并联系服务商官方渠道。"
+  pathname="/diagnosis/subscription-failed/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '故障排查', path: '/diagnosis/' },
+    { name: '订阅失败排查', path: '/diagnosis/subscription-failed/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="故障诊断"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '常见订阅格式对照', href: '/guides/subscription-formats/', desc: '核对 Clash YAML / sing-box JSON / URI 差异' },
+    { label: '代理接入兼容性检查器', href: '/tools/access-check/', desc: '6 层排查系统、客户端与套餐兼容' },
+    { label: '客户端无法启动排查', href: '/diagnosis/client-startup/', desc: '解决闪退、端口占用与 TUN 权限冲突' },
+    { label: '连接超时排查', href: '/diagnosis/connection-timeout/', desc: '区分本机 DNS 与远端节点异常' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

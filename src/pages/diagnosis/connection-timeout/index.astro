@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'diagnosis-connection-timeout');
+if (!entry) throw new Error('Missing diagnosis-connection-timeout');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="代理连接超时怎么办？区分系统时间、DNS、扩展冲突与远端节点故障｜机场代理"
+  h1="连接超时如何分阶段确定故障位置？全链路排障实战手册"
+  description="通过可复现的命令行与客户端诊断步骤，精准区分本机时钟偏差、浏览器扩展接管冲突、Fake-IP/DNS 异常、运营商 UDP 限速与远端节点拥塞。"
+  answerFirst="连接超时（Timeout）必须先用「单节点 vs 全线节点」与「规则模式 vs 全局模式」两把尺子切分：若全线超时，优先检查系统时间误差、套餐流量余量、订阅过期与浏览器代理扩展冲突；若仅规则模式超时而全局可通，根源在 DNS 或分流规则集过旧；若仅个别地区超时，则属节点临时维护或跨区带宽衰减。"
+  pathname="/diagnosis/connection-timeout/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '故障排查', path: '/diagnosis/' },
+    { name: '连接超时排查', path: '/diagnosis/connection-timeout/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="故障诊断"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '系统代理与 DNS 区别', href: '/guides/system-proxy/', desc: 'Fake-IP 与 Redir-Host 排查要点' },
+    { label: '订阅失败排查', href: '/diagnosis/subscription-failed/', desc: '排查订阅过期与解析异常' },
+    { label: '同品牌地区性能研究', href: '/research/region-comparison/', desc: '了解跨地区下载与延迟衰减规律' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

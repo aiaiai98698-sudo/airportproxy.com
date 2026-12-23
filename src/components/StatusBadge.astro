@@ -1,0 +1,31 @@
+---
+interface Props {
+  status: string;
+  label?: string;
+}
+
+const { status, label } = Astro.props;
+
+const map: Record<string, { text: string; cls: string }> = {
+  user_supplied: { text: '用户提供资料', cls: 'badge-brand' },
+  vendor_reported: { text: '服务商描述', cls: 'badge-neutral' },
+  historical: { text: '历史记录', cls: 'badge-warn' },
+  conflict: { text: '存在资料差异', cls: 'badge-warn' },
+  unknown: { text: '未知', cls: 'badge-neutral' },
+  not_tested: { text: '未实测', cls: 'badge-neutral' },
+  unverified: { text: '待核实', cls: 'badge-warn' },
+  verified: { text: '已核实', cls: 'badge-ok' },
+  measured: { text: '实测记录', cls: 'badge-research' },
+  documented: { text: '有资料支持', cls: 'badge-ok' },
+  incompatible: { text: '明确不兼容', cls: 'badge-danger' },
+  needs_verification: { text: '待核实', cls: 'badge-warn' },
+  no_data: { text: '无资料', cls: 'badge-neutral' },
+  primary_featured: { text: '第一商业主推', cls: 'badge-brand' },
+  commercial_featured: { text: '商业展示品牌', cls: 'badge-brand' },
+  catalog_other: { text: '收录档案', cls: 'badge-neutral' },
+};
+
+const info = map[status] || { text: label || status, cls: 'badge-neutral' };
+---
+
+<span class={`badge ${info.cls}`}>{label || info.text}</span>

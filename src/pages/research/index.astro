@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RegionChart from '../../components/RegionChart.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '线路与性能研究', path: '/research/' },
+];
+---
+
+<BaseLayout
+  title="机场测速与线路性能研究：同品牌地区对照、方法论与历史样本｜机场代理"
+  description="基于 16 家品牌 80 条 2026-10-19 非晚高峰历史记录的可复算研究，探讨同品牌跨地区下载速度比例、延迟差异及历史测速解读边界。"
+  pathname="/research/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>线路与性能研究（可复算数据资产）</h1>
+      <p>
+        不制造仿真测速截图、不编造晚高峰排名。本站全部性能图表均由结构化原始数据通过共享算法脚本复算生成，并完整披露样本局限。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="grid-3" style="margin-bottom:24px;">
+      <a href="/research/region-comparison/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-research" style="margin-bottom:8px;">专属原创研究</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">同一机场，不同地区下载差多少？</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">16 家品牌 × 5 地区比例中位数与 300Mbps 双地区门槛完整报告。</p>
+      </a>
+      <a href="/research/methodology/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-brand" style="margin-bottom:8px;">口径规范</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">研究方法论与证据局限</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">样本纳入排除规则、中位数公式、复算脚本及为何不代表实时速度。</p>
+      </a>
+      <a href="/research/historical-samples/" class="card-compact" style="color:var(--color-text);">
+        <span class="badge badge-warn" style="margin-bottom:8px;">80 条历史样本</span>
+        <div style="font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.35;">2026-10-19 原始记录总表</div>
+        <p class="muted" style="font-size:13.5px;margin:0;">逐行核对 16 家品牌在香港、台湾、新加坡、日本、美国的历史数据。</p>
+      </a>
+    </div>
+
+    <RegionChart showTable={true} />
+
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="/research/region-comparison/" class="btn btn-primary">阅读完整地区对照研究 →</a>
+      <a href="/tools/region-compare/" class="btn btn-outline">打开交互式地区性能比较工具</a>
+      <a href="/network/" class="btn btn-outline">查看协议与线路技术百科</a>
+    </div>
+
+    <DeepGuideSection entryId="research-hub" headingId="research-hub-handbook" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'recommend-multiple-devices');
+if (!entry) throw new Error('Missing recommend-multiple-devices');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="多设备与跨平台机场怎么选？设备数、订阅开放度与软路由条件｜机场代理"
+  h1="多设备与跨平台接入选型：客户端兼容与并发限制核查"
+  description="面向同时拥有 Windows、macOS、iOS、Android 或 OpenWrt 软路由的多设备用户，梳理订阅格式开放度、在线设备数与并发规则核查方法。"
+  answerFirst="多设备用户选择机场时，核心瓶颈往往不是流量，而是「是否开放通用第三方订阅格式（如 Clash YAML / sing-box JSON）」以及「套餐是否限制同时在线设备数或并发 IP 数」。即使资料标称不限设备，仍需核实是否禁止多地共享。"
+  pathname="/recommend/multiple-devices/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '机场推荐', path: '/recommend/' },
+    { name: '多设备与跨平台选型', path: '/recommend/multiple-devices/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="场景选型"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '多设备兼容性指南', href: '/guides/device-compatibility/', desc: '按 6 大平台梳理配置同步' },
+    { label: 'OpenWrt 软路由客户端', href: '/clients/openwrt/', desc: '家庭多设备网关方案' },
+    { label: '代理接入检查器', href: '/tools/access-check/', desc: '按设备数核查兼容性' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

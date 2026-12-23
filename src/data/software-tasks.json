@@ -1,0 +1,2952 @@
+[
+  {
+    "taskId": "SW-W1",
+    "shortId": "W1",
+    "domainCode": "W",
+    "domainSlug": "windows",
+    "domainLabel": "Windows 软件教程",
+    "audience": "Windows 11 桌面用户",
+    "softwareLabel": "Windows 11 默认应用",
+    "primaryEntityId": "windows-default",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Windows 11 默认应用｜双击 PDF 总开错软件，怎样只改 PDF 的打开方式？",
+    "h1": "双击 PDF 总开错软件，怎样只改 PDF 的打开方式？",
+    "summary": "在默认应用中按 .pdf 选择阅读器，保留其他文件类型的原有关联。",
+    "candidateUrl": "/software/windows/pdf-default/",
+    "canonicalHubUrl": "/software/#sw-w1",
+    "keywords": [
+      "Win11 默认应用",
+      "PDF 默认阅读器",
+      "Windows 文件关联",
+      "电脑软件推荐 PDF",
+      "按扩展名设置",
+      "双击 PDF 打开 Edge",
+      "下载后打开方式",
+      "默认程序恢复",
+      "PDF 预览区别"
+    ],
+    "questionQueries": [
+      "双击 PDF 总开错软件，怎样只改 PDF 的打开方式？",
+      "Windows 11 默认应用 浏览器里预览还没变？",
+      "Windows 11 默认应用 选错了怎么撤回？"
+    ],
+    "workflowSteps": "记下原关联→设置 > 应用 > 默认应用，找 .pdf→选已安装的阅读器→从资源管理器重新双击。",
+    "sampleAndAcceptance": "两份 PDF 加一张 JPG，记录前后打开程序，确认 JPG 没受影响。",
+    "relatedTasks": "F3 PDF24 Tools / B2 Edge 扩展",
+    "sourceId": "src:software:W1",
+    "sourceNote": "W1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "双击 PDF 总开错软件，怎样只改 PDF 的打开方式？",
+        "answer": "在默认应用中按 .pdf 选择阅读器，保留其他文件类型的原有关联。"
+      },
+      {
+        "question": "浏览器里预览还没变？",
+        "answer": "浏览器内置预览另有设置，先区分网页预览和下载后打开。"
+      },
+      {
+        "question": "选错了怎么撤回？",
+        "answer": "按后缀重新指定原阅读器，再开同一文件。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-W2",
+    "shortId": "W2",
+    "domainCode": "W",
+    "domainSlug": "windows",
+    "domainLabel": "Windows 软件教程",
+    "audience": "Windows 11 桌面用户",
+    "softwareLabel": "Windows 11 启动应用",
+    "primaryEntityId": "windows-startup",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Windows 11 启动应用｜开机自动弹出一堆程序，如何找出需要保留的启动项？",
+    "h1": "开机自动弹出一堆程序，如何找出需要保留的启动项？",
+    "summary": "先分清必需服务与可手动打开的应用，每次只调整一个已识别的非必要程序。",
+    "candidateUrl": "/software/windows/startup/",
+    "canonicalHubUrl": "/software/#sw-w2",
+    "keywords": [
+      "Windows 11 开机启动",
+      "启动项管理",
+      "任务管理器启动影响",
+      "软件自动运行",
+      "关闭开机弹窗",
+      "恢复开机启动",
+      "启动项禁用区别",
+      "登录自动启动",
+      "电脑开机软件清单"
+    ],
+    "questionQueries": [
+      "开机自动弹出一堆程序，如何找出需要保留的启动项？",
+      "Windows 11 启动应用 禁用就是卸载吗？",
+      "Windows 11 启动应用 列表里找不到它？"
+    ],
+    "workflowSteps": "记录程序名与发布者→在任务管理器查看启动应用与影响→停用一个演示项→重新登录观察。",
+    "sampleAndAcceptance": "做一份启动清单，写用途、调整前状态、登录后结果和复原入口。",
+    "relatedTasks": "W3 Windows 存储感知 / M5 活动监视器",
+    "sourceId": "src:software:W2",
+    "sourceNote": "W2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "开机自动弹出一堆程序，如何找出需要保留的启动项？",
+        "answer": "先分清必需服务与可手动打开的应用，每次只调整一个已识别的非必要程序。"
+      },
+      {
+        "question": "禁用就是卸载吗？",
+        "answer": "程序仍在，可手动打开并恢复自启。"
+      },
+      {
+        "question": "列表里找不到它？",
+        "answer": "检查程序自己的登录启动选项，组织管理项交由管理员处理。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-W3",
+    "shortId": "W3",
+    "domainCode": "W",
+    "domainSlug": "windows",
+    "domainLabel": "Windows 软件教程",
+    "audience": "Windows 11 桌面用户",
+    "softwareLabel": "Windows 存储感知",
+    "primaryEntityId": "windows-storage",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Windows 存储感知｜C 盘快满了，怎么检查存储感知会处理哪些文件？",
+    "h1": "C 盘快满了，怎么检查存储感知会处理哪些文件？",
+    "summary": "先看存储分类与保留期限，尤其要核对下载目录和云文件设置。",
+    "candidateUrl": "/software/windows/storage-sense/",
+    "canonicalHubUrl": "/software/#sw-w3",
+    "keywords": [
+      "Windows 11 设置",
+      "存储感知教程",
+      "C盘空间不足",
+      "下载文件夹保留",
+      "回收站保留天数",
+      "系统盘临时文件",
+      "电脑存储分类",
+      "云文件本地占用",
+      "自动清理设置"
+    ],
+    "questionQueries": [
+      "C 盘快满了，怎么检查存储感知会处理哪些文件？",
+      "Windows 存储感知 能清理所有磁盘吗？",
+      "Windows 存储感知 能用关闭开关找回文件吗？"
+    ],
+    "workflowSteps": "设置 > 系统 > 存储→查看各类占用→打开存储感知核对规则→仅在确认备份后调整计划。",
+    "sampleAndAcceptance": "做一张只读检查表，列临时文件、下载、回收站、云文件和允许处理的范围。",
+    "relatedTasks": "N2 Hyper Backup / W2 Windows 11 启动应用",
+    "sourceId": "src:software:W3",
+    "sourceNote": "W3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "C 盘快满了，怎么检查存储感知会处理哪些文件？",
+        "answer": "先看存储分类与保留期限，尤其要核对下载目录和云文件设置。"
+      },
+      {
+        "question": "能清理所有磁盘吗？",
+        "answer": "存储感知主要作用于系统盘，其他卷要另行检查。"
+      },
+      {
+        "question": "能用关闭开关找回文件吗？",
+        "answer": "关闭只改变后续行为，已有删除要查备份或可用的回收机制。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-W4",
+    "shortId": "W4",
+    "domainCode": "W",
+    "domainSlug": "windows",
+    "domainLabel": "Windows 软件教程",
+    "audience": "Windows 11 桌面用户",
+    "softwareLabel": "Windows 截图工具",
+    "primaryEntityId": "windows-snipping",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Windows 11 如何截取一个窗口并做教程标注？",
+    "h1": "Windows 11 如何截取一个窗口并做教程标注？",
+    "summary": "用 Win+Shift+S 选择窗口或矩形范围，再在编辑器里标出操作位置。",
+    "candidateUrl": "/software/windows/screenshot/",
+    "canonicalHubUrl": "/software/#sw-w4",
+    "keywords": [
+      "Windows 截图快捷键",
+      "Win Shift S",
+      "窗口截图",
+      "截图自动保存",
+      "截图标注软件",
+      "电脑局部截图",
+      "截图剪贴板",
+      "教程截图尺寸",
+      "截图保存位置"
+    ],
+    "questionQueries": [
+      "Windows 11 如何截取一个窗口并做教程标注？",
+      "Windows 截图工具 快捷键后找不到图片？",
+      "Windows 截图工具 能直接截后台页面吗？"
+    ],
+    "workflowSteps": "打开无敏感信息的演示页→调用截图工具→加框并另存副本→重开核对边界和文字。",
+    "sampleAndAcceptance": "同一窗口输出全窗和局部图，按手机显示宽度检查菜单文字。",
+    "relatedTasks": "M1 macOS 截屏 / O3 OBS Studio",
+    "sourceId": "src:software:W4",
+    "sourceNote": "W4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Windows 11 如何截取一个窗口并做教程标注？",
+        "answer": "用 Win+Shift+S 选择窗口或矩形范围，再在编辑器里标出操作位置。"
+      },
+      {
+        "question": "快捷键后找不到图片？",
+        "answer": "检查剪贴板、截图通知与当前保存设置。"
+      },
+      {
+        "question": "能直接截后台页面吗？",
+        "answer": "先换成演示账号或空白示例，避免把账号和地址带入画面。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-W5",
+    "shortId": "W5",
+    "domainCode": "W",
+    "domainSlug": "windows",
+    "domainLabel": "Windows 软件教程",
+    "audience": "Windows 11 桌面用户",
+    "softwareLabel": "PowerToys FancyZones",
+    "primaryEntityId": "powertoys-fancyzones",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "PowerToys FancyZones｜怎样让浏览器和编辑器固定在两块不同宽度的区域？",
+    "h1": "怎样让浏览器和编辑器固定在两块不同宽度的区域？",
+    "summary": "用 FancyZones 定义分区，再将窗口放入对应区域，适合重复的对照工作。",
+    "candidateUrl": "/software/windows/zones/",
+    "canonicalHubUrl": "/software/#sw-w5",
+    "keywords": [
+      "PowerToys 教程",
+      "FancyZones 分屏",
+      "Windows 双窗口布局",
+      "自定义分区",
+      "宽屏办公软件",
+      "编辑器浏览器并排",
+      "多显示器分屏",
+      "窗口吸附失败",
+      "Windows 实用软件推荐"
+    ],
+    "questionQueries": [
+      "怎样让浏览器和编辑器固定在两块不同宽度的区域？",
+      "PowerToys FancyZones 为什么窗口放不进去？",
+      "PowerToys FancyZones 换屏后还合适吗？"
+    ],
+    "workflowSteps": "打开布局编辑器→为目标屏幕设计两列→按当前吸附设置拖入两窗→检查最小宽度。",
+    "sampleAndAcceptance": "比较等宽和 2∶1 两种布局，记录代码行折行与资料可读性。",
+    "relatedTasks": "D2 VS Code / B4 Chrome 个人资料",
+    "sourceId": "src:software:W5",
+    "sourceNote": "W5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "怎样让浏览器和编辑器固定在两块不同宽度的区域？",
+        "answer": "用 FancyZones 定义分区，再将窗口放入对应区域，适合重复的对照工作。"
+      },
+      {
+        "question": "为什么窗口放不进去？",
+        "answer": "先确认启用状态、激活键和窗口本身的最小尺寸。"
+      },
+      {
+        "question": "换屏后还合适吗？",
+        "answer": "按实际屏幕比例复核布局，保留系统原生排列方案。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-M1",
+    "shortId": "M1",
+    "domainCode": "M",
+    "domainSlug": "macos",
+    "domainLabel": "macOS 软件教程",
+    "audience": "Mac 新用户和跨平台办公者",
+    "softwareLabel": "macOS 截屏",
+    "primaryEntityId": "mac-capture",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "macOS 截屏｜Mac 怎样只截一个窗口并指定图片保存位置？",
+    "h1": "Mac 怎样只截一个窗口并指定图片保存位置？",
+    "summary": "按 Shift+Command+5 调出工具栏，选窗口模式，在选项里确认保存位置。",
+    "candidateUrl": "/software/macos/capture/",
+    "canonicalHubUrl": "/software/#sw-m1",
+    "keywords": [
+      "Mac 使用技巧",
+      "Mac 截屏",
+      "苹果电脑截图快捷键",
+      "Mac 截图保存位置",
+      "截取所选窗口",
+      "Mac 区域截图",
+      "macOS 截图工具栏",
+      "Mac 截图剪贴板",
+      "Mac 教程配图"
+    ],
+    "questionQueries": [
+      "Mac 怎样只截一个窗口并指定图片保存位置？",
+      "macOS 截屏 为什么桌面上没有文件？",
+      "macOS 截屏 想只保留局部怎么办？"
+    ],
+    "workflowSteps": "打开演示窗口→选择窗口截屏→设定目标文件夹→拍摄后在访达核对。",
+    "sampleAndAcceptance": "截取同一窗口的全图与局部，记录文件名、像素尺寸和展示用途。",
+    "relatedTasks": "W4 Windows 截图工具 / M4 Mac 快捷指令",
+    "sourceId": "src:software:M1",
+    "sourceNote": "M1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Mac 怎样只截一个窗口并指定图片保存位置？",
+        "answer": "按 Shift+Command+5 调出工具栏，选窗口模式，在选项里确认保存位置。"
+      },
+      {
+        "question": "为什么桌面上没有文件？",
+        "answer": "检查保存目标及是否改为了剪贴板。"
+      },
+      {
+        "question": "想只保留局部怎么办？",
+        "answer": "切换为框选范围，重新选择需要解释的界面。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-M2",
+    "shortId": "M2",
+    "domainCode": "M",
+    "domainSlug": "macos",
+    "domainLabel": "macOS 软件教程",
+    "audience": "Mac 新用户和跨平台办公者",
+    "softwareLabel": "macOS 预览",
+    "primaryEntityId": "mac-preview",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "macOS 预览｜Mac 预览怎样合并两份 PDF 并保留原件？",
+    "h1": "Mac 预览怎样合并两份 PDF 并保留原件？",
+    "summary": "先复制原文件，在副本的缩略图栏按目标顺序插入页面。",
+    "candidateUrl": "/software/macos/preview-merge/",
+    "canonicalHubUrl": "/software/#sw-m2",
+    "keywords": [
+      "Mac PDF 合并",
+      "预览缩略图",
+      "PDF 插入一页",
+      "Mac PDF 调整顺序",
+      "苹果电脑合并文件",
+      "预览保留原件",
+      "离线 PDF 整理",
+      "PDF 页面拖动",
+      "Mac 自带办公工具"
+    ],
+    "questionQueries": [
+      "Mac 预览怎样合并两份 PDF 并保留原件？",
+      "macOS 预览 为什么原件也变了？",
+      "macOS 预览 只要第二份中的一页呢？"
+    ],
+    "workflowSteps": "打开副本并显示缩略图→拖入另一份 PDF 的页面→调整顺序→关闭后重开核对。",
+    "sampleAndAcceptance": "以 A1、A2、B1 三张标记页拼成 A1、B1、A2，验收页序及源文件。",
+    "relatedTasks": "F3 PDF24 Tools / F4 LibreOffice",
+    "sourceId": "src:software:M2",
+    "sourceNote": "M2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Mac 预览怎样合并两份 PDF 并保留原件？",
+        "answer": "先复制原文件，在副本的缩略图栏按目标顺序插入页面。"
+      },
+      {
+        "question": "为什么原件也变了？",
+        "answer": "预览可能自动保存，开始前就应复制。"
+      },
+      {
+        "question": "只要第二份中的一页呢？",
+        "answer": "选中该页缩略图再拖入目标文档。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-M3",
+    "shortId": "M3",
+    "domainCode": "M",
+    "domainSlug": "macos",
+    "domainLabel": "macOS 软件教程",
+    "audience": "Mac 新用户和跨平台办公者",
+    "softwareLabel": "Time Machine",
+    "primaryEntityId": "mac-time-machine",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Time Machine｜Mac 文档被改错，怎样找回昨天的版本？",
+    "h1": "Mac 文档被改错，怎样找回昨天的版本？",
+    "summary": "先保留当前副本，再在已配置的时间机器中定位文件所在目录和目标备份时点。",
+    "candidateUrl": "/software/macos/restore/",
+    "canonicalHubUrl": "/software/#sw-m3",
+    "keywords": [
+      "Mac 时间机器",
+      "Time Machine 恢复",
+      "Mac 误覆盖",
+      "历史文件版本",
+      "备份盘未连接",
+      "Mac 还原单个文件",
+      "时间机器找不到文件",
+      "Mac 文档找回",
+      "恢复前备份"
+    ],
+    "questionQueries": [
+      "Mac 文档被改错，怎样找回昨天的版本？",
+      "Time Machine 时间线里没有那天？",
+      "Time Machine 同名文件如何处理？"
+    ],
+    "workflowSteps": "复制当前文档→打开对应目录进入时间机器→预览目标日期的文件→确认还原并核对。",
+    "sampleAndAcceptance": "用两版演示文档核对版本标记，记录还原位置及可用日期。",
+    "relatedTasks": "N2 Hyper Backup / N3 Snapshot Replication",
+    "sourceId": "src:software:M3",
+    "sourceNote": "M3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Mac 文档被改错，怎样找回昨天的版本？",
+        "answer": "先保留当前副本，再在已配置的时间机器中定位文件所在目录和目标备份时点。"
+      },
+      {
+        "question": "时间线里没有那天？",
+        "answer": "检查该时段的备份、磁盘可用性和排除项。"
+      },
+      {
+        "question": "同名文件如何处理？",
+        "answer": "保留一份不同名称的现有副本，再按实际冲突提示选择。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-M4",
+    "shortId": "M4",
+    "domainCode": "M",
+    "domainSlug": "macos",
+    "domainLabel": "macOS 软件教程",
+    "audience": "Mac 新用户和跨平台办公者",
+    "softwareLabel": "Mac 快捷指令",
+    "primaryEntityId": "mac-shortcuts",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "怎样用 Mac 快捷指令减少重复复制文字？",
+    "h1": "怎样用 Mac 快捷指令减少重复复制文字？",
+    "summary": "把重复使用的文本、日期和复制动作串成一个可预览的流程。",
+    "candidateUrl": "/software/macos/shortcuts/",
+    "canonicalHubUrl": "/software/#sw-m4",
+    "keywords": [
+      "Mac 快捷指令",
+      "苹果电脑自动化",
+      "Mac 必装软件替代",
+      "文本模板快捷键",
+      "日期变量",
+      "复制到剪贴板",
+      "快捷指令预览",
+      "会议标题生成",
+      "macOS 效率工具"
+    ],
+    "questionQueries": [
+      "怎样用 Mac 快捷指令减少重复复制文字？",
+      "Mac 快捷指令 为什么日期一直不变？",
+      "Mac 快捷指令 需要第三方应用吗？"
+    ],
+    "workflowSteps": "新建快捷指令→添加文本和日期变量→先预览再接入复制动作→粘贴到空白文本核对。",
+    "sampleAndAcceptance": "做一个带当天日期的会议纪要标题，验证换日、空标题与取消。",
+    "relatedTasks": "M1 macOS 截屏 / F5 Word",
+    "sourceId": "src:software:M4",
+    "sourceNote": "M4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "怎样用 Mac 快捷指令减少重复复制文字？",
+        "answer": "把重复使用的文本、日期和复制动作串成一个可预览的流程。"
+      },
+      {
+        "question": "为什么日期一直不变？",
+        "answer": "检查输入的是运行时日期还是固定文字。"
+      },
+      {
+        "question": "需要第三方应用吗？",
+        "answer": "先用系统动作完成最小流程，缺少特定动作时再评估依赖。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-M5",
+    "shortId": "M5",
+    "domainCode": "M",
+    "domainSlug": "macos",
+    "domainLabel": "macOS 软件教程",
+    "audience": "Mac 新用户和跨平台办公者",
+    "softwareLabel": "活动监视器",
+    "primaryEntityId": "mac-activity-monitor",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "活动监视器｜Mac 可用内存很少，怎么判断是否真的有压力？",
+    "h1": "Mac 可用内存很少，怎么判断是否真的有压力？",
+    "summary": "结合内存压力、交换使用量和实际卡顿观察，单看剩余容量不足以定位原因。",
+    "candidateUrl": "/software/macos/memory/",
+    "canonicalHubUrl": "/software/#sw-m5",
+    "keywords": [
+      "Mac 内存压力",
+      "活动监视器",
+      "Mac 运行缓慢",
+      "交换内存",
+      "内存占用高",
+      "Mac 卡顿排查",
+      "浏览器内存占用",
+      "内存压力图",
+      "Mac 性能观察"
+    ],
+    "questionQueries": [
+      "Mac 可用内存很少，怎么判断是否真的有压力？",
+      "活动监视器 内存占用最高就该强退吗？",
+      "活动监视器 怎样比较两次观察？"
+    ],
+    "workflowSteps": "打开活动监视器的内存页→记录空闲工作状态→运行同一任务→关闭一个已保存的应用后比较。",
+    "sampleAndAcceptance": "对照浏览器少量标签和同一批素材加载后的内存压力，记录机型与内存容量。",
+    "relatedTasks": "W2 Windows 11 启动应用 / B4 Chrome 个人资料",
+    "sourceId": "src:software:M5",
+    "sourceNote": "M5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Mac 可用内存很少，怎么判断是否真的有压力？",
+        "answer": "结合内存压力、交换使用量和实际卡顿观察，单看剩余容量不足以定位原因。"
+      },
+      {
+        "question": "内存占用最高就该强退吗？",
+        "answer": "先确认应用用途并保存工作，避免直接结束未知进程。"
+      },
+      {
+        "question": "怎样比较两次观察？",
+        "answer": "保持任务和时间窗口一致，记录压力图变化和可感知卡顿。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-O1",
+    "shortId": "O1",
+    "domainCode": "O",
+    "domainSlug": "open-source",
+    "domainLabel": "开源软件",
+    "audience": "希望替换现有软件的个人及小团队",
+    "softwareLabel": "GitHub Releases",
+    "primaryEntityId": "github",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "GitHub 开源软件怎么下载，源码包和安装包怎么分？",
+    "h1": "GitHub 开源软件怎么下载，源码包和安装包怎么分？",
+    "summary": "先核对项目维护者、版本说明和发布资产，按系统与架构选包，同时查看项目许可证。",
+    "candidateUrl": "/software/open-source/releases/",
+    "canonicalHubUrl": "/software/#sw-o1",
+    "keywords": [
+      "GitHub 开源软件推荐",
+      "GitHub Releases 下载",
+      "Source code 区别",
+      "开源软件安装包",
+      "GitHub Assets",
+      "预发布版本",
+      "项目许可证",
+      "开源替代工具",
+      "GitHub 下载选版本"
+    ],
+    "questionQueries": [
+      "GitHub 开源软件怎么下载，源码包和安装包怎么分？",
+      "GitHub Releases 只有源码包怎么办？",
+      "GitHub Releases 公开仓库都允许再分发吗？"
+    ],
+    "workflowSteps": "从项目主页进入 Releases→阅读发布说明→区分 Source code 和维护者发布的文件→记下许可证及版本。",
+    "sampleAndAcceptance": "挑一个有多个平台文件的公开发行版，标出源码、成品和说明文件。",
+    "relatedTasks": "C4 v2rayN / D5 GitHub Pull Request",
+    "sourceId": "src:software:O1",
+    "sourceNote": "O1、O6｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "GitHub 开源软件怎么下载，源码包和安装包怎么分？",
+        "answer": "先核对项目维护者、版本说明和发布资产，按系统与架构选包，同时查看项目许可证。"
+      },
+      {
+        "question": "只有源码包怎么办？",
+        "answer": "回到项目安装说明，不把源码压缩包当安装程序。"
+      },
+      {
+        "question": "公开仓库都允许再分发吗？",
+        "answer": "不能凭公开可读推断，需单独核对许可及相关素材条件。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-O2",
+    "shortId": "O2",
+    "domainCode": "O",
+    "domainSlug": "open-source",
+    "domainLabel": "开源软件",
+    "audience": "希望替换现有软件的个人及小团队",
+    "softwareLabel": "7-Zip",
+    "primaryEntityId": "7zip",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "7-Zip｜发给同事的压缩包，怎样在 ZIP 与 7z 之间选择？",
+    "h1": "发给同事的压缩包，怎样在 ZIP 与 7z 之间选择？",
+    "summary": "先确认接收方能否解压，再比较同一组文件的压缩后大小和耗时。",
+    "candidateUrl": "/software/open-source/archive/",
+    "canonicalHubUrl": "/software/#sw-o2",
+    "keywords": [
+      "7-Zip 使用教程",
+      "ZIP 和 7z 区别",
+      "开源压缩软件",
+      "压缩率计算",
+      "中文文件名解压",
+      "批量压缩文件",
+      "7zip 解压路径",
+      "压缩包兼容性",
+      "压缩软件替代"
+    ],
+    "questionQueries": [
+      "发给同事的压缩包，怎样在 ZIP 与 7z 之间选择？",
+      "7-Zip 视频为何压不小？",
+      "7-Zip 怎样避免覆盖已有文件？"
+    ],
+    "workflowSteps": "复制测试目录→分别创建 ZIP 和 7z→解到两个空目录→核对层级、文件数与中文名称。",
+    "sampleAndAcceptance": "用纯文本和照片各做一组，记录原大小、压缩大小、耗时和目标端兼容。",
+    "relatedTasks": "O1 GitHub Releases / N1 Synology Drive",
+    "sourceId": "src:software:O2",
+    "sourceNote": "O2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "发给同事的压缩包，怎样在 ZIP 与 7z 之间选择？",
+        "answer": "先确认接收方能否解压，再比较同一组文件的压缩后大小和耗时。"
+      },
+      {
+        "question": "视频为何压不小？",
+        "answer": "已经压缩的媒体可能节省很少，分开记录文本与视频。"
+      },
+      {
+        "question": "怎样避免覆盖已有文件？",
+        "answer": "每次解压都使用新目录，确认文件后再合并。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-O3",
+    "shortId": "O3",
+    "domainCode": "O",
+    "domainSlug": "open-source",
+    "domainLabel": "开源软件",
+    "audience": "希望替换现有软件的个人及小团队",
+    "softwareLabel": "OBS Studio",
+    "primaryEntityId": "obs",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "OBS Studio｜第一次录屏，如何确认窗口和麦克风都录进去了？",
+    "h1": "第一次录屏，如何确认窗口和麦克风都录进去了？",
+    "summary": "先录十秒带口述的演示片，回放同时确认画面变化和声音。",
+    "candidateUrl": "/software/open-source/recording/",
+    "canonicalHubUrl": "/software/#sw-o3",
+    "keywords": [
+      "OBS Studio 录屏",
+      "开源录屏软件",
+      "OBS 窗口捕获",
+      "录屏没声音",
+      "OBS 音轨设置",
+      "麦克风测试",
+      "教程视频录制",
+      "录屏隐私",
+      "OBS 录制文件位置"
+    ],
+    "questionQueries": [
+      "第一次录屏，如何确认窗口和麦克风都录进去了？",
+      "OBS Studio 预览正常但回放没声音？",
+      "OBS Studio 录进无关通知怎么办？"
+    ],
+    "workflowSteps": "创建测试场景→添加目标窗口与所需音源→观察混音器→录制并用播放器复查。",
+    "sampleAndAcceptance": "拍摄一次点击并口述编号，记下画面、声音、同步与文件位置。",
+    "relatedTasks": "O5 Audacity / W4 Windows 截图工具",
+    "sourceId": "src:software:O3",
+    "sourceNote": "O3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "第一次录屏，如何确认窗口和麦克风都录进去了？",
+        "answer": "先录十秒带口述的演示片，回放同时确认画面变化和声音。"
+      },
+      {
+        "question": "预览正常但回放没声音？",
+        "answer": "核对音源静音、录制音轨和播放器选择。"
+      },
+      {
+        "question": "录进无关通知怎么办？",
+        "answer": "改录单窗口并关闭通知，重新做短样本。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-O4",
+    "shortId": "O4",
+    "domainCode": "O",
+    "domainSlug": "open-source",
+    "domainLabel": "开源软件",
+    "audience": "希望替换现有软件的个人及小团队",
+    "softwareLabel": "Inkscape",
+    "primaryEntityId": "inkscape",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "Inkscape｜SVG 导出 PNG 后四周多出空白，如何控制范围？",
+    "h1": "SVG 导出 PNG 后四周多出空白，如何控制范围？",
+    "summary": "根据交付目的选择页面、绘图或选区，再确认输出像素宽度。",
+    "candidateUrl": "/software/open-source/png-export/",
+    "canonicalHubUrl": "/software/#sw-o4",
+    "keywords": [
+      "Inkscape PNG 导出",
+      "SVG 转 PNG",
+      "透明背景图片",
+      "开源矢量绘图",
+      "选区导出",
+      "图片留白",
+      "矢量图尺寸",
+      "Logo 导出",
+      "Inkscape 替代工具"
+    ],
+    "questionQueries": [
+      "SVG 导出 PNG 后四周多出空白，如何控制范围？",
+      "Inkscape 为什么有的装饰不见了？",
+      "Inkscape 放大 PNG 能恢复清晰度吗？"
+    ],
+    "workflowSteps": "打开示例 SVG→选中图形→分别按页面和选区导出→在深浅背景检查边缘。",
+    "sampleAndAcceptance": "同一标志输出两种范围和两种宽度，比较透明边距与文字清晰度。",
+    "relatedTasks": "T1 Astro / M1 macOS 截屏",
+    "sourceId": "src:software:O4",
+    "sourceNote": "O4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "SVG 导出 PNG 后四周多出空白，如何控制范围？",
+        "answer": "根据交付目的选择页面、绘图或选区，再确认输出像素宽度。"
+      },
+      {
+        "question": "为什么有的装饰不见了？",
+        "answer": "确认导出选区和可见图层是否覆盖目标对象。"
+      },
+      {
+        "question": "放大 PNG 能恢复清晰度吗？",
+        "answer": "从矢量源重新按目标尺寸导出，保留原 SVG。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-O5",
+    "shortId": "O5",
+    "domainCode": "O",
+    "domainSlug": "open-source",
+    "domainLabel": "开源软件",
+    "audience": "希望替换现有软件的个人及小团队",
+    "softwareLabel": "Audacity",
+    "primaryEntityId": "audacity",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "为什么保存了 Audacity 工程，别人却听不了？",
+    "h1": "为什么保存了 Audacity 工程，别人却听不了？",
+    "summary": "工程文件用于继续编辑，交付收听时另行导出对方能播放的音频。",
+    "candidateUrl": "/software/open-source/export/",
+    "canonicalHubUrl": "/software/#sw-o5",
+    "keywords": [
+      "Audacity 音频导出",
+      "AUP3 怎么播放",
+      "工程文件和音频",
+      "开源音频剪辑",
+      "旁白导出",
+      "导出选区",
+      "WAV 与 MP3",
+      "音轨静音",
+      "音频文件交付"
+    ],
+    "questionQueries": [
+      "为什么保存了 Audacity 工程，别人却听不了？",
+      "Audacity 只需要一段旁白呢？",
+      "Audacity 哪一份用于返工？"
+    ],
+    "workflowSteps": "复制示例工程→确认选区和静音轨→导出音频→用独立播放器检查首尾。",
+    "sampleAndAcceptance": "用三段编号语音验证全长导出和仅中段导出，记录格式与时长。",
+    "relatedTasks": "O3 OBS Studio / F4 LibreOffice",
+    "sourceId": "src:software:O5",
+    "sourceNote": "O5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "为什么保存了 Audacity 工程，别人却听不了？",
+        "answer": "工程文件用于继续编辑，交付收听时另行导出对方能播放的音频。"
+      },
+      {
+        "question": "只需要一段旁白呢？",
+        "answer": "按选择范围导出，回听前后有无截字。"
+      },
+      {
+        "question": "哪一份用于返工？",
+        "answer": "保留工程和授权素材，播放文件另存为交付版。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-A1",
+    "shortId": "A1",
+    "domainCode": "A",
+    "domainSlug": "ai",
+    "domainLabel": "AI 软件工具",
+    "audience": "使用 AI 的办公与开发人员",
+    "softwareLabel": "ChatGPT",
+    "primaryEntityId": "ai-chatgpt",
+    "ownershipNote": "归属：AI工具",
+    "matchedLibrary": "ai_tools",
+    "titleSuggestion": "ChatGPT 分析表格后，如何核对它的汇总结果？",
+    "h1": "ChatGPT 分析表格后，如何核对它的汇总结果？",
+    "summary": "先规定列含义、空值处理和分组口径，再用手算或电子表格独立核对。",
+    "candidateUrl": "/software/ai/csv-audit/",
+    "canonicalHubUrl": "/software/#sw-a1",
+    "keywords": [
+      "ChatGPT 使用教程",
+      "ChatGPT 表格分析",
+      "AI 分析 CSV",
+      "AI 数据核对",
+      "分组汇总提示词",
+      "表格空值处理",
+      "AI 报表复算",
+      "Excel 与 AI",
+      "AI 办公工具"
+    ],
+    "questionQueries": [
+      "ChatGPT 分析表格后，如何核对它的汇总结果？",
+      "ChatGPT 空白能算零吗？",
+      "ChatGPT 能直接上传客户名单吗？"
+    ],
+    "workflowSteps": "用虚构小表→要求列出行数与排除项→按类别汇总→逐项对照手算。",
+    "sampleAndAcceptance": "A 组 12、8，B 组 5、空白，验收总和 25，已知值 3 个，缺失 1 个。",
+    "relatedTasks": "F1 Excel / F2 Excel",
+    "sourceId": "src:software:A1",
+    "sourceNote": "A1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "ChatGPT 分析表格后，如何核对它的汇总结果？",
+        "answer": "先规定列含义、空值处理和分组口径，再用手算或电子表格独立核对。"
+      },
+      {
+        "question": "空白能算零吗？",
+        "answer": "取决于业务定义，报告缺失数量并单列未定值。"
+      },
+      {
+        "question": "能直接上传客户名单吗？",
+        "answer": "演示用合成数据，真实数据先确认处理权限与平台设置。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-A2",
+    "shortId": "A2",
+    "domainCode": "A",
+    "domainSlug": "ai",
+    "domainLabel": "AI 软件工具",
+    "audience": "使用 AI 的办公与开发人员",
+    "softwareLabel": "OpenAI Codex",
+    "primaryEntityId": "ai-codex",
+    "ownershipNote": "归属：AI工具",
+    "matchedLibrary": "ai_tools",
+    "titleSuggestion": "OpenAI Codex｜怎样让 Codex 复查一处代码改动并提供可验证依据？",
+    "h1": "怎样让 Codex 复查一处代码改动并提供可验证依据？",
+    "summary": "限定文件和行为，要求指出触发条件、影响位置及最小复现步骤，人工确认后再改。",
+    "candidateUrl": "/software/ai/review/",
+    "canonicalHubUrl": "/software/#sw-a2",
+    "keywords": [
+      "Codex 代码审查",
+      "AI 编程工具",
+      "Codex review",
+      "AI 发现回归",
+      "代码差异分析",
+      "最小复现",
+      "AI 修改核查",
+      "Codex 审查提示词",
+      "AI 辅助开发"
+    ],
+    "questionQueries": [
+      "怎样让 Codex 复查一处代码改动并提供可验证依据？",
+      "OpenAI Codex 没有发现就能合并吗？",
+      "OpenAI Codex 发现很多无关建议怎么办？"
+    ],
+    "workflowSteps": "在示例项目准备小差异→约定只读审查→逐条核对文件位置→运行针对性测试。",
+    "sampleAndAcceptance": "把大于等于改成大于，用等于阈值的输入检查审查能否定位。",
+    "relatedTasks": "D1 Git / A3 GitHub Copilot",
+    "sourceId": "src:software:A2",
+    "sourceNote": "A2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "怎样让 Codex 复查一处代码改动并提供可验证依据？",
+        "answer": "限定文件和行为，要求指出触发条件、影响位置及最小复现步骤，人工确认后再改。"
+      },
+      {
+        "question": "没有发现就能合并吗？",
+        "answer": "仍需检查边界输入和既有测试，注明未覆盖范围。"
+      },
+      {
+        "question": "发现很多无关建议怎么办？",
+        "answer": "限定本次差异，分开记录功能回归与风格建议。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-A3",
+    "shortId": "A3",
+    "domainCode": "A",
+    "domainSlug": "ai",
+    "domainLabel": "AI 软件工具",
+    "audience": "使用 AI 的办公与开发人员",
+    "softwareLabel": "GitHub Copilot",
+    "primaryEntityId": "ai-github-copilot",
+    "ownershipNote": "归属：AI工具",
+    "matchedLibrary": "ai_tools",
+    "titleSuggestion": "GitHub Copilot｜怎样用 Copilot 补单元测试，避免只重复现有实现？",
+    "h1": "怎样用 Copilot 补单元测试，避免只重复现有实现？",
+    "summary": "先把需求写成输入与期望输出，再让工具建议用例，手动核查预期值。",
+    "candidateUrl": "/software/ai/unit-tests/",
+    "canonicalHubUrl": "/software/#sw-a3",
+    "keywords": [
+      "GitHub Copilot 教程",
+      "AI 生成单元测试",
+      "测试用例设计",
+      "边界条件",
+      "代码断言",
+      "测试覆盖误区",
+      "AI 编程助手对比",
+      "Copilot 提示词",
+      "回归测试样例"
+    ],
+    "questionQueries": [
+      "怎样用 Copilot 补单元测试，避免只重复现有实现？",
+      "GitHub Copilot 全部通过就覆盖充分吗？",
+      "GitHub Copilot 模型给错期望值怎么办？"
+    ],
+    "workflowSteps": "提供公开示例函数和测试框架→列出边界→检查断言→刻意改变示例行为后确认测试会失败。",
+    "sampleAndAcceptance": "针对满 100 减 10，输入 99、100、101，期望为 99、90、91。",
+    "relatedTasks": "A2 OpenAI Codex / D5 GitHub Pull Request",
+    "sourceId": "src:software:A3",
+    "sourceNote": "A3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "怎样用 Copilot 补单元测试，避免只重复现有实现？",
+        "answer": "先把需求写成输入与期望输出，再让工具建议用例，手动核查预期值。"
+      },
+      {
+        "question": "全部通过就覆盖充分吗？",
+        "answer": "增加反例，验证错误版本能被拦下。"
+      },
+      {
+        "question": "模型给错期望值怎么办？",
+        "answer": "用书面需求和人工计算校对，保留争议项。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-A4",
+    "shortId": "A4",
+    "domainCode": "A",
+    "domainSlug": "ai",
+    "domainLabel": "AI 软件工具",
+    "audience": "使用 AI 的办公与开发人员",
+    "softwareLabel": "Ollama",
+    "primaryEntityId": "ai-ollama",
+    "ownershipNote": "归属：AI工具",
+    "matchedLibrary": "ai_tools",
+    "titleSuggestion": "第一次用 Ollama 跑本地模型，应该记录哪些条件？",
+    "h1": "第一次用 Ollama 跑本地模型，应该记录哪些条件？",
+    "summary": "区分本地与云端模型，记录所选标签、硬件与相同输入，才能解释响应差异。",
+    "candidateUrl": "/software/ai/local-baseline/",
+    "canonicalHubUrl": "/software/#sw-a4",
+    "keywords": [
+      "Ollama 本地模型",
+      "AI 本地运行",
+      "模型标签",
+      "首次加载慢",
+      "本地模型测试",
+      "AI 硬件记录",
+      "模型响应时间",
+      "Ollama 入门",
+      "本地与云端模型"
+    ],
+    "questionQueries": [
+      "第一次用 Ollama 跑本地模型，应该记录哪些条件？",
+      "Ollama 第一次特别慢怎么办？",
+      "Ollama 同名模型能直接比较吗？"
+    ],
+    "workflowSteps": "核对模型来源许可和可用空间→选择可承载的本地模型→输入固定短任务→分别记录初次与重复运行。",
+    "sampleAndAcceptance": "用同一段公开文字提取三个关键词，记录耗时、遗漏和资源使用。",
+    "relatedTasks": "M5 活动监视器 / D3 Docker",
+    "sourceId": "src:software:A4",
+    "sourceNote": "A4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "第一次用 Ollama 跑本地模型，应该记录哪些条件？",
+        "answer": "区分本地与云端模型，记录所选标签、硬件与相同输入，才能解释响应差异。"
+      },
+      {
+        "question": "第一次特别慢怎么办？",
+        "answer": "把下载、加载和生成分段计时。"
+      },
+      {
+        "question": "同名模型能直接比较吗？",
+        "answer": "核对标签、量化和上下文设置再比较。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-A5",
+    "shortId": "A5",
+    "domainCode": "A",
+    "domainSlug": "ai",
+    "domainLabel": "AI 软件工具",
+    "audience": "使用 AI 的办公与开发人员",
+    "softwareLabel": "Claude Artifacts",
+    "primaryEntityId": "ai-claude",
+    "ownershipNote": "归属：AI工具",
+    "matchedLibrary": "ai_tools",
+    "titleSuggestion": "怎样用 Claude Artifacts 制作一份可复查的交互清单？",
+    "h1": "怎样用 Claude Artifacts 制作一份可复查的交互清单？",
+    "summary": "先给出字段与完成条件，再分别验证勾选、取消和重置行为。",
+    "candidateUrl": "/software/ai/artifact/",
+    "canonicalHubUrl": "/software/#sw-a5",
+    "keywords": [
+      "Claude Artifacts 教程",
+      "AI 交互原型",
+      "清单生成提示词",
+      "Claude 编辑版本",
+      "AI 小工具制作",
+      "交互验收",
+      "AI 原型测试",
+      "Claude 使用技巧",
+      "AI 软件工具推荐"
+    ],
+    "questionQueries": [
+      "怎样用 Claude Artifacts 制作一份可复查的交互清单？",
+      "Claude Artifacts 怎样知道修改没有破坏原功能？",
+      "Claude Artifacts 可以默认公开分享吗？"
+    ],
+    "workflowSteps": "提供虚构任务→要求制作交互清单→每次只改一项→用相同动作复测。",
+    "sampleAndAcceptance": "三项勾一项显示 1/3，全部勾选为 3/3，重置后回到 0/3。",
+    "relatedTasks": "A3 GitHub Copilot / T1 Astro",
+    "sourceId": "src:software:A5",
+    "sourceNote": "A5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "怎样用 Claude Artifacts 制作一份可复查的交互清单？",
+        "answer": "先给出字段与完成条件，再分别验证勾选、取消和重置行为。"
+      },
+      {
+        "question": "怎样知道修改没有破坏原功能？",
+        "answer": "保留上一版和固定验收用例，比较前后输出。"
+      },
+      {
+        "question": "可以默认公开分享吗？",
+        "answer": "先核对可见范围和内容授权，含私人信息的原型不分享。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-D1",
+    "shortId": "D1",
+    "domainCode": "D",
+    "domainSlug": "developer",
+    "domainLabel": "开发者工具",
+    "audience": "开发者和个人站长",
+    "softwareLabel": "Git",
+    "primaryEntityId": "git",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Git 提交前，怎么知道哪些修改已经暂存？",
+    "h1": "Git 提交前，怎么知道哪些修改已经暂存？",
+    "summary": "git diff 看未暂存的已跟踪变化，git diff --staged 看暂存区与基准提交的变化。",
+    "candidateUrl": "/software/developer/staged/",
+    "canonicalHubUrl": "/software/#sw-d1",
+    "keywords": [
+      "Git 教程",
+      "git diff",
+      "git diff --staged",
+      "暂存区区别",
+      "未跟踪文件",
+      "Git 提交前检查",
+      "Git 修改对比",
+      "同文件多次修改",
+      "Git status 读法"
+    ],
+    "questionQueries": [
+      "Git 提交前，怎么知道哪些修改已经暂存？",
+      "Git 同一文件为何两边都有？",
+      "Git 为什么新文件没出现在 diff？"
+    ],
+    "workflowSteps": "运行 git status --short→分别执行两条 diff→按文件核对→单列未跟踪文件。",
+    "sampleAndAcceptance": "在示例仓库先暂存第一行修改再改第二行，保存两份差异说明。",
+    "relatedTasks": "D5 GitHub Pull Request / A2 OpenAI Codex",
+    "sourceId": "src:software:D1",
+    "sourceNote": "D1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Git 提交前，怎么知道哪些修改已经暂存？",
+        "answer": "git diff 看未暂存的已跟踪变化，git diff --staged 看暂存区与基准提交的变化。"
+      },
+      {
+        "question": "同一文件为何两边都有？",
+        "answer": "暂存后又编辑，两个比较范围各自含有变化。"
+      },
+      {
+        "question": "为什么新文件没出现在 diff？",
+        "answer": "未跟踪文件需从状态清单另查，先确认内容再决定是否纳入。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-D2",
+    "shortId": "D2",
+    "domainCode": "D",
+    "domainSlug": "developer",
+    "domainLabel": "开发者工具",
+    "audience": "开发者和个人站长",
+    "softwareLabel": "VS Code",
+    "primaryEntityId": "vscode",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "VS Code 保存后整页都变了，如何定位格式化来源？",
+    "h1": "VS Code 保存后整页都变了，如何定位格式化来源？",
+    "summary": "核对文件语言模式、实际格式化器、工作区和用户设置，再看保存时运行的动作。",
+    "candidateUrl": "/software/developer/format/",
+    "canonicalHubUrl": "/software/#sw-d2",
+    "keywords": [
+      "VS Code 教程",
+      "默认格式化器",
+      "保存自动格式化",
+      "Format Document",
+      "VSCode 工作区设置",
+      "代码缩进变化",
+      "JSON 格式化",
+      "编辑器扩展冲突",
+      "开发者工具推荐"
+    ],
+    "questionQueries": [
+      "VS Code 保存后整页都变了，如何定位格式化来源？",
+      "VS Code 为什么只有一个项目这样？",
+      "VS Code 如何保留原有修改？"
+    ],
+    "workflowSteps": "复制示例文件→手动选格式化器→查看差异→开启或关闭单项设置复测。",
+    "sampleAndAcceptance": "用相同 JSON 文件记录手动格式化与保存时格式化两次差异。",
+    "relatedTasks": "D1 Git / A2 OpenAI Codex",
+    "sourceId": "src:software:D2",
+    "sourceNote": "D2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "VS Code 保存后整页都变了，如何定位格式化来源？",
+        "answer": "核对文件语言模式、实际格式化器、工作区和用户设置，再看保存时运行的动作。"
+      },
+      {
+        "question": "为什么只有一个项目这样？",
+        "answer": "检查项目工作区与语言专属设置。"
+      },
+      {
+        "question": "如何保留原有修改？",
+        "answer": "先保存副本，区分内容改变与缩进改变，再逐段确认。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-D3",
+    "shortId": "D3",
+    "domainCode": "D",
+    "domainSlug": "developer",
+    "domainLabel": "开发者工具",
+    "audience": "开发者和个人站长",
+    "softwareLabel": "Docker",
+    "primaryEntityId": "docker",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Docker 容器重建后文件不见了，怎样判断数据写在哪里？",
+    "h1": "Docker 容器重建后文件不见了，怎样判断数据写在哪里？",
+    "summary": "确认应用写入路径与挂载目标相同，并识别使用的是卷、绑定挂载还是容器可写层。",
+    "candidateUrl": "/software/developer/volumes/",
+    "canonicalHubUrl": "/software/#sw-d3",
+    "keywords": [
+      "Docker 教程",
+      "Docker volume",
+      "容器数据持久化",
+      "挂载目录",
+      "绑定挂载区别",
+      "容器重建文件丢失",
+      "Docker 数据卷备份",
+      "容器路径",
+      "Docker 文件管理"
+    ],
+    "questionQueries": [
+      "Docker 容器重建后文件不见了，怎样判断数据写在哪里？",
+      "Docker 重新启动能证明持久化吗？",
+      "Docker 有卷就有备份吗？"
+    ],
+    "workflowSteps": "查看测试服务定义→记录卷名和容器路径→用一次性样本写标记→另一个测试容器只读核对。",
+    "sampleAndAcceptance": "画出应用路径、挂载点、卷名映射，核对标记内容，禁止清理生产卷。",
+    "relatedTasks": "N2 Hyper Backup / A4 Ollama",
+    "sourceId": "src:software:D3",
+    "sourceNote": "D3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Docker 容器重建后文件不见了，怎样判断数据写在哪里？",
+        "answer": "确认应用写入路径与挂载目标相同，并识别使用的是卷、绑定挂载还是容器可写层。"
+      },
+      {
+        "question": "重新启动能证明持久化吗？",
+        "answer": "不能，需确认数据可从同一挂载独立读取。"
+      },
+      {
+        "question": "有卷就有备份吗？",
+        "answer": "卷仍可能丢失，另做备份与恢复验证。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-D4",
+    "shortId": "D4",
+    "domainCode": "D",
+    "domainSlug": "developer",
+    "domainLabel": "开发者工具",
+    "audience": "开发者和个人站长",
+    "softwareLabel": "npm",
+    "primaryEntityId": "npm",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "本地能构建，CI 里 npm ci 却报锁文件不一致，先看什么？",
+    "h1": "本地能构建，CI 里 npm ci 却报锁文件不一致，先看什么？",
+    "summary": "先核对 package.json 与锁文件是否来自同一提交，并比较 Node、npm 版本及安装选项。",
+    "candidateUrl": "/software/developer/npm-ci/",
+    "canonicalHubUrl": "/software/#sw-d4",
+    "keywords": [
+      "npm ci 报错",
+      "package-lock.json 冲突",
+      "npm install 区别",
+      "CI 依赖安装",
+      "Node 版本差异",
+      "构建失败日志",
+      "依赖锁文件",
+      "npm ci 参数",
+      "前端环境复现"
+    ],
+    "questionQueries": [
+      "本地能构建，CI 里 npm ci 却报锁文件不一致，先看什么？",
+      "npm 能直接删除锁文件吗？",
+      "npm 为什么用独立目录？"
+    ],
+    "workflowSteps": "取干净的可信测试副本→记录运行环境→检查两份依赖文件→复现并定位首条差异。",
+    "sampleAndAcceptance": "选取两份已知依赖变更记录，标记版本约束和锁定值，不在生产目录试错。",
+    "relatedTasks": "T3 Cloudflare Pages / D1 Git",
+    "sourceId": "src:software:D4",
+    "sourceNote": "D4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "本地能构建，CI 里 npm ci 却报锁文件不一致，先看什么？",
+        "answer": "先核对 package.json 与锁文件是否来自同一提交，并比较 Node、npm 版本及安装选项。"
+      },
+      {
+        "question": "能直接删除锁文件吗？",
+        "answer": "保留原件查明原因，需要更新时在受控分支生成并审查差异。"
+      },
+      {
+        "question": "为什么用独立目录？",
+        "answer": "npm ci 会移除已有 node_modules，依赖脚本也可能运行。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-D5",
+    "shortId": "D5",
+    "domainCode": "D",
+    "domainSlug": "developer",
+    "domainLabel": "开发者工具",
+    "audience": "开发者和个人站长",
+    "softwareLabel": "GitHub Pull Request",
+    "primaryEntityId": "github",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "GitHub Pull Request｜怎样审查一个包含很多文件的 Pull Request？",
+    "h1": "怎样审查一个包含很多文件的 Pull Request？",
+    "summary": "先确认目标分支和用户可见的改动，再分组阅读实现、测试、配置与生成文件。",
+    "candidateUrl": "/software/developer/pr-review/",
+    "canonicalHubUrl": "/software/#sw-d5",
+    "keywords": [
+      "GitHub PR 审查",
+      "Pull Request 教程",
+      "Files changed",
+      "代码评审清单",
+      "审查分支差异",
+      "GitHub 文件筛选",
+      "PR 测试检查",
+      "代码评审反馈",
+      "开源协作流程"
+    ],
+    "questionQueries": [
+      "怎样审查一个包含很多文件的 Pull Request？",
+      "GitHub Pull Request 只看绿色测试可以吗？",
+      "GitHub Pull Request 需要立即发评论吗？"
+    ],
+    "workflowSteps": "打开 Files changed→按目录过滤→记录具体行和触发条件→检查后续提交是否改变结论。",
+    "sampleAndAcceptance": "交付一张审查表，含文件、预期、观察、验证方法、剩余疑问。",
+    "relatedTasks": "A2 OpenAI Codex / D1 Git",
+    "sourceId": "src:software:D5",
+    "sourceNote": "D5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "怎样审查一个包含很多文件的 Pull Request？",
+        "answer": "先确认目标分支和用户可见的改动，再分组阅读实现、测试、配置与生成文件。"
+      },
+      {
+        "question": "只看绿色测试可以吗？",
+        "answer": "对照需求检查未被现有测试覆盖的路径。"
+      },
+      {
+        "question": "需要立即发评论吗？",
+        "answer": "先写本地审查笔记，确认范围和授权后才对外提交。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-F1",
+    "shortId": "F1",
+    "domainCode": "F",
+    "domainSlug": "office",
+    "domainLabel": "办公软件",
+    "audience": "办公室与资料整理人员",
+    "softwareLabel": "Excel",
+    "primaryEntityId": "excel",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Excel 打开 CSV 后编号前面的 0 没了，怎么保留？",
+    "h1": "Excel 打开 CSV 后编号前面的 0 没了，怎么保留？",
+    "summary": "从原始 CSV 重新导入，在转换前将编号列设为文本，保留实际字符。",
+    "candidateUrl": "/software/office/csv-text/",
+    "canonicalHubUrl": "/software/#sw-f1",
+    "keywords": [
+      "Excel 导入 CSV",
+      "前导零丢失",
+      "长数字精度",
+      "编号变科学计数法",
+      "文本列导入",
+      "Power Query 类型",
+      "CSV 编码",
+      "保留零开头",
+      "Excel 数据清洗"
+    ],
+    "questionQueries": [
+      "Excel 打开 CSV 后编号前面的 0 没了，怎么保留？",
+      "Excel 改成文本能补回丢掉的零吗？",
+      "Excel 只设置显示格式行吗？"
+    ],
+    "workflowSteps": "复制原文件→数据 > 从文本或 CSV→检查类型转换步骤→按文本加载并逐项核对。",
+    "sampleAndAcceptance": "用 00123、00007、12345678901234567 三个编号做往返测试，逐字符比对。",
+    "relatedTasks": "A1 ChatGPT / F2 Excel",
+    "sourceId": "src:software:F1",
+    "sourceNote": "F1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Excel 打开 CSV 后编号前面的 0 没了，怎么保留？",
+        "answer": "从原始 CSV 重新导入，在转换前将编号列设为文本，保留实际字符。"
+      },
+      {
+        "question": "改成文本能补回丢掉的零吗？",
+        "answer": "已丢失的位数不能凭猜测还原，回到原文件。"
+      },
+      {
+        "question": "只设置显示格式行吗？",
+        "answer": "显示和存储值要分开验收，导出后用文本查看器检查。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-F2",
+    "shortId": "F2",
+    "domainCode": "F",
+    "domainSlug": "office",
+    "domainLabel": "办公软件",
+    "audience": "办公室与资料整理人员",
+    "softwareLabel": "Excel",
+    "primaryEntityId": "excel",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Excel 去重前，怎么判断哪些行真的是重复订单？",
+    "h1": "Excel 去重前，怎么判断哪些行真的是重复订单？",
+    "summary": "先选业务唯一键。订单含多件商品时，只按订单号删除会误删正常明细。",
+    "candidateUrl": "/software/office/duplicates/",
+    "canonicalHubUrl": "/software/#sw-f2",
+    "keywords": [
+      "Excel 去重",
+      "重复值高亮",
+      "多列去重",
+      "订单号重复",
+      "条件格式查重",
+      "删除重复项",
+      "保留明细行",
+      "Excel 核对金额",
+      "表格去重教程"
+    ],
+    "questionQueries": [
+      "Excel 去重前，怎么判断哪些行真的是重复订单？",
+      "Excel 能直接保留第一条吗？",
+      "Excel 去重后总额变了怎么办？"
+    ],
+    "workflowSteps": "复制原表→高亮疑似重复项→按订单号和行号核对→在副本去重并比总额。",
+    "sampleAndAcceptance": "准备 A-01、A-02、A-01 三行，按完整键去重应剩两行。",
+    "relatedTasks": "F1 Excel / A1 ChatGPT",
+    "sourceId": "src:software:F2",
+    "sourceNote": "F2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Excel 去重前，怎么判断哪些行真的是重复订单？",
+        "answer": "先选业务唯一键。订单含多件商品时，只按订单号删除会误删正常明细。"
+      },
+      {
+        "question": "能直接保留第一条吗？",
+        "answer": "先核实更正和退款记录，行顺序不能决定业务状态。"
+      },
+      {
+        "question": "去重后总额变了怎么办？",
+        "answer": "按键列出删除的行及金额，再与预期差额核对。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-F3",
+    "shortId": "F3",
+    "domainCode": "F",
+    "domainSlug": "office",
+    "domainLabel": "办公软件",
+    "audience": "办公室与资料整理人员",
+    "softwareLabel": "PDF24 Tools",
+    "primaryEntityId": "pdf24",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "PDF24 Tools｜如何把一份 PDF 拆成几份可以单独发送的文件？",
+    "h1": "如何把一份 PDF 拆成几份可以单独发送的文件？",
+    "summary": "按交付对象先编页码清单，再选拆分方式。私密文档优先使用获准的离线工具。",
+    "candidateUrl": "/software/office/split/",
+    "canonicalHubUrl": "/software/#sw-f3",
+    "keywords": [
+      "PDF 拆分",
+      "PDF24 工具",
+      "PDF 分页",
+      "PDF 提取页面",
+      "文件处理教程",
+      "PDF 页码错位",
+      "PDF 离线处理",
+      "PDF 转换工具选择",
+      "办公软件推荐"
+    ],
+    "questionQueries": [
+      "如何把一份 PDF 拆成几份可以单独发送的文件？",
+      "PDF24 Tools 页码为什么错一页？",
+      "PDF24 Tools 能把客户文件直接上传吗？"
+    ],
+    "workflowSteps": "用公开编号样本→选拆分范围或方式→导出到新目录→逐份核对首尾页与名称。",
+    "sampleAndAcceptance": "六页样本拆为 1–2、3–4、5–6 三份，验证完整且没有交叉。",
+    "relatedTasks": "M2 macOS 预览 / F4 LibreOffice",
+    "sourceId": "src:software:F3",
+    "sourceNote": "F3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "如何把一份 PDF 拆成几份可以单独发送的文件？",
+        "answer": "按交付对象先编页码清单，再选拆分方式。私密文档优先使用获准的离线工具。"
+      },
+      {
+        "question": "页码为什么错一页？",
+        "answer": "封面和印刷页码可能不同，以预览位置逐页映射。"
+      },
+      {
+        "question": "能把客户文件直接上传吗？",
+        "answer": "先确认授权与数据处理要求，未获许可就改用本地流程。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-F4",
+    "shortId": "F4",
+    "domainCode": "F",
+    "domainSlug": "office",
+    "domainLabel": "办公软件",
+    "audience": "办公室与资料整理人员",
+    "softwareLabel": "LibreOffice",
+    "primaryEntityId": "libreoffice",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "用 LibreOffice 把文档转成 PDF，如何避免表格被截断？",
+    "h1": "用 LibreOffice 把文档转成 PDF，如何避免表格被截断？",
+    "summary": "先核对页面尺寸、换行和字体，再导出并在独立阅读器里复查分页。",
+    "candidateUrl": "/software/office/export-pdf/",
+    "canonicalHubUrl": "/software/#sw-f4",
+    "keywords": [
+      "LibreOffice 教程",
+      "Word 转 PDF",
+      "PDF 转换",
+      "开源办公软件",
+      "文档分页错乱",
+      "导出 PDF 字体",
+      "表格被截断",
+      "Office 替代工具",
+      "文件格式兼容"
+    ],
+    "questionQueries": [
+      "用 LibreOffice 把文档转成 PDF，如何避免表格被截断？",
+      "LibreOffice 为什么换电脑后断行变了？",
+      "LibreOffice 只发 PDF 能方便后续编辑吗？"
+    ],
+    "workflowSteps": "保留可编辑原件→核对导入版式→设置页面与导出范围→对照两端显示。",
+    "sampleAndAcceptance": "用含长标题、宽表、页脚的三页样本做导出对照表。",
+    "relatedTasks": "F3 PDF24 Tools / F5 Word",
+    "sourceId": "src:software:F4",
+    "sourceNote": "F4、F6｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "用 LibreOffice 把文档转成 PDF，如何避免表格被截断？",
+        "answer": "先核对页面尺寸、换行和字体，再导出并在独立阅读器里复查分页。"
+      },
+      {
+        "question": "为什么换电脑后断行变了？",
+        "answer": "先比对字体和纸张设置，确认来源格式的兼容差异。"
+      },
+      {
+        "question": "只发 PDF 能方便后续编辑吗？",
+        "answer": "需要协作时另保留已核对的源文件。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-F5",
+    "shortId": "F5",
+    "domainCode": "F",
+    "domainSlug": "office",
+    "domainLabel": "办公软件",
+    "audience": "办公室与资料整理人员",
+    "softwareLabel": "Word",
+    "primaryEntityId": "word",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "两份 Word 文档都没开修订，怎样找出改了哪些段落？",
+    "h1": "两份 Word 文档都没开修订，怎样找出改了哪些段落？",
+    "summary": "在支持比较的版本里指定原稿和修订稿，将差异显示在第三份文档中。",
+    "candidateUrl": "/software/office/compare/",
+    "canonicalHubUrl": "/software/#sw-f5",
+    "keywords": [
+      "Word 文档比较",
+      "两个文件找不同",
+      "Word 修订对比",
+      "原稿和修订稿",
+      "文档版本管理",
+      "忽略格式差异",
+      "Word 比较结果",
+      "办公审稿流程",
+      "修改痕迹核查"
+    ],
+    "questionQueries": [
+      "两份 Word 文档都没开修订，怎样找出改了哪些段落？",
+      "Word 为什么新增显示为删除？",
+      "Word 只想看正文怎么办？"
+    ],
+    "workflowSteps": "保留两份源文件→比较功能中核对方向→选择比较范围→在新文档里复核插入和删除。",
+    "sampleAndAcceptance": "做一次新增、一处删除和一次改字体，记录两种比较设置的差别。",
+    "relatedTasks": "F4 LibreOffice / N5 Syncthing",
+    "sourceId": "src:software:F5",
+    "sourceNote": "F5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "两份 Word 文档都没开修订，怎样找出改了哪些段落？",
+        "answer": "在支持比较的版本里指定原稿和修订稿，将差异显示在第三份文档中。"
+      },
+      {
+        "question": "为什么新增显示为删除？",
+        "answer": "核对两份文件有无放反。"
+      },
+      {
+        "question": "只想看正文怎么办？",
+        "answer": "调整比较选项减少格式干扰，另做版式检查。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-B1",
+    "shortId": "B1",
+    "domainCode": "B",
+    "domainSlug": "browser",
+    "domainLabel": "浏览器工具",
+    "audience": "浏览器重度使用者及站长",
+    "softwareLabel": "Chrome 扩展",
+    "primaryEntityId": "chrome-extensions",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Chrome 插件只在一个网站使用，怎样核对访问范围？",
+    "h1": "Chrome 插件只在一个网站使用，怎样核对访问范围？",
+    "summary": "在扩展详情中查看网站访问权限，按实际需要选择允许范围并复测。",
+    "candidateUrl": "/software/browser/access/",
+    "canonicalHubUrl": "/software/#sw-b1",
+    "keywords": [
+      "Chrome 插件",
+      "Chrome 扩展权限",
+      "网站访问范围",
+      "按点击运行扩展",
+      "Chrome 插件设置",
+      "浏览器扩展推荐",
+      "扩展失效",
+      "Chrome 站点权限",
+      "扩展管理教程"
+    ],
+    "questionQueries": [
+      "Chrome 插件只在一个网站使用，怎样核对访问范围？",
+      "Chrome 扩展 为何看不到相同选项？",
+      "Chrome 扩展 限制后失效怎么办？"
+    ],
+    "workflowSteps": "核对发布者→打开扩展管理的详情→查看网站访问设置→用目标站与无关站各测一次。",
+    "sampleAndAcceptance": "记录目标站、无关站的预期和实际结果，不用个人后台作样本。",
+    "relatedTasks": "B2 Edge 扩展 / B3 Firefox",
+    "sourceId": "src:software:B1",
+    "sourceNote": "B1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Chrome 插件只在一个网站使用，怎样核对访问范围？",
+        "answer": "在扩展详情中查看网站访问权限，按实际需要选择允许范围并复测。"
+      },
+      {
+        "question": "为何看不到相同选项？",
+        "answer": "不同扩展的权限声明及组织策略不同。"
+      },
+      {
+        "question": "限制后失效怎么办？",
+        "answer": "先确认目标站是否匹配，再判断需要哪项权限。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-B2",
+    "shortId": "B2",
+    "domainCode": "B",
+    "domainSlug": "browser",
+    "domainLabel": "浏览器工具",
+    "audience": "浏览器重度使用者及站长",
+    "softwareLabel": "Edge 扩展",
+    "primaryEntityId": "edge-extensions",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Edge 扩展出问题时，怎样先停用再决定是否移除？",
+    "h1": "Edge 扩展出问题时，怎样先停用再决定是否移除？",
+    "summary": "临时停用有助于复测，确认不需要后再移除，提前保存可导出的配置。",
+    "candidateUrl": "/software/browser/disable/",
+    "canonicalHubUrl": "/software/#sw-b2",
+    "keywords": [
+      "Edge 扩展",
+      "Edge 插件管理",
+      "停用扩展",
+      "卸载浏览器插件",
+      "扩展按钮不见",
+      "Edge 页面异常",
+      "插件冲突排查",
+      "Edge 工具栏",
+      "浏览器工具"
+    ],
+    "questionQueries": [
+      "Edge 扩展出问题时，怎样先停用再决定是否移除？",
+      "Edge 扩展 找不到图标就是没安装吗？",
+      "Edge 扩展 开关不可操作怎么办？"
+    ],
+    "workflowSteps": "记录原状态→管理扩展→关掉一个可疑项→重载同一页面并恢复验证。",
+    "sampleAndAcceptance": "同一网页按启用、停用、恢复三轮记录现象，避免同时改其他设置。",
+    "relatedTasks": "B1 Chrome 扩展 / B3 Firefox",
+    "sourceId": "src:software:B2",
+    "sourceNote": "B2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Edge 扩展出问题时，怎样先停用再决定是否移除？",
+        "answer": "临时停用有助于复测，确认不需要后再移除，提前保存可导出的配置。"
+      },
+      {
+        "question": "找不到图标就是没安装吗？",
+        "answer": "先检查扩展管理列表和工具栏显示。"
+      },
+      {
+        "question": "开关不可操作怎么办？",
+        "answer": "核对设备管理策略，需要时联系管理员。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-B3",
+    "shortId": "B3",
+    "domainCode": "B",
+    "domainSlug": "browser",
+    "domainLabel": "浏览器工具",
+    "audience": "浏览器重度使用者及站长",
+    "softwareLabel": "Firefox",
+    "primaryEntityId": "firefox",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Firefox 在故障排除模式恢复正常，能断定是插件吗？",
+    "h1": "Firefox 在故障排除模式恢复正常，能断定是插件吗？",
+    "summary": "还不能。这个模式会同时影响扩展、主题和硬件加速等因素，需要逐项复测。",
+    "candidateUrl": "/software/browser/troubleshoot/",
+    "canonicalHubUrl": "/software/#sw-b3",
+    "keywords": [
+      "Firefox 故障排除模式",
+      "火狐插件冲突",
+      "主题异常",
+      "硬件加速排查",
+      "浏览器卡顿",
+      "网页显示异常",
+      "Firefox 临时模式",
+      "浏览器重置区别",
+      "扩展问题定位"
+    ],
+    "questionQueries": [
+      "Firefox 在故障排除模式恢复正常，能断定是插件吗？",
+      "Firefox 恢复正常后下一步做什么？",
+      "Firefox 是否需要重置浏览器？"
+    ],
+    "workflowSteps": "保存工作→记录普通模式现象→用故障排除模式复现→回到普通模式逐项检查。",
+    "sampleAndAcceptance": "用一个自有页面记录普通、排查和单变量复测的结果。",
+    "relatedTasks": "B2 Edge 扩展 / B5 Chrome DevTools",
+    "sourceId": "src:software:B3",
+    "sourceNote": "B3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Firefox 在故障排除模式恢复正常，能断定是插件吗？",
+        "answer": "还不能。这个模式会同时影响扩展、主题和硬件加速等因素，需要逐项复测。"
+      },
+      {
+        "question": "恢复正常后下一步做什么？",
+        "answer": "逐个恢复可控变量，记录现象首次变化的条件。"
+      },
+      {
+        "question": "是否需要重置浏览器？",
+        "answer": "先用临时排查模式，避免把刷新配置当作第一步。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-B4",
+    "shortId": "B4",
+    "domainCode": "B",
+    "domainSlug": "browser",
+    "domainLabel": "浏览器工具",
+    "audience": "浏览器重度使用者及站长",
+    "softwareLabel": "Chrome 个人资料",
+    "primaryEntityId": "chrome",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Chrome 个人资料｜一台电脑如何分开工作书签和个人书签？",
+    "h1": "一台电脑如何分开工作书签和个人书签？",
+    "summary": "建立两个 Chrome 个人资料，使用明显的名称和颜色，分别核对同步账号。",
+    "candidateUrl": "/software/browser/profiles/",
+    "canonicalHubUrl": "/software/#sw-b4",
+    "keywords": [
+      "Chrome 多用户",
+      "Chrome 个人资料",
+      "工作书签分开",
+      "浏览器账号切换",
+      "Chrome 同步设置",
+      "多窗口办公",
+      "浏览器资料管理",
+      "Chrome 书签混乱",
+      "工作浏览器设置"
+    ],
+    "questionQueries": [
+      "一台电脑如何分开工作书签和个人书签？",
+      "Chrome 个人资料 多人共用电脑能只靠它保护隐私吗？",
+      "Chrome 个人资料 为什么两边书签又混在一起？"
+    ],
+    "workflowSteps": "新建演示资料→添加不同测试书签→切换窗口→核对书签及同步状态。",
+    "sampleAndAcceptance": "用两个演示书签和两种颜色，制作窗口识别与同步检查图。",
+    "relatedTasks": "B1 Chrome 扩展 / W5 PowerToys FancyZones",
+    "sourceId": "src:software:B4",
+    "sourceNote": "B4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "一台电脑如何分开工作书签和个人书签？",
+        "answer": "建立两个 Chrome 个人资料，使用明显的名称和颜色，分别核对同步账号。"
+      },
+      {
+        "question": "多人共用电脑能只靠它保护隐私吗？",
+        "answer": "不能把浏览器资料当作系统用户隔离，按需要分开系统账号。"
+      },
+      {
+        "question": "为什么两边书签又混在一起？",
+        "answer": "检查是否登录了同一同步账号，先不要删除资料。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-B5",
+    "shortId": "B5",
+    "domainCode": "B",
+    "domainSlug": "browser",
+    "domainLabel": "浏览器工具",
+    "audience": "浏览器重度使用者及站长",
+    "softwareLabel": "Chrome DevTools",
+    "primaryEntityId": "chrome-devtools",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Chrome DevTools｜自己的网页加载慢，怎样从 Network 面板找出耗时环节？",
+    "h1": "自己的网页加载慢，怎样从 Network 面板找出耗时环节？",
+    "summary": "打开网络面板后重载自有页面，选单个请求查看 Timing，区分排队、等待和接收。",
+    "candidateUrl": "/software/browser/timing/",
+    "canonicalHubUrl": "/software/#sw-b5",
+    "keywords": [
+      "Chrome 开发者工具",
+      "Network 面板",
+      "网页加载慢",
+      "请求耗时分析",
+      "Timing 瀑布图",
+      "首字节等待",
+      "网络请求缓存",
+      "页面资源大小",
+      "浏览器性能排查"
+    ],
+    "questionQueries": [
+      "自己的网页加载慢，怎样从 Network 面板找出耗时环节？",
+      "Chrome DevTools 单个请求慢就说明整站慢吗？",
+      "Chrome DevTools 可以直接分享 HAR 吗？"
+    ],
+    "workflowSteps": "使用不含登录信息的本地演示页→记录缓存状态→选择文档和图片→查看各阶段耗时。",
+    "sampleAndAcceptance": "固定网络和缓存条件记录三次，仅保存资源类别、阶段和耗时。",
+    "relatedTasks": "T3 Cloudflare Pages / C2 Mihomo",
+    "sourceId": "src:software:B5",
+    "sourceNote": "B5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "自己的网页加载慢，怎样从 Network 面板找出耗时环节？",
+        "answer": "打开网络面板后重载自有页面，选单个请求查看 Timing，区分排队、等待和接收。"
+      },
+      {
+        "question": "单个请求慢就说明整站慢吗？",
+        "answer": "要结合依赖顺序、资源用途和多次记录。"
+      },
+      {
+        "question": "可以直接分享 HAR 吗？",
+        "answer": "原始记录可能含凭据与参数，只整理必要的脱敏字段。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-C1",
+    "shortId": "C1",
+    "domainCode": "C",
+    "domainSlug": "network-clients",
+    "domainLabel": "网络客户端",
+    "audience": "需要区分软件、内核与服务的用户",
+    "softwareLabel": "Clash Verge Rev",
+    "primaryEntityId": "clash-verge-rev",
+    "ownershipNote": "归属：客户端",
+    "matchedLibrary": "clients",
+    "titleSuggestion": "Clash、Clash Verge Rev 和 Mihomo 分别指什么？",
+    "h1": "Clash、Clash Verge Rev 和 Mihomo 分别指什么？",
+    "summary": "先区分历史项目名、图形客户端和内核，提交问题时分别记录客户端与实际内核版本。",
+    "candidateUrl": "/software/network-clients/gui-core/",
+    "canonicalHubUrl": "/software/#sw-c1",
+    "keywords": [
+      "Clash 是什么",
+      "Clash Verge Rev 教程",
+      "Mihomo 区别",
+      "Clash Meta 名称",
+      "客户端与内核",
+      "Clash 版本查看",
+      "Clash 图形界面",
+      "网络客户端推荐",
+      "Clash 旧版区别"
+    ],
+    "questionQueries": [
+      "Clash、Clash Verge Rev 和 Mihomo 分别指什么？",
+      "Clash Verge Rev 能把旧 Clash 教程原样套用吗？",
+      "Clash Verge Rev 版本信息从哪里来？"
+    ],
+    "workflowSteps": "查看项目说明→核对应用名称与版本→找内核信息→把错误归入界面或运行层。",
+    "sampleAndAcceptance": "画出图形界面、内核、配置、服务四者的关系，不展示真实订阅。",
+    "relatedTasks": "C2 Mihomo / C4 v2rayN",
+    "sourceId": "src:software:C1",
+    "sourceNote": "C1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Clash、Clash Verge Rev 和 Mihomo 分别指什么？",
+        "answer": "先区分历史项目名、图形客户端和内核，提交问题时分别记录客户端与实际内核版本。"
+      },
+      {
+        "question": "能把旧 Clash 教程原样套用吗？",
+        "answer": "先对照产品、平台与版本，名称相近无法证明菜单一致。"
+      },
+      {
+        "question": "版本信息从哪里来？",
+        "answer": "以实际关于页面、发行说明和可见日志为准，缺失就写未知。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-C2",
+    "shortId": "C2",
+    "domainCode": "C",
+    "domainSlug": "network-clients",
+    "domainLabel": "网络客户端",
+    "audience": "需要区分软件、内核与服务的用户",
+    "softwareLabel": "Mihomo",
+    "primaryEntityId": "mihomo",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Mihomo 日志应该怎样整理成可复现的问题记录？",
+    "h1": "Mihomo 日志应该怎样整理成可复现的问题记录？",
+    "summary": "保留时间、版本、日志级别和故障发生阶段，移除订阅、主机、账户与本地路径等识别信息。",
+    "candidateUrl": "/software/network-clients/log-notes/",
+    "canonicalHubUrl": "/software/#sw-c2",
+    "keywords": [
+      "Mihomo 日志",
+      "Mihomo log-level",
+      "Clash 日志怎么看",
+      "客户端错误记录",
+      "节点超时排查",
+      "日志脱敏",
+      "代理客户端问题反馈",
+      "日志级别区别",
+      "网络故障复现"
+    ],
+    "questionQueries": [
+      "Mihomo 日志应该怎样整理成可复现的问题记录？",
+      "Mihomo 日志越详细越好吗？",
+      "Mihomo 出现 timeout 就能判断原因吗？"
+    ],
+    "workflowSteps": "记录原日志级别→在授权测试环境复现一次→提取最少相关行→检查脱敏并恢复设置。",
+    "sampleAndAcceptance": "用虚构日志设计时间、动作、结果三列反馈单，禁止上传原始配置。",
+    "relatedTasks": "C1 Clash Verge Rev / B5 Chrome DevTools",
+    "sourceId": "src:software:C2",
+    "sourceNote": "C2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Mihomo 日志应该怎样整理成可复现的问题记录？",
+        "answer": "保留时间、版本、日志级别和故障发生阶段，移除订阅、主机、账户与本地路径等识别信息。"
+      },
+      {
+        "question": "日志越详细越好吗？",
+        "answer": "只取能定位问题的最小范围，过量日志会增加暴露与查阅成本。"
+      },
+      {
+        "question": "出现 timeout 就能判断原因吗？",
+        "answer": "先确定超时发生在哪个动作，再与同条件成功记录对照。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-C3",
+    "shortId": "C3",
+    "domainCode": "C",
+    "domainSlug": "network-clients",
+    "domainLabel": "网络客户端",
+    "audience": "需要区分软件、内核与服务的用户",
+    "softwareLabel": "Shadowrocket",
+    "primaryEntityId": "shadowrocket",
+    "ownershipNote": "归属：客户端",
+    "matchedLibrary": "clients",
+    "titleSuggestion": "下载 Shadowrocket 前如何核对商店条目和服务边界？",
+    "h1": "下载 Shadowrocket 前如何核对商店条目和服务边界？",
+    "summary": "核对对应地区商店中的产品标识、开发者和系统要求，网络服务条件需要另外确认。",
+    "candidateUrl": "/software/network-clients/listing/",
+    "canonicalHubUrl": "/software/#sw-c3",
+    "keywords": [
+      "Shadowrocket",
+      "小火箭 iOS",
+      "Shadowrocket 商店",
+      "苹果网络客户端",
+      "软件授权与订阅",
+      "小火箭兼容性",
+      "App Store 地区",
+      "Shadowrocket 购买前",
+      "iOS 客户端选择"
+    ],
+    "questionQueries": [
+      "下载 Shadowrocket 前如何核对商店条目和服务边界？",
+      "Shadowrocket 买软件就有订阅吗？",
+      "Shadowrocket 各地区价格相同吗？"
+    ],
+    "workflowSteps": "从项目资料指向的商店页开始→核对应用 ID 与提供者→查看兼容性→记录地区和日期。",
+    "sampleAndAcceptance": "制作产品身份核对卡，保留地区、日期、条目 ID、适用系统和未知项。",
+    "relatedTasks": "O1 GitHub Releases / C1 Clash Verge Rev",
+    "sourceId": "src:software:C3",
+    "sourceNote": "C3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "下载 Shadowrocket 前如何核对商店条目和服务边界？",
+        "answer": "核对对应地区商店中的产品标识、开发者和系统要求，网络服务条件需要另外确认。"
+      },
+      {
+        "question": "买软件就有订阅吗？",
+        "answer": "软件授权与网络服务分开核实，不能凭购买应用推断。"
+      },
+      {
+        "question": "各地区价格相同吗？",
+        "answer": "价格和可用性按当前商店页面记录，不把单一区域推到全球。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-C4",
+    "shortId": "C4",
+    "domainCode": "C",
+    "domainSlug": "network-clients",
+    "domainLabel": "网络客户端",
+    "audience": "需要区分软件、内核与服务的用户",
+    "softwareLabel": "v2rayN",
+    "primaryEntityId": "v2rayn",
+    "ownershipNote": "归属：客户端",
+    "matchedLibrary": "clients",
+    "titleSuggestion": "v2rayN 发布页有多个文件，Windows 用户怎么选？",
+    "h1": "v2rayN 发布页有多个文件，Windows 用户怎么选？",
+    "summary": "先确认系统与处理器架构，再核对该发行版的文件说明、运行依赖和适用平台。",
+    "candidateUrl": "/software/network-clients/assets/",
+    "canonicalHubUrl": "/software/#sw-c4",
+    "keywords": [
+      "v2rayN 下载",
+      "v2rayN Windows",
+      "v2rayN x64",
+      "v2rayN ARM64",
+      "GitHub 发行资产",
+      "客户端安装包区别",
+      "v2rayN 版本选择",
+      "电脑网络客户端",
+      "系统架构查看"
+    ],
+    "questionQueries": [
+      "v2rayN 发布页有多个文件，Windows 用户怎么选？",
+      "v2rayN 源码压缩包能直接运行吗？",
+      "v2rayN ARM64 和 x64 可以混选吗？"
+    ],
+    "workflowSteps": "查看系统类型→打开项目 Releases→过滤平台和架构→对照说明记录候选文件。",
+    "sampleAndAcceptance": "按真实发行页制作平台、架构、文件名、依赖和日期对照表，不镜像安装包。",
+    "relatedTasks": "O1 GitHub Releases / C1 Clash Verge Rev",
+    "sourceId": "src:software:C4",
+    "sourceNote": "C4｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "v2rayN 发布页有多个文件，Windows 用户怎么选？",
+        "answer": "先确认系统与处理器架构，再核对该发行版的文件说明、运行依赖和适用平台。"
+      },
+      {
+        "question": "源码压缩包能直接运行吗？",
+        "answer": "源码主要供构建与阅读，普通用户先查发布资产说明。"
+      },
+      {
+        "question": "ARM64 和 x64 可以混选吗？",
+        "answer": "按当前版本的兼容说明选择，不根据文件大小判断。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-C5",
+    "shortId": "C5",
+    "domainCode": "C",
+    "domainSlug": "network-clients",
+    "domainLabel": "网络客户端",
+    "audience": "需要区分软件、内核与服务的用户",
+    "softwareLabel": "sing-box for Android",
+    "primaryEntityId": "sing-box-android",
+    "ownershipNote": "归属：客户端",
+    "matchedLibrary": "clients",
+    "titleSuggestion": "Android 版 sing-box 的本地配置和远程配置如何区分？",
+    "h1": "Android 版 sing-box 的本地配置和远程配置如何区分？",
+    "summary": "区分配置存储位置、来源与维护者，分别记录应用版本和配置最后一次成功使用时间。",
+    "candidateUrl": "/software/network-clients/profiles/",
+    "canonicalHubUrl": "/software/#sw-c5",
+    "keywords": [
+      "sing-box Android",
+      "SFA 客户端",
+      "安卓网络客户端",
+      "本地配置文件",
+      "远程配置区别",
+      "配置更新时间",
+      "客户端版本记录",
+      "sing-box 图形客户端",
+      "配置来源核对"
+    ],
+    "questionQueries": [
+      "Android 版 sing-box 的本地配置和远程配置如何区分？",
+      "sing-box for Android 配置更新时间能说明服务状态吗？",
+      "sing-box for Android 求助需要贴完整地址吗？"
+    ],
+    "workflowSteps": "确认产品为 SFA→识别配置来源类型→核对更新时间和版本→仅在示例资料上做记录。",
+    "sampleAndAcceptance": "交付本地与远程两类配置的责任清单，不填真实地址。",
+    "relatedTasks": "C2 Mihomo / C3 Shadowrocket",
+    "sourceId": "src:software:C5",
+    "sourceNote": "C5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Android 版 sing-box 的本地配置和远程配置如何区分？",
+        "answer": "区分配置存储位置、来源与维护者，分别记录应用版本和配置最后一次成功使用时间。"
+      },
+      {
+        "question": "配置更新时间能说明服务状态吗？",
+        "answer": "只能说明相应配置动作，服务有效期及连通性另查。"
+      },
+      {
+        "question": "求助需要贴完整地址吗？",
+        "answer": "不需要，提供脱敏错误类型、版本、时间与来源类别即可。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-T1",
+    "shortId": "T1",
+    "domainCode": "T",
+    "domainSlug": "site-building",
+    "domainLabel": "网站建设工具",
+    "audience": "静态网站作者与维护者",
+    "softwareLabel": "Astro",
+    "primaryEntityId": "astro",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "Astro 页面文件应该放在哪，如何检查最终访问路径？",
+    "h1": "Astro 页面文件应该放在哪，如何检查最终访问路径？",
+    "summary": "从 src/pages 的文件结构推导路由，再按项目构建输出和部署前缀做验证。",
+    "candidateUrl": "/software/site-building/routing/",
+    "canonicalHubUrl": "/software/#sw-t1",
+    "keywords": [
+      "Astro 建站教程",
+      "Astro 文件路由",
+      "src/pages 目录",
+      "Astro 静态网站",
+      "页面刷新 404",
+      "部署子目录",
+      "Astro 页面路径",
+      "博客目录结构",
+      "Astro 与 VitePress"
+    ],
+    "questionQueries": [
+      "Astro 页面文件应该放在哪，如何检查最终访问路径？",
+      "Astro 开发能打开上线却 404？",
+      "Astro 文件移走旧链接怎么办？"
+    ],
+    "workflowSteps": "建立演示页→列出预期路径→本地构建→直接访问目标地址并刷新。",
+    "sampleAndAcceptance": "以 src/pages/help/index.astro 为样本，登记预期路由、实际输出和访问结果。",
+    "relatedTasks": "T2 VitePress / T3 Cloudflare Pages",
+    "sourceId": "src:software:T1",
+    "sourceNote": "T1｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Astro 页面文件应该放在哪，如何检查最终访问路径？",
+        "answer": "从 src/pages 的文件结构推导路由，再按项目构建输出和部署前缀做验证。"
+      },
+      {
+        "question": "开发能打开上线却 404？",
+        "answer": "核对部署子路径、大小写、尾斜杠和托管规则。"
+      },
+      {
+        "question": "文件移走旧链接怎么办？",
+        "answer": "保留有价值的 URL 或规划逐一对应的重定向。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-T2",
+    "shortId": "T2",
+    "domainCode": "T",
+    "domainSlug": "site-building",
+    "domainLabel": "网站建设工具",
+    "audience": "静态网站作者与维护者",
+    "softwareLabel": "VitePress",
+    "primaryEntityId": "vitepress",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "VitePress 怎么让不同专题显示各自的侧边栏？",
+    "h1": "VitePress 怎么让不同专题显示各自的侧边栏？",
+    "summary": "在默认主题中按目录前缀配置多侧边栏，分别核对首页、深层文章和移动端。",
+    "candidateUrl": "/software/site-building/sidebar/",
+    "canonicalHubUrl": "/software/#sw-t2",
+    "keywords": [
+      "VitePress 教程",
+      "VitePress sidebar",
+      "多侧边栏",
+      "文档导航配置",
+      "VitePress 目录高亮",
+      "多级文档主题",
+      "Markdown 建站",
+      "移动端侧栏",
+      "VitePress 专题首页"
+    ],
+    "questionQueries": [
+      "VitePress 怎么让不同专题显示各自的侧边栏？",
+      "VitePress 为什么跳到另一个专题目录？",
+      "VitePress 侧边栏能代替专题首页吗？"
+    ],
+    "workflowSteps": "列出两个专题前缀→为每组配置链接与层级→本地构建→分别直达一篇子文章。",
+    "sampleAndAcceptance": "建立 /guide/ 和 /research/ 两组，用四条路径验证高亮与移动端展开。",
+    "relatedTasks": "T1 Astro / T4 Pagefind",
+    "sourceId": "src:software:T2",
+    "sourceNote": "T2｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "VitePress 怎么让不同专题显示各自的侧边栏？",
+        "answer": "在默认主题中按目录前缀配置多侧边栏，分别核对首页、深层文章和移动端。"
+      },
+      {
+        "question": "为什么跳到另一个专题目录？",
+        "answer": "核对当前路径与匹配前缀、链接和项目 base。"
+      },
+      {
+        "question": "侧边栏能代替专题首页吗？",
+        "answer": "专题首页还要解释用户任务与阅读路径。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-T3",
+    "shortId": "T3",
+    "domainCode": "T",
+    "domainSlug": "site-building",
+    "domainLabel": "网站建设工具",
+    "audience": "静态网站作者与维护者",
+    "softwareLabel": "Cloudflare Pages",
+    "primaryEntityId": "cloudflare-pages",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "Cloudflare Pages 构建成功却没有首页，该检查哪里？",
+    "h1": "Cloudflare Pages 构建成功却没有首页，该检查哪里？",
+    "summary": "先从构建日志确认工作目录、命令及真实输出目录，再检查上传根层是否有预期首页。",
+    "candidateUrl": "/software/site-building/build-dir/",
+    "canonicalHubUrl": "/software/#sw-t3",
+    "keywords": [
+      "Cloudflare Pages 教程",
+      "构建输出目录",
+      "Pages 首页 404",
+      "静态网站部署",
+      "Cloudflare 构建命令",
+      "Pages 根目录",
+      "构建成功空白",
+      "静态资源丢失",
+      "部署日志分析"
+    ],
+    "questionQueries": [
+      "Cloudflare Pages 构建成功却没有首页，该检查哪里？",
+      "Cloudflare Pages 能直接复制别的框架配置吗？",
+      "Cloudflare Pages 首页正常但图片缺失呢？"
+    ],
+    "workflowSteps": "用项目锁文件本地复现→查实际产物路径→比较根目录与输出配置→在预览中检查首页和深层页。",
+    "sampleAndAcceptance": "生成框架、命令、根目录、输出目录、首页文件五列部署表。",
+    "relatedTasks": "D4 npm / T1 Astro",
+    "sourceId": "src:software:T3",
+    "sourceNote": "T3｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Cloudflare Pages 构建成功却没有首页，该检查哪里？",
+        "answer": "先从构建日志确认工作目录、命令及真实输出目录，再检查上传根层是否有预期首页。"
+      },
+      {
+        "question": "能直接复制别的框架配置吗？",
+        "answer": "不同框架和项目可能修改输出位置，应以当前构建为准。"
+      },
+      {
+        "question": "首页正常但图片缺失呢？",
+        "answer": "检查资源路径、文件名大小写和发布目录内容。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-T4",
+    "shortId": "T4",
+    "domainCode": "T",
+    "domainSlug": "site-building",
+    "domainLabel": "网站建设工具",
+    "audience": "静态网站作者与维护者",
+    "softwareLabel": "Pagefind",
+    "primaryEntityId": "pagefind",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "Pagefind 为什么搜得到菜单，却搜不到一篇正文？",
+    "h1": "Pagefind 为什么搜得到菜单，却搜不到一篇正文？",
+    "summary": "检查生成的静态 HTML 和正文标记。使用 data-pagefind-body 后，核对所有需要索引的页面是否都带有标记。",
+    "candidateUrl": "/software/site-building/body/",
+    "canonicalHubUrl": "/software/#sw-t4",
+    "keywords": [
+      "Pagefind 搜索",
+      "Pagefind 中文",
+      "data-pagefind-body",
+      "data-pagefind-ignore",
+      "搜索索引不更新",
+      "静态网站全文搜索",
+      "VitePress 搜索",
+      "Astro 搜索",
+      "正文搜不到"
+    ],
+    "questionQueries": [
+      "Pagefind 为什么搜得到菜单，却搜不到一篇正文？",
+      "Pagefind 搜索仍是旧结果怎么办？",
+      "Pagefind 隐藏在前端就能保护草稿吗？"
+    ],
+    "workflowSteps": "先构建静态站→检查正文及忽略区域→对实际输出目录运行索引→用正文独有词复测。",
+    "sampleAndAcceptance": "准备正文专属词、菜单专属词与未发布页测试词，预期依次为命中、不命中、不命中。",
+    "relatedTasks": "T2 VitePress / T5 Google Search Console 与 Sitemap",
+    "sourceId": "src:software:T4",
+    "sourceNote": "T4、T6｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Pagefind 为什么搜得到菜单，却搜不到一篇正文？",
+        "answer": "检查生成的静态 HTML 和正文标记。使用 data-pagefind-body 后，核对所有需要索引的页面是否都带有标记。"
+      },
+      {
+        "question": "搜索仍是旧结果怎么办？",
+        "answer": "核对构建顺序、部署的索引批次和缓存。"
+      },
+      {
+        "question": "隐藏在前端就能保护草稿吗？",
+        "answer": "不能，公开构建应直接排除私密内容，再检查搜索产物。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-T5",
+    "shortId": "T5",
+    "domainCode": "T",
+    "domainSlug": "site-building",
+    "domainLabel": "网站建设工具",
+    "audience": "静态网站作者与维护者",
+    "softwareLabel": "Google Search Console 与 Sitemap",
+    "primaryEntityId": "google-search-console",
+    "ownershipNote": "归属：免费资源",
+    "matchedLibrary": "free_resources",
+    "titleSuggestion": "Google Search Console 与 Sitemap｜自动生成的网站地图，怎样排除草稿和重复地址？",
+    "h1": "自动生成的网站地图，怎样排除草稿和重复地址？",
+    "summary": "以允许公开且希望收录的规范 URL 集合作为输入，对照静态产物和实际响应。",
+    "candidateUrl": "/software/site-building/sitemap/",
+    "canonicalHubUrl": "/software/#sw-t5",
+    "keywords": [
+      "Sitemap 自动生成",
+      "Google Search Console",
+      "XML 网站地图",
+      "canonical URL",
+      "lastmod 时间",
+      "Sitemap 排除页面",
+      "静态站 SEO",
+      "索引检查",
+      "网站地图重复链接"
+    ],
+    "questionQueries": [
+      "自动生成的网站地图，怎样排除草稿和重复地址？",
+      "Google Search Console 与 Sitemap 列进 Sitemap 就保证收录吗？",
+      "Google Search Console 与 Sitemap 每次构建都改 lastmod 吗？"
+    ],
+    "workflowSteps": "导出批准清单→生成绝对地址→检查状态码与 canonical→核对最后实质更新时间。",
+    "sampleAndAcceptance": "建立正常页、跳转页、草稿、重复参数页四组样本，验收仅保留规范正常页。",
+    "relatedTasks": "T4 Pagefind / T1 Astro",
+    "sourceId": "src:software:T5",
+    "sourceNote": "T5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "自动生成的网站地图，怎样排除草稿和重复地址？",
+        "answer": "以允许公开且希望收录的规范 URL 集合作为输入，对照静态产物和实际响应。"
+      },
+      {
+        "question": "列进 Sitemap 就保证收录吗？",
+        "answer": "不保证，仍要检查页面可访问性和内容质量。"
+      },
+      {
+        "question": "每次构建都改 lastmod 吗？",
+        "answer": "只反映页面有意义的变化，无法准确维护时可省略。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-N1",
+    "shortId": "N1",
+    "domainCode": "N",
+    "domainSlug": "nas",
+    "domainLabel": "NAS 与文件管理",
+    "audience": "家庭与小团队存储维护者",
+    "softwareLabel": "Synology Drive",
+    "primaryEntityId": "synology-drive",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Synology Drive｜电脑和群晖已有同名文件，第一次同步前要准备什么？",
+    "h1": "电脑和群晖已有同名文件，第一次同步前要准备什么？",
+    "summary": "先独立备份两边并列出同路径不同内容的文件，用小型测试目录确认合并行为。",
+    "candidateUrl": "/software/nas/first-sync/",
+    "canonicalHubUrl": "/software/#sw-n1",
+    "keywords": [
+      "群晖文件同步",
+      "Synology Drive 教程",
+      "首次同步冲突",
+      "NAS 同名文件",
+      "双向同步区别",
+      "文件夹合并",
+      "群晖客户端",
+      "文件同步方向",
+      "同步前备份"
+    ],
+    "questionQueries": [
+      "电脑和群晖已有同名文件，第一次同步前要准备什么？",
+      "Synology Drive 能直接选择较新的文件吗？",
+      "Synology Drive 一边删除会怎样？"
+    ],
+    "workflowSteps": "记录同步方向和版本→对照两侧清单→用不同内容的同名副本试验→核对冲突结果。",
+    "sampleAndAcceptance": "构造仅本地、仅远端、双方相同、同名不同内容四种样本，记录结果。",
+    "relatedTasks": "N2 Hyper Backup / N5 Syncthing",
+    "sourceId": "src:software:N1",
+    "sourceNote": "N1｜入口与检索摘要，待核对完整正文｜实操未执行",
+    "faqs": [
+      {
+        "question": "电脑和群晖已有同名文件，第一次同步前要准备什么？",
+        "answer": "先独立备份两边并列出同路径不同内容的文件，用小型测试目录确认合并行为。"
+      },
+      {
+        "question": "能直接选择较新的文件吗？",
+        "answer": "先检查时钟和内容，较新时间不一定代表正确版本。"
+      },
+      {
+        "question": "一边删除会怎样？",
+        "answer": "取决于同步模式和规则，先在无价值样本上确认。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-N2",
+    "shortId": "N2",
+    "domainCode": "N",
+    "domainSlug": "nas",
+    "domainLabel": "NAS 与文件管理",
+    "audience": "家庭与小团队存储维护者",
+    "softwareLabel": "Hyper Backup",
+    "primaryEntityId": "synology-hyper-backup",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Hyper Backup｜群晖备份任务显示成功，怎样验证真能恢复？",
+    "h1": "群晖备份任务显示成功，怎样验证真能恢复？",
+    "summary": "选一个已知备份版本，把样本恢复到隔离位置，检查内容、可打开性和所需权限。",
+    "candidateUrl": "/software/nas/restore-test/",
+    "canonicalHubUrl": "/software/#sw-n2",
+    "keywords": [
+      "Hyper Backup 教程",
+      "群晖备份恢复",
+      "NAS 文件找回",
+      "备份有效性",
+      "单文件恢复",
+      "群晖历史版本",
+      "备份演练",
+      "恢复时间记录",
+      "NAS 备份策略"
+    ],
+    "questionQueries": [
+      "群晖备份任务显示成功，怎样验证真能恢复？",
+      "Hyper Backup 只看日志可以吗？",
+      "Hyper Backup 完整系统备份也一样操作吗？"
+    ],
+    "workflowSteps": "确认备份类型→找到目标版本→按支持的复制或恢复方式取出样本→与留存基线核对。",
+    "sampleAndAcceptance": "准备文档、照片和多层目录，记录选定版本、耗时、可读性与结果。",
+    "relatedTasks": "M3 Time Machine / N3 Snapshot Replication",
+    "sourceId": "src:software:N2",
+    "sourceNote": "N2｜入口与检索摘要，待核对完整正文｜实操未执行",
+    "faqs": [
+      {
+        "question": "群晖备份任务显示成功，怎样验证真能恢复？",
+        "answer": "选一个已知备份版本，把样本恢复到隔离位置，检查内容、可打开性和所需权限。"
+      },
+      {
+        "question": "只看日志可以吗？",
+        "answer": "日志说明任务状态，恢复测试才能检查样本能否取回。"
+      },
+      {
+        "question": "完整系统备份也一样操作吗？",
+        "answer": "不同类型入口与限制可能不同，按对应文档确认。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-N3",
+    "shortId": "N3",
+    "domainCode": "N",
+    "domainSlug": "nas",
+    "domainLabel": "NAS 与文件管理",
+    "audience": "家庭与小团队存储维护者",
+    "softwareLabel": "Snapshot Replication",
+    "primaryEntityId": "synology-snapshot",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Snapshot Replication｜群晖共享文件夹误改，何时优先用快照克隆检查？",
+    "h1": "群晖共享文件夹误改，何时优先用快照克隆检查？",
+    "summary": "已有可用快照且环境支持克隆时，可先在独立副本检查目标时点，避免直接回退工作目录。",
+    "candidateUrl": "/software/nas/snapshots/",
+    "canonicalHubUrl": "/software/#sw-n3",
+    "keywords": [
+      "群晖快照",
+      "Snapshot Replication",
+      "NAS 误删恢复",
+      "共享文件夹克隆",
+      "快照和备份区别",
+      "群晖版本回退",
+      "恢复前检查",
+      "NAS 存储空间",
+      "群晖文件管理"
+    ],
+    "questionQueries": [
+      "群晖共享文件夹误改，何时优先用快照克隆检查？",
+      "Snapshot Replication 快照能替代异地备份吗？",
+      "Snapshot Replication 没有事前快照能回到昨天吗？"
+    ],
+    "workflowSteps": "确认机型与卷支持→核对快照时间和空间→检查克隆能力与目标权限→抽样确认内容。",
+    "sampleAndAcceptance": "比较原位恢复和克隆的影响范围，只在隔离目录演练。",
+    "relatedTasks": "N2 Hyper Backup / N1 Synology Drive",
+    "sourceId": "src:software:N3",
+    "sourceNote": "N3｜入口与检索摘要，待核对完整正文｜实操未执行",
+    "faqs": [
+      {
+        "question": "群晖共享文件夹误改，何时优先用快照克隆检查？",
+        "answer": "已有可用快照且环境支持克隆时，可先在独立副本检查目标时点，避免直接回退工作目录。"
+      },
+      {
+        "question": "快照能替代异地备份吗？",
+        "answer": "同一设备上的副本仍受设备故障影响，要另设独立恢复路径。"
+      },
+      {
+        "question": "没有事前快照能回到昨天吗？",
+        "answer": "无法临时补出过去状态，另查备份或版本历史。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-N4",
+    "shortId": "N4",
+    "domainCode": "N",
+    "domainSlug": "nas",
+    "domainLabel": "NAS 与文件管理",
+    "audience": "家庭与小团队存储维护者",
+    "softwareLabel": "QuickConnect",
+    "primaryEntityId": "synology-quickconnect",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "QuickConnect｜出门前如何确认群晖远程访问只覆盖需要的文件？",
+    "h1": "出门前如何确认群晖远程访问只覆盖需要的文件？",
+    "summary": "先核对目标应用是否支持 QuickConnect，再用普通测试账号检查允许和禁止的目录。",
+    "candidateUrl": "/software/nas/remote-scope/",
+    "canonicalHubUrl": "/software/#sw-n4",
+    "keywords": [
+      "群晖远程访问",
+      "QuickConnect 教程",
+      "NAS 文件权限",
+      "外出访问文件",
+      "群晖应用权限",
+      "共享目录只读",
+      "远程访问检查",
+      "群晖登录问题",
+      "NAS 访问范围"
+    ],
+    "questionQueries": [
+      "出门前如何确认群晖远程访问只覆盖需要的文件？",
+      "QuickConnect 能登录就能打开文件吗？",
+      "QuickConnect 连接有问题要扩大权限吗？"
+    ],
+    "workflowSteps": "确认自有 NAS 和受支持应用→查看既有授权→在允许的外部网络测试演示目录→记录失败阶段。",
+    "sampleAndAcceptance": "用可读、只读、不可见三类测试目录分别检查查看与写入预期。",
+    "relatedTasks": "N1 Synology Drive / N2 Hyper Backup",
+    "sourceId": "src:software:N4",
+    "sourceNote": "N4｜入口与检索摘要，待核对完整正文｜实操未执行",
+    "faqs": [
+      {
+        "question": "出门前如何确认群晖远程访问只覆盖需要的文件？",
+        "answer": "先核对目标应用是否支持 QuickConnect，再用普通测试账号检查允许和禁止的目录。"
+      },
+      {
+        "question": "能登录就能打开文件吗？",
+        "answer": "账号、应用和文件夹权限需要分别确认。"
+      },
+      {
+        "question": "连接有问题要扩大权限吗？",
+        "answer": "先定位登录、应用或文件夹环节，不为排错直接开放管理权限。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  },
+  {
+    "taskId": "SW-N5",
+    "shortId": "N5",
+    "domainCode": "N",
+    "domainSlug": "nas",
+    "domainLabel": "NAS 与文件管理",
+    "audience": "家庭与小团队存储维护者",
+    "softwareLabel": "Syncthing",
+    "primaryEntityId": "syncthing",
+    "ownershipNote": "归属：新增候选，先查目标站别名",
+    "matchedLibrary": "new_candidate",
+    "titleSuggestion": "Syncthing 开启版本管理后，本机改错的文件一定有旧版吗？",
+    "h1": "Syncthing 开启版本管理后，本机改错的文件一定有旧版吗？",
+    "summary": "版本管理按设备与文件夹生效，重点保留接收其他设备变更时被替换或删除的旧文件。",
+    "candidateUrl": "/software/nas/versioning/",
+    "canonicalHubUrl": "/software/#sw-n5",
+    "keywords": [
+      "Syncthing 教程",
+      "文件版本管理",
+      "开源文件同步",
+      "本地修改历史",
+      "双向同步备份",
+      "文件覆盖恢复",
+      "跨设备文件同步",
+      "版本保留策略",
+      "Syncthing 与 NAS"
+    ],
+    "questionQueries": [
+      "Syncthing 开启版本管理后，本机改错的文件一定有旧版吗？",
+      "Syncthing 为什么本机找不到旧文件？",
+      "Syncthing 两端都启用就能省去备份吗？"
+    ],
+    "workflowSteps": "记录两端设置→建立隔离同步目录→分别在两端修改样本→检查旧版本落在哪台设备。",
+    "sampleAndAcceptance": "先 A 改 B 收，再 B 改 A 收，填出发起端、接收端与旧版位置。",
+    "relatedTasks": "N1 Synology Drive / M3 Time Machine",
+    "sourceId": "src:software:N5",
+    "sourceNote": "N5｜可读参考资料，适用版本待复核｜实操未执行",
+    "faqs": [
+      {
+        "question": "Syncthing 开启版本管理后，本机改错的文件一定有旧版吗？",
+        "answer": "版本管理按设备与文件夹生效，重点保留接收其他设备变更时被替换或删除的旧文件。"
+      },
+      {
+        "question": "为什么本机找不到旧文件？",
+        "answer": "核对改动发起端、接收端及版本保留策略。"
+      },
+      {
+        "question": "两端都启用就能省去备份吗？",
+        "answer": "仍应另有独立副本并实际验证恢复。"
+      }
+    ],
+    "evidenceStatus": "user_supplied",
+    "testStatus": "not_tested",
+    "reviewStatus": "pending_human_review",
+    "action": "hub_interactive_card",
+    "deferReason": "聚合专题卡片已完整落地，独立深教程待实机样本验证后按独立意图分批拆分",
+    "updatedAt": "2026-12-22",
+    "sourceFile": "private/sources/通用软件工具与实用教程大全及SEO_GEO_AEO知识库_V1.0.txt"
+  }
+]

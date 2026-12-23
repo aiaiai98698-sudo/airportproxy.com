@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策工具', path: '/tools/' },
+  { name: '流量与倍率计算器', path: '/tools/traffic/' },
+];
+---
+
+<BaseLayout
+  title="机场流量与节点倍率计算器：区分实际传输与已计费量｜机场代理"
+  description="精确换算实际传输流量与节点倍率计费量（如 10GB×2倍率=20GB），已计费量绝不重复乘倍率，未知周期不自动预测重置日。"
+  pathname="/tools/traffic/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>流量与倍率计算器</h1>
+      <p>避免把已按倍率统计的后台流量重复相乘；未知重置周期不自动编造下次清零日期。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="card" style="margin-bottom:24px;">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="form-group">
+          <label class="form-label" for="tr-mode">输入口径</label>
+          <select id="tr-mode">
+            <option value="actual_transfer">本机实际传输流量（需乘倍率）</option>
+            <option value="already_billed">机场面板已计费流量（绝不重复乘倍率）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tr-usage">用量数值（GB）</label>
+          <input type="number" id="tr-usage" min="0" step="1" value="10" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tr-mult">节点倍率（×）</label>
+          <input type="number" id="tr-mult" min="0.1" max="50" step="0.5" value="2" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tr-quota">套餐总额度（GB，留空则不计算剩余）</label>
+          <input type="number" id="tr-quota" min="0" step="10" value="168" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tr-cycle">流量重置周期</label>
+          <select id="tr-cycle">
+            <option value="monthly">按月重置</option>
+            <option value="onetime">一次性总量（不重置）</option>
+            <option value="unknown">尚未确认 / 未知重置周期</option>
+          </select>
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <button type="button" id="tr-reset" class="btn btn-outline">重置默认示例</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tr-output" aria-live="polite"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateTraffic, type TrafficCalcInput } from '../../../lib/calculators/plans';
+
+  const modeEl = document.getElementById('tr-mode') as HTMLSelectElement;
+  const usageEl = document.getElementById('tr-usage') as HTMLInputElement;
+  const multEl = document.getElementById('tr-mult') as HTMLInputElement;
+  const quotaEl = document.getElementById('tr-quota') as HTMLInputElement;
+  const cycleEl = document.getElementById('tr-cycle') as HTMLSelectElement;
+  const outEl = document.getElementById('tr-output')!;
+
+  function render() {
+    const quotaRaw = quotaEl.value.trim();
+    const res = calculateTraffic({
+      inputMode: modeEl.value as TrafficCalcInput['inputMode'],
+      usageGb: Number(usageEl.value),
+      multiplier: Number(multEl.value),
+      quotaGb: quotaRaw === '' ? null : Number(quotaRaw),
+      resetCycle: cycleEl.value as TrafficCalcInput['resetCycle'],
+    });
+
+    if (!res.valid) {
+      outEl.innerHTML = `<div class="notice notice-danger">${res.errorMessage}</div>`;
+      return;
+    }
+
+    outEl.innerHTML = `
+      <div class="card">
+        <div class="grid-4 tabular-nums" style="margin-bottom:16px;">
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">本机实际传输量</div>
+            <div style="font-size:26px;font-weight:800;">${res.actualTransferGb} GB</div>
+          </div>
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">计费消耗量</div>
+            <div style="font-size:26px;font-weight:800;color:var(--color-brand);">${res.billedUsageGb} GB</div>
+          </div>
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">预计剩余额度</div>
+            <div style="font-size:26px;font-weight:800;color:${res.overQuota ? 'var(--color-danger)' : 'var(--color-ok)'};">${res.remainingGb !== null ? `${res.remainingGb} GB` : '未设总额'}</div>
+          </div>
+          <div class="card-compact" style="background:#F8FAFD;">
+            <div class="muted" style="font-size:13px;">额度占用比例</div>
+            <div style="font-size:26px;font-weight:800;">${res.utilizationPct !== null ? `${res.utilizationPct}%` : '—'}</div>
+          </div>
+        </div>
+        <div class="notice ${cycleEl.value === 'unknown' ? 'notice-warn' : 'notice-info'}">${res.resetNote}</div>
+      </div>`;
+  }
+
+  [modeEl, cycleEl].forEach((el) => el.addEventListener('change', render));
+  [usageEl, multEl, quotaEl].forEach((el) => el.addEventListener('input', render));
+  document.getElementById('tr-reset')?.addEventListener('click', () => {
+    modeEl.value = 'actual_transfer';
+    usageEl.value = '10';
+    multEl.value = '2';
+    quotaEl.value = '168';
+    cycleEl.value = 'monthly';
+    render();
+  });
+  render();
+</script>

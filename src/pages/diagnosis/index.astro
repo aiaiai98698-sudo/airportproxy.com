@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '故障排查中心', path: '/diagnosis/' },
+];
+
+const guides = [
+  {
+    title: '订阅导入或更新失败怎么办？',
+    href: '/diagnosis/subscription-failed/',
+    badge: '最常见故障',
+    desc: '按网络连通、订阅格式、内核版本、账号有效期与时间同步 5 个阶段排查，明确停止条件。',
+  },
+  {
+    title: '代理客户端无法启动或立即崩溃',
+    href: '/diagnosis/client-startup/',
+    badge: '软件与权限',
+    desc: '排查 CPU 架构不匹配、端口占用、TUN 服务权限冲突、配置文件损坏与系统安全拦截。',
+  },
+  {
+    title: '节点连接超时或打开网页极慢',
+    href: '/diagnosis/connection-timeout/',
+    badge: '链路与 DNS',
+    desc: '区分本机系统时间偏差、DNS 污染/Fake-IP 异常、浏览器扩展冲突与远端节点故障。',
+  },
+];
+---
+
+<BaseLayout
+  title="机场代理故障排查中心：订阅失败、客户端无法启动与连接超时｜机场代理"
+  description="提供分阶段代理排障指南，带判断分支、复原步骤与停止条件，快速定位订阅导入失败、客户端启动异常与连接超时问题。"
+  pathname="/diagnosis/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>代理故障排查中心（阶段化诊断）</h1>
+      <p>
+        不盲目重装系统或关闭防火墙。先判断故障发生在「拉取订阅」「启动客户端」还是「建立节点连接」哪一个阶段，再按对应分支逐项排除。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="grid-3">
+      {guides.map((g) => (
+        <a href={g.href} class="card" style="color:var(--color-text);display:flex;flex-direction:column;">
+          <span class="badge badge-warn" style="align-self:flex-start;margin-bottom:10px;">{g.badge}</span>
+          <h2 style="font-size:20px;margin-bottom:8px;">{g.title}</h2>
+          <p class="muted" style="font-size:14.5px;flex:1;">{g.desc}</p>
+          <span style="color:var(--color-brand);font-weight:600;">进入排障分支 →</span>
+        </a>
+      ))}
+    </div>
+
+    <DeepGuideSection entryId="diagnosis-hub" headingId="diagnosis-hub-handbook" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import PlatformClientsPage from '../../../components/PlatformClientsPage.astro';
+---
+<PlatformClientsPage
+  platformId="macos"
+  platformName="macOS"
+  title="macOS 代理客户端大全：区分 Apple Silicon 与 Intel 版本｜机场代理"
+  h1="macOS 代理客户端指南：Apple Silicon 与 Intel 架构核对"
+  description="覆盖 Clash Verge Rev、FlClash、Surge Mac、sing-box for macOS、Hiddify 等 macOS 代理软件，详解 M 系列与 Intel 架构差异及官方安装核查。"
+  answerFirst="macOS 用户挑选客户端时，第一要务是区分芯片架构：Apple Silicon（M1/M2/M3/M4）应下载 arm64 / aarch64 版本，Intel Mac 应下载 x64 / amd64 版本。开源首选 Clash Verge Rev、FlClash 或 sing-box，进阶商业授权可核对 Surge Mac。"
+  archGuide="在屏幕左上角「关于本机」确认处理器为 Apple M 系列（arm64）还是 Intel（x86_64）。部分旧版 macOS（如 Catalina 及更早版本）可能不受最新开源客户端或新版 App Store 商店应用支持。"
+  channelPolicy="开源项目仅从官方 GitHub Release 或官方 Homebrew 渠道获取，商业软件（Surge Mac、App Store 版本）仅通过开发者官网或 Apple App Store 正规授权获取，严禁使用来历不明的破解包或跳过公证校验的第三方签名文件。"
+  checklist={[
+    '在「关于本机」核对芯片架构（Apple Silicon vs Intel）与 macOS 系统版本号。',
+    '如开启增强模式（TUN / 虚拟网卡），需理解其会接管终端与系统流量并向 macOS 请求网络扩展权限。',
+    '确认机场套餐是否直接提供 Clash YAML 或 Surge Conf，避免将私密订阅粘贴到未知第三方转换器。',
+  ]}
+/>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+
+const guides = await getCollection('guides');
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '代理接入指南', path: '/guides/' },
+];
+
+const readingOrder = [
+  'proxy-vpn',
+  'subscription',
+  'subscription-formats',
+  'system-proxy',
+  'device-compatibility',
+  'payment-cycle',
+];
+const orderedGuides = readingOrder
+  .map((id) => guides.find((g) => g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+---
+
+<BaseLayout
+  title="机场代理怎么用？代理接入指南、订阅与配置教程｜机场代理"
+  description="从零开始掌握机场代理使用方法：区分 VPN 与代理客户端、理解订阅链接与 YAML/JSON 格式、系统代理与 TUN、多设备兼容及付款周期选择。"
+  pathname="/guides/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>代理接入指南与使用教程</h1>
+      <p>
+        按“认识概念 → 理解订阅与格式 → 核对设备兼容 → 选择付款周期”的顺序阅读，先弄清接入条件再选购机场，避开常见配置和消费误区。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">专题阅读路线（Answer-First）</div>
+      <p style="margin:0;">
+        初次使用机场代理只需按四步走：① 明确服务商、客户端与内核分工；② 在对应系统安装官方客户端；③ 核实套餐下发的订阅格式（Clash YAML / sing-box JSON / 节点 URI）与设备架构；④ 首次选择低首付月付验证连通性。
+      </p>
+    </div>
+
+    <div class="grid-2">
+      {orderedGuides.map((g, idx) => (
+        <article class="card-compact" style="display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="badge badge-brand tabular-nums">第 {idx + 1} 步</span>
+            <span class="badge badge-neutral">{g.data.category}</span>
+          </div>
+          <h2 style="font-size:19px;margin-bottom:8px;">
+            <a href={`/guides/${g.id}/`} style="color:var(--color-text);">{g.data.h1}</a>
+          </h2>
+          <p class="muted" style="font-size:14px;flex:1;">{g.data.description}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;">
+            <span class="muted">更新：{g.data.updatedAt}</span>
+            <a href={`/guides/${g.id}/`} style="font-weight:600;">阅读完整指南 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="card" style="margin-top:28px;">
+      <h2>配套实操专题与交互工具</h2>
+      <div class="grid-3">
+        <a href="/tools/access-check/" class="card-compact" style="color:var(--color-text);">
+          <strong>代理接入与兼容性检查器 →</strong>
+          <p class="muted" style="font-size:13.5px;margin:6px 0 0;">输入系统、客户端、格式与品牌，生成 6 层核查清单。</p>
+        </a>
+        <a href="/diagnosis/" class="card-compact" style="color:var(--color-text);">
+          <strong>故障排查中心 →</strong>
+          <p class="muted" style="font-size:13.5px;margin:6px 0 0;">覆盖订阅失败、客户端无法启动与连接超时分阶段诊断。</p>
+        </a>
+        <a href="/network/" class="card-compact" style="color:var(--color-text);">
+          <strong>协议与线路技术百科 →</strong>
+          <p class="muted" style="font-size:13.5px;margin:6px 0 0;">辨别 IEPL/IPLC/BGP 中转与 VLESS/Trojan/Hysteria 2。</p>
+        </a>
+      </div>
+    </div>
+
+    <DeepGuideSection entryId="guides-hub" headingId="guides-hub-handbook" />
+  </div>
+</BaseLayout>

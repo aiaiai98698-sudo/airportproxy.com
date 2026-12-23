@@ -1,0 +1,396 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import compatibility from '../../../data/compatibility.json';
+import clients from '../../../data/clients.json';
+import brands from '../../../data/brands.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策工具', path: '/tools/' },
+  { name: '代理接入与兼容性检查器', path: '/tools/access-check/' },
+];
+---
+
+<BaseLayout
+  title="代理接入与兼容性检查器｜客户端、系统架构与订阅格式 6 层核查｜机场代理"
+  description="免费本地 6 层代理接入与兼容性检查工具，按操作系统、设备架构、客户端版本、内核、订阅格式、品牌与套餐逐项输出资料依据与待核查清单。"
+  pathname="/tools/access-check/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge badge-brand">核心专属工具 · 6 层逐条件检查</span>
+        <span class="badge badge-research">纯本地计算 · 不索取真实订阅链接</span>
+      </div>
+      <h1>代理接入与兼容性检查器</h1>
+      <p>
+        区分“有资料支持”“明确不兼容”“待核实”“无资料”与“历史记录”，绝不把协议相同或系统相同直接伪造成“已确认兼容”。推广开关关闭与否绝不影响检查结果。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="notice notice-warn" style="margin-bottom:20px;">
+      <strong>隐私安全底线：</strong>本工具仅接收下方条件选择，<strong>严禁</strong>输入您的真实订阅 URL、账号、Token、密码或配置密钥。
+    </div>
+
+    <div class="tool-grid">
+      <section class="card" aria-labelledby="ac-form-title">
+        <h2 id="ac-form-title" style="font-size:20px;margin-bottom:16px;">输入接入条件</h2>
+        <form id="ac-form" class="ac-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="ac-os">1. 操作系统 *</label>
+              <select id="ac-os" name="os">
+                {compatibility.operatingSystems.map((o) => (
+                  <option value={o.id} selected={o.id === 'windows'}>{o.label}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-os-ver">系统版本</label>
+              <select id="ac-os-ver" name="osVersion"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-arch">设备架构</label>
+              <select id="ac-arch" name="architecture"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-client">2. 代理客户端</label>
+              <select id="ac-client" name="client">
+                <option value="none">尚未选定客户端</option>
+                {clients.map((c) => (
+                  <option value={c.clientId} selected={c.clientId === 'clash-verge-rev'}>
+                    {c.name}（{c.platforms.join('/')}）
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-client-ver">客户端版本（可选）</label>
+              <input type="text" id="ac-client-ver" placeholder="留空表示未填/待核（如 v2.2.3）" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-kernel">代理内核</label>
+              <select id="ac-kernel" name="kernel">
+                {compatibility.kernels.map((k) => (
+                  <option value={k.id}>{k.label}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-format">3. 订阅格式 *</label>
+              <select id="ac-format" name="format">
+                {compatibility.subscriptionFormats.map((f) => (
+                  <option value={f.id} selected={f.id === 'unknown'}>{f.label}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-protocol">网络协议（可选）</label>
+              <select id="ac-protocol" name="protocol">
+                {compatibility.protocols.map((p) => (
+                  <option value={p.id}>{p.label}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-brand">4. 机场品牌</label>
+              <select id="ac-brand" name="brand">
+                <option value="none">不指定品牌（仅核软件侧）</option>
+                {brands.map((b) => (
+                  <option value={b.brandId} selected={b.brandId === 'guangsuyun'}>
+                    {b.name}{b.isHistoricalArchive ? '（历史归档）' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-plan">5. 具体套餐档位</label>
+              <select id="ac-plan" name="plan">
+                <option value="none">未指定具体套餐</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-devices">同时使用设备数</label>
+              <input type="number" id="ac-devices" min="1" max="100" value="2" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ac-concurrency">并发场景说明</label>
+              <select id="ac-concurrency">
+                <option value="single">单人多端交替使用</option>
+                <option value="multi_same_ip">家庭同局域网多设备</option>
+                <option value="multi_ip">多地/移动多 IP 同时在线（须严核防共享条款）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ac-actions">
+            <button type="submit" class="btn btn-primary">生成 6 层兼容性检查清单</button>
+            <button type="button" id="ac-reset" class="btn btn-outline">恢复默认示例</button>
+            <button type="button" id="ac-clear" class="btn btn-outline">清空品牌与客户端</button>
+            <button type="button" id="ac-download" class="btn btn-secondary">下载本地核查清单 (.txt)</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="ac-result-title" aria-live="polite">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <h2 id="ac-result-title" style="font-size:20px;margin:0;">逐层核查结果</h2>
+          <span id="ac-overall-badge" class="badge badge-warn">待核实</span>
+        </div>
+        <div id="ac-overall-box" class="notice notice-warn" style="margin-bottom:16px;"></div>
+        <div id="ac-steps-list" class="steps-stack"></div>
+        <div id="ac-missing-wrap" style="margin-top:18px;"></div>
+        <div id="ac-links-wrap" style="margin-top:16px;"></div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .ac-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .steps-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  :global(.step-card) {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #F8FAFD;
+  }
+  :global(.step-head) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 960px) {
+    .tool-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import compatibilityData from '../../../data/compatibility.json';
+  import clientsData from '../../../data/clients-lite.json';
+  import brandsData from '../../../data/brands-lite.json';
+  import plansData from '../../../data/plans-lite.json';
+  import { runAccessCheck, type AccessCheckResult } from '../../../lib/compatibility/engine';
+  import { trackLocalEvent } from '../../../lib/search/events';
+
+  const osEl = document.getElementById('ac-os') as HTMLSelectElement;
+  const osVerEl = document.getElementById('ac-os-ver') as HTMLSelectElement;
+  const archEl = document.getElementById('ac-arch') as HTMLSelectElement;
+  const clientEl = document.getElementById('ac-client') as HTMLSelectElement;
+  const clientVerEl = document.getElementById('ac-client-ver') as HTMLInputElement;
+  const kernelEl = document.getElementById('ac-kernel') as HTMLSelectElement;
+  const formatEl = document.getElementById('ac-format') as HTMLSelectElement;
+  const protoEl = document.getElementById('ac-protocol') as HTMLSelectElement;
+  const brandEl = document.getElementById('ac-brand') as HTMLSelectElement;
+  const planEl = document.getElementById('ac-plan') as HTMLSelectElement;
+  const devEl = document.getElementById('ac-devices') as HTMLInputElement;
+  const concEl = document.getElementById('ac-concurrency') as HTMLSelectElement;
+
+  const badgeEl = document.getElementById('ac-overall-badge')!;
+  const overallBox = document.getElementById('ac-overall-box')!;
+  const stepsEl = document.getElementById('ac-steps-list')!;
+  const missingWrap = document.getElementById('ac-missing-wrap')!;
+  const linksWrap = document.getElementById('ac-links-wrap')!;
+
+  let lastResult: AccessCheckResult | null = null;
+
+  function syncOsDependent() {
+    const osObj = compatibilityData.operatingSystems.find((o) => o.id === osEl.value);
+    osVerEl.innerHTML = (osObj?.versions || ['未知版本']).map((v) => `<option value="${v}">${v}</option>`).join('');
+    archEl.innerHTML = (osObj?.architectures || ['未知架构']).map((a) => `<option value="${a}">${a}</option>`).join('');
+  }
+
+  function syncPlansForBrand() {
+    const bid = brandEl.value;
+    const list = bid === 'none' ? [] : plansData.filter((p) => p.brandId === bid);
+    planEl.innerHTML =
+      '<option value="none">未指定具体套餐</option>' +
+      list.map((p) => `<option value="${p.planId}">${p.planName}（${p.rawPrice || '待核'} / ${p.rawTraffic || '待核'}）</option>`).join('');
+  }
+
+  function statusBadgeClass(status: string) {
+    if (status === 'documented' || status === 'verified') return 'badge-ok';
+    if (status === 'incompatible' || status === 'invalid_input') return 'badge-danger';
+    if (status === 'needs_verification' || status === 'historical') return 'badge-warn';
+    return 'badge-neutral';
+  }
+
+  function executeCheck() {
+    const res = runAccessCheck(
+      {
+        os: osEl.value,
+        osVersion: osVerEl.value,
+        architecture: archEl.value,
+        clientId: clientEl.value,
+        clientVersion: clientVerEl.value.trim(),
+        kernel: kernelEl.value,
+        subscriptionFormat: formatEl.value,
+        protocol: protoEl.value,
+        brandId: brandEl.value,
+        planId: planEl.value,
+        deviceCount: Number(devEl.value),
+        concurrencyNeed: concEl.value,
+      },
+      clientsData,
+      brandsData,
+      plansData
+    );
+    lastResult = res;
+
+    badgeEl.className = `badge ${statusBadgeClass(res.overallStatus)}`;
+    badgeEl.textContent = res.overallLabel;
+
+    if (!res.valid) {
+      overallBox.className = 'notice notice-danger';
+      overallBox.textContent = res.errorMessage || '输入无效';
+      stepsEl.innerHTML = '';
+      missingWrap.innerHTML = '';
+      linksWrap.innerHTML = '';
+      return;
+    }
+
+    overallBox.className = res.overallStatus === 'incompatible' ? 'notice notice-danger' : 'notice notice-warn';
+    overallBox.textContent = res.overallSummary;
+
+    stepsEl.innerHTML = res.steps
+      .map(
+        (s) => `
+      <div class="step-card">
+        <div class="step-head">
+          <strong>${s.name}</strong>
+          <span class="badge ${statusBadgeClass(s.status)}">${s.statusLabel}</span>
+        </div>
+        <p style="font-size:13.5px;margin:0 0 6px;">${s.summary}</p>
+        <div class="muted" style="font-size:12px;">依据来源：${s.evidenceSource}</div>
+      </div>`
+      )
+      .join('');
+
+    if (res.missingConfirmations.length > 0) {
+      missingWrap.innerHTML = `
+        <h3 style="font-size:16px;margin-bottom:8px;">缺少的确认项目（${res.missingConfirmations.length} 项）</h3>
+        <ul style="margin:0;padding-left:20px;font-size:13.5px;color:var(--color-muted);">
+          ${res.missingConfirmations.map((m) => `<li style="margin-bottom:4px;">${m}</li>`).join('')}
+        </ul>`;
+    } else {
+      missingWrap.innerHTML = '';
+    }
+
+    const links: string[] = [];
+    if (res.relatedClient) links.push(`<a href="${res.relatedClient.canonicalUrl}" class="chip-link">查看 ${res.relatedClient.name} 客户端档案 →</a>`);
+    if (res.relatedBrand) links.push(`<a href="${res.relatedBrand.canonicalUrl}" class="chip-link">查看 ${res.relatedBrand.name} 品牌档案 →</a>`);
+    links.push('<a href="/guides/subscription-formats/" class="chip-link">订阅格式对照指南 →</a>');
+    linksWrap.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;">${links.join('')}</div>`;
+
+    trackLocalEvent('access_check_completed', {
+      os: osEl.value,
+      clientId: clientEl.value,
+      brandId: brandEl.value,
+      overallStatus: res.overallStatus,
+    });
+  }
+
+  // Hydrate from URL query params (from Homepage / Brand / Client pages)
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('os') && [...osEl.options].some((o) => o.value === params.get('os'))) {
+    osEl.value = params.get('os')!;
+  }
+  syncOsDependent();
+  if (params.get('client') && [...clientEl.options].some((o) => o.value === params.get('client'))) {
+    clientEl.value = params.get('client')!;
+  }
+  if (params.get('format') && [...formatEl.options].some((o) => o.value === params.get('format'))) {
+    formatEl.value = params.get('format')!;
+  }
+  if (params.get('brand') && [...brandEl.options].some((o) => o.value === params.get('brand'))) {
+    brandEl.value = params.get('brand')!;
+  }
+  syncPlansForBrand();
+
+  osEl.addEventListener('change', () => { syncOsDependent(); executeCheck(); });
+  brandEl.addEventListener('change', () => { syncPlansForBrand(); executeCheck(); });
+  [osVerEl, archEl, clientEl, kernelEl, formatEl, protoEl, planEl, concEl].forEach((el) =>
+    el.addEventListener('change', executeCheck)
+  );
+  [clientVerEl, devEl].forEach((el) => el.addEventListener('input', executeCheck));
+
+  document.getElementById('ac-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    executeCheck();
+  });
+
+  document.getElementById('ac-reset')?.addEventListener('click', () => {
+    osEl.value = 'windows';
+    syncOsDependent();
+    clientEl.value = 'clash-verge-rev';
+    clientVerEl.value = '';
+    kernelEl.value = 'unknown';
+    formatEl.value = 'unknown';
+    protoEl.value = 'unknown';
+    brandEl.value = 'guangsuyun';
+    syncPlansForBrand();
+    devEl.value = '2';
+    concEl.value = 'single';
+    executeCheck();
+  });
+
+  document.getElementById('ac-clear')?.addEventListener('click', () => {
+    clientEl.value = 'none';
+    clientVerEl.value = '';
+    brandEl.value = 'none';
+    syncPlansForBrand();
+    formatEl.value = 'unknown';
+    protoEl.value = 'unknown';
+    executeCheck();
+  });
+
+  document.getElementById('ac-download')?.addEventListener('click', () => {
+    if (!lastResult) return;
+    const lines = [
+      '=== 机场代理 (airportproxy.com) 代理接入与兼容性核查清单 ===',
+      `结论：${lastResult.overallLabel}`,
+      `摘要：${lastResult.overallSummary}`,
+      '',
+      '【六层核查明细】',
+      ...lastResult.steps.map((s) => `- ${s.name} [${s.statusLabel}]：${s.summary}（依据：${s.evidenceSource}）`),
+      '',
+      '【待确认项目】',
+      ...lastResult.missingConfirmations.map((m, i) => `${i + 1}. ${m}`),
+      '',
+      '【建议下一步】',
+      ...lastResult.nextActions.map((a, i) => `${i + 1}. ${a}`),
+      '',
+      '注：本清单纯本地生成，不含任何真实订阅凭据，且不受商业推广开关影响。',
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `airportproxy-access-checklist-${osEl.value}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  executeCheck();
+</script>

@@ -1,0 +1,67 @@
+{
+  "domain": "airportproxy.com",
+  "brandNameZh": "机场代理",
+  "brandNameEn": "AirportProxy",
+  "audience": [
+    "初次接触机场代理与网络订阅服务的新手",
+    "Windows/macOS/Android/iOS/Linux/OpenWrt 客户端查找者",
+    "Clash/Mihomo/v2rayN/Shadowrocket/sing-box 配置与排障用户",
+    "对比机场品牌、真实首付、流量周期与历史性能的消费者",
+    "具备 AI 办公、流媒体及多设备接入条件核查需求的用户",
+    "检索光速云品牌档案、套餐与同类对比的高商业意向用户"
+  ],
+  "primaryTask": "先弄清设备、客户端、订阅格式、网络条件、流量需求与真实首付等接入条件，再做出适合自己的机场代理消费决策。",
+  "ownedTopics": [
+    "代理接入指南与订阅格式",
+    "六大平台28款第三方代理客户端档案与兼容性",
+    "34家机场品牌档案与光速云旗舰评测",
+    "同品牌五地区历史性能比例与延迟差异研究",
+    "阶段化故障排查与消费避坑风险核查",
+    "四类可交互扩展知识库（AI工具、AI短剧、免费资源、软件实用教程）"
+  ],
+  "excludedTopics": [
+    "未经授权的破解软件、共享账号或绕过系统安全机制教程",
+    "盗版影视下载、侵权素材与未经授权的声音/人物仿冒",
+    "虚构实时测速、伪造稳定性评分或承诺搜索引擎排名"
+  ],
+  "studies": [
+    {
+      "studyId": "study-region-comparison-2026-10-19",
+      "title": "同一机场，不同地区的下载性能差多少？",
+      "canonicalUrl": "/research/region-comparison/",
+      "sampleSize": "16家品牌 × 5地区 = 80条非晚高峰历史文字记录",
+      "recomputeScript": "scripts/recompute-study.mjs"
+    }
+  ],
+  "tools": [
+    "/tools/access-check/",
+    "/tools/client-check/",
+    "/tools/compare/",
+    "/tools/plan-match/",
+    "/tools/traffic/",
+    "/tools/region-compare/"
+  ],
+  "visualSignature": {
+    "palette": {
+      "bg": "#F3F6FA",
+      "hero": "#14243E",
+      "text": "#182B49",
+      "accent": "#2258D2",
+      "muted": "#526681",
+      "border": "#DCE4EE",
+      "accentSoft": "#EAF0FC",
+      "surface": "#FFFFFF",
+      "research": "#187A78",
+      "warning": "#A56018",
+      "warningBg": "#FDF8EE"
+    },
+    "logoMark": "钴蓝圆角方形内嵌双端点与折线网络路径",
+    "layout": "1240px最大宽度、12栏栅格、简白编辑内容区"
+  },
+  "corpusScope": {
+    "authorizedLocalSources": 10,
+    "crossSiteCorpusProvided": false,
+    "crossSiteDedupStatus": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-22"
+}

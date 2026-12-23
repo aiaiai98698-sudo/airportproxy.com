@@ -1,0 +1,24 @@
+{
+  "executedAt": "2026-12-23",
+  "mode": "dry_run",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "host": "airportproxy.com",
+  "keyConfigured": false,
+  "keyLocation": null,
+  "urlCount": 113,
+  "sampleUrls": [
+    "https://airportproxy.com/about/disclosure/",
+    "https://airportproxy.com/about/editorial/",
+    "https://airportproxy.com/about/",
+    "https://airportproxy.com/about/privacy/",
+    "https://airportproxy.com/ai/",
+    "https://airportproxy.com/ai/short-drama/",
+    "https://airportproxy.com/brands/breezenet/",
+    "https://airportproxy.com/brands/civetnet/",
+    "https://airportproxy.com/brands/dalaoyun/",
+    "https://airportproxy.com/brands/edgenova/"
+  ],
+  "networkSent": false,
+  "httpStatus": null,
+  "note": "DRY-RUN PASSED (INDEXNOW_KEY not set): validated canonical URL queue locally; set INDEXNOW_KEY and deploy <key>.txt to site root before using --execute."
+}

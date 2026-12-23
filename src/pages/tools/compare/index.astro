@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import brands from '../../../data/brands.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策工具', path: '/tools/' },
+  { name: '品牌横向比较', path: '/tools/compare/' },
+];
+---
+
+<BaseLayout
+  title="机场品牌横向比较工具（2–4 家客观对照）｜首付、周期、客户端与未知项｜机场代理"
+  description="自由选择 2 至 4 家机场品牌，客观对照首次实付、付款周期、流量档位、客户端订阅条件、线路协议、历史记录与资料冲突，不设虚构评分。"
+  pathname="/tools/compare/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>品牌横向比较工具（2–4 家客观对照）</h1>
+      <p>逐项并排对比真实资料与待核项，未知字段保持留白/待核，不受商业展示排序影响。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="card" style="margin-bottom:24px;">
+      <div class="grid-4" style="margin-bottom:14px;">
+        {[0, 1, 2, 3].map((idx) => (
+          <div class="form-group">
+            <label class="form-label" for={`cmp-b${idx}`}>品牌 {idx + 1}{idx < 2 ? ' *' : '（可选）'}</label>
+            <select id={`cmp-b${idx}`}>
+              {idx >= 2 && <option value="">不选第 {idx + 1} 家</option>}
+              {brands.map((b) => (
+                <option
+                  value={b.brandId}
+                  selected={
+                    (idx === 0 && b.brandId === 'guangsuyun') ||
+                    (idx === 1 && b.brandId === 'twilight') ||
+                    (idx === 2 && b.brandId === 'xingdaomeng')
+                  }
+                >
+                  #{String(b.displayOrder).padStart(2, '0')} {b.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
+      </div>
+      <button type="button" id="cmp-reset" class="btn btn-outline btn-sm">重置默认对照</button>
+    </div>
+
+    <div id="cmp-output" aria-live="polite"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import brandsData from '../../../data/brands-lite.json';
+  import studyData from '../../../data/study-region.json';
+  import { trackLocalEvent } from '../../../lib/search/events';
+
+  const selects = [0, 1, 2, 3].map((i) => document.getElementById(`cmp-b${i}`) as HTMLSelectElement);
+  const outEl = document.getElementById('cmp-output')!;
+
+  const params = new URLSearchParams(window.location.search);
+  const urlBrands = (params.get('brands') || '').split(',').filter(Boolean);
+  if (urlBrands.length >= 2) {
+    selects.forEach((sel, idx) => {
+      const target = urlBrands[idx] || '';
+      if ([...sel.options].some((o) => o.value === target)) sel.value = target;
+    });
+  }
+
+  function render() {
+    const ids = [...new Set(selects.map((s) => s.value).filter(Boolean))];
+    if (ids.length < 2) {
+      outEl.innerHTML = '<div class="notice notice-warn">请至少选择 2 家不同品牌进行横向对照。</div>';
+      return;
+    }
+    const list = ids.map((id) => brandsData.find((b) => b.brandId === id)).filter((b): b is NonNullable<typeof b> => Boolean(b));
+
+    const rows: [string, (b: typeof list[0]) => string][] = [
+      ['资料状态', (b) => b.isHistoricalArchive ? '历史归档（当前状态未核）' : b.conflictNotes.length ? '含差异注记（未实测）' : '用户提供资料（未实测）'],
+      ['资料运营时间', (b) => b.operatingSince || '未记载 / 待核'],
+      ['原始套餐档位数', (b) => `${b.planCount} 档`],
+      ['月付最低首付', (b) => b.minFirstPaymentMonthly !== null ? `¥${b.minFirstPaymentMonthly}` : '无记录 / 待核'],
+      ['年付最低首付', (b) => b.minFirstPaymentAnnual !== null ? `¥${b.minFirstPaymentAnnual}` : '无记录 / 待核'],
+      ['一次性流量包', (b) => b.hasOnetimePlan ? '资料有记录' : '资料无记录'],
+      ['资料优惠码', (b) => b.couponCode ? `${b.couponCode}（适用性待核）` : '未提供'],
+      ['线路与协议资料', (b) => `${b.routes.join(' / ') || '待核'} ｜ ${b.protocols.join(' / ') || '待核'}`],
+      ['客户端与订阅说明', (b) => `${b.compatibility.proprietaryNote}；提及：${b.clientsMentioned.join('、') || '待核'}`],
+      [
+        '2026-10-19 历史香港/新加坡',
+        (b) => {
+          const r = studyData.brandMatrix.find((m) => m.brandId === b.brandId);
+          if (!r) return '未纳入 16 家五地区样本（无数据）';
+          const hk = (r.regions as Record<string, { latencyMs: number; downloadMbps: number }>)['香港'];
+          const sg = (r.regions as Record<string, { latencyMs: number; downloadMbps: number }>)['新加坡'];
+          return `香港 ${hk.latencyMs}ms/${hk.downloadMbps}Mbps；新加坡 ${sg.latencyMs}ms/${sg.downloadMbps}Mbps`;
+        },
+      ],
+      ['资料冲突与待核注记', (b) => b.conflictNotes.length ? b.conflictNotes.join('；') : '当前无额外冲突注记（在售与入口仍待核实）'],
+      ['档案页入口', (b) => `<a href="${b.canonicalUrl}">查看 ${b.name} 完整档案 →</a>`],
+    ];
+
+    outEl.innerHTML = `
+      <div class="card">
+        <div class="table-wrap">
+          <table class="tabular-nums">
+            <thead>
+              <tr>
+                <th style="width:190px;">对比维度</th>
+                ${list.map((b) => `<th><a href="${b.canonicalUrl}">${b.name}</a></th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  ([label, fn]) => `
+                <tr>
+                  <td><strong>${label}</strong></td>
+                  ${list.map((b) => `<td>${fn(b)}</td>`).join('')}
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    trackLocalEvent('brand_compare_completed', { count: list.length, brands: ids.join(',') });
+  }
+
+  selects.forEach((s) => s.addEventListener('change', render));
+  document.getElementById('cmp-reset')?.addEventListener('click', () => {
+    selects[0].value = 'guangsuyun';
+    selects[1].value = 'twilight';
+    selects[2].value = 'xingdaomeng';
+    selects[3].value = '';
+    render();
+  });
+  render();
+</script>

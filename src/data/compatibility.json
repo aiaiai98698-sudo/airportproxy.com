@@ -1,0 +1,180 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "operatingSystems": [
+    {
+      "id": "windows",
+      "label": "Windows",
+      "versions": [
+        "Windows 11",
+        "Windows 10",
+        "旧版/未知版本"
+      ],
+      "architectures": [
+        "x64",
+        "arm64",
+        "未知架构"
+      ]
+    },
+    {
+      "id": "macos",
+      "label": "macOS",
+      "versions": [
+        "macOS 15 Sequoia",
+        "macOS 14 Sonoma",
+        "macOS 13 Ventura",
+        "旧版/未知版本"
+      ],
+      "architectures": [
+        "Apple Silicon (arm64)",
+        "Intel (x64)",
+        "未知架构"
+      ]
+    },
+    {
+      "id": "android",
+      "label": "Android",
+      "versions": [
+        "Android 15",
+        "Android 14",
+        "Android 12–13",
+        "旧版/未知版本"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "未知架构"
+      ]
+    },
+    {
+      "id": "ios",
+      "label": "iOS / iPadOS",
+      "versions": [
+        "iOS 18",
+        "iOS 17",
+        "iOS 16",
+        "旧版/未知版本"
+      ],
+      "architectures": [
+        "iOS / iPadOS (App Store)",
+        "未知架构"
+      ]
+    },
+    {
+      "id": "linux",
+      "label": "Linux",
+      "versions": [
+        "Ubuntu / Debian",
+        "Fedora / Arch",
+        "无桌面/服务器",
+        "未知发行版"
+      ],
+      "architectures": [
+        "x86_64",
+        "aarch64",
+        "未知架构"
+      ]
+    },
+    {
+      "id": "openwrt",
+      "label": "OpenWrt / 软路由",
+      "versions": [
+        "OpenWrt 23.05 / 24.10",
+        "ImmortalWrt",
+        "厂商定制固件/未知"
+      ],
+      "architectures": [
+        "x86_64",
+        "aarch64",
+        "mips（依固件）",
+        "未知架构"
+      ]
+    }
+  ],
+  "kernels": [
+    {
+      "id": "unknown",
+      "label": "尚未确认 / 客户端默认"
+    },
+    {
+      "id": "mihomo",
+      "label": "Mihomo (Clash.Meta)"
+    },
+    {
+      "id": "xray",
+      "label": "Xray-core"
+    },
+    {
+      "id": "sing-box",
+      "label": "sing-box"
+    },
+    {
+      "id": "proprietary_engine",
+      "label": "客户端内置引擎（如 Shadowrocket / Surge / Stash）"
+    }
+  ],
+  "subscriptionFormats": [
+    {
+      "id": "unknown",
+      "label": "尚未确认"
+    },
+    {
+      "id": "clash_yaml",
+      "label": "Clash YAML 订阅配置"
+    },
+    {
+      "id": "singbox_json",
+      "label": "sing-box JSON 配置"
+    },
+    {
+      "id": "v2ray_uri",
+      "label": "通用节点 URI / Base64（V2Ray / Xray）"
+    },
+    {
+      "id": "shadowrocket_uri",
+      "label": "Shadowrocket 订阅链接"
+    },
+    {
+      "id": "surge_conf",
+      "label": "Surge Conf 配置"
+    },
+    {
+      "id": "qx_conf",
+      "label": "Quantumult X 配置"
+    },
+    {
+      "id": "proprietary",
+      "label": "品牌专属客户端内置登录"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "unknown",
+      "label": "尚未确认"
+    },
+    {
+      "id": "VLESS",
+      "label": "VLESS"
+    },
+    {
+      "id": "Trojan",
+      "label": "Trojan"
+    },
+    {
+      "id": "Shadowsocks",
+      "label": "Shadowsocks"
+    },
+    {
+      "id": "VMess",
+      "label": "VMess"
+    },
+    {
+      "id": "Hysteria 2",
+      "label": "Hysteria 2"
+    },
+    {
+      "id": "TUIC",
+      "label": "TUIC"
+    }
+  ]
+}

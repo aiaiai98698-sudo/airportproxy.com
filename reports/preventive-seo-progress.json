@@ -1,0 +1,166 @@
+{
+  "auditVersion": "V2.0 (2026-12-10)",
+  "auditedAt": "2026-12-23",
+  "project": {
+    "domain": "airportproxy.com",
+    "siteUrl": "https://airportproxy.com/",
+    "brandZh": "机场代理",
+    "brandEn": "AirportProxy",
+    "framework": "Astro 5.7.0 + TypeScript 5.8.0 (strict) + MDX + Pagefind 1.6.0",
+    "renderingMode": "SSG (static)",
+    "trailingSlash": "always",
+    "deploymentTarget": "Apache Static Site (artifacts/release/)",
+    "configuredState": {
+      "productionPublishAuthorized": true,
+      "publicIndexingAuthorized": true,
+      "affiliatesEnabled": true,
+      "affiliatesActiveCount": 29,
+      "affiliatesPausedCount": 5
+    },
+    "environmentStatus": "local_release_bundle_ready_not_deployed_to_production_apache"
+  },
+  "readOnlyBoundary": {
+    "sourceModified": false,
+    "dependenciesModified": false,
+    "gitModified": false,
+    "remoteDeployed": false,
+    "searchEngineSubmitted": false,
+    "outputsWritten": [
+      "reports/Preventive_SEO_Audit_Report.md",
+      "reports/site-url-inventory.csv",
+      "reports/site-content-depth-audit.csv",
+      "reports/preventive-seo-findings.json",
+      "reports/preventive-seo-progress.json"
+    ]
+  },
+  "coverage": {
+    "staticFullSiteHtmlPages": 115,
+    "xmlSitemapUrls": 113,
+    "browserSampleRoutes": 37,
+    "specialHttpEndpoints": 6,
+    "noJsComparisonPages": 10,
+    "viewportsTested": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      820,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "pagefindQueriesTested": 8
+  },
+  "scoringSummary": {
+    "overallCoveragePct": 77.86,
+    "overallTestedScoreProvisional": 100,
+    "releaseGateRecommendation": "READY_FOR_PRODUCTION_APACHE_DEPLOY",
+    "dimensions": [
+      {
+        "id": "D1",
+        "name": "抓取、索引与规范化",
+        "weight": 0.25,
+        "applicable": 7,
+        "evaluable": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 2,
+        "notRun": 0,
+        "coveragePct": 71.43,
+        "testedScore": 100
+      },
+      {
+        "id": "D2",
+        "name": "内容原创性与商业合规",
+        "weight": 0.2,
+        "applicable": 6,
+        "evaluable": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 1,
+        "coveragePct": 83.33,
+        "testedScore": 100
+      },
+      {
+        "id": "D3",
+        "name": "GEO/AEO 与内容完整性",
+        "weight": 0.2,
+        "applicable": 6,
+        "evaluable": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 1,
+        "notRun": 0,
+        "coveragePct": 83.33,
+        "testedScore": 100
+      },
+      {
+        "id": "D4",
+        "name": "事实证据及可信度",
+        "weight": 0.15,
+        "applicable": 5,
+        "evaluable": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 1,
+        "coveragePct": 80,
+        "testedScore": 100
+      },
+      {
+        "id": "D5",
+        "name": "Head、Schema 与 SERP 呈现",
+        "weight": 0.1,
+        "applicable": 5,
+        "evaluable": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 1,
+        "notRun": 0,
+        "coveragePct": 80,
+        "testedScore": 100
+      },
+      {
+        "id": "D6",
+        "name": "移动体验、性能、站内搜索与静态部署",
+        "weight": 0.1,
+        "applicable": 6,
+        "evaluable": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 2,
+        "notRun": 0,
+        "coveragePct": 66.67,
+        "testedScore": 100
+      }
+    ]
+  },
+  "findingsCount": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "totalOpen": 0,
+    "totalFixedVerified": 8
+  },
+  "blockedOrNotRunItems": [
+    "CRAWL-06: 生产域名 https://airportproxy.com/ 实机 HTTP/Apache 响应验证 (BLOCKED - 未部署上线)",
+    "CRAWL-07: Google Search Console / Bing Webmaster Tools 抓取与索引覆盖报告 (BLOCKED - 未接入外部站长平台)",
+    "COMP-06: 跨站全文查重 (NOT_RUN - 其他站点正文未提供)",
+    "GEO-06: 外部 AI 搜索引擎真实抓取与引用验证 (BLOCKED - 站点未上线)",
+    "FACT-05: 品牌实时在售、优惠码与 Wave 2 三时段实测核验 (NOT_RUN - 未授权外部探测/购买)",
+    "HEAD-05: Google Rich Results Test / 真实线上 SERP 摘要核验 (BLOCKED - 站点未上线)",
+    "UX-05: 生产真实用户 CrUX (LCP/INP/CLS 第75百分位) 指标 (BLOCKED - 站点未上线)",
+    "UX-06: 生产 Apache 实机部署验证 (BLOCKED - 未部署至线上 Apache 服务器)"
+  ],
+  "retestedAt": "2026-12-23"
+}

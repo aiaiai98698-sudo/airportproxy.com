@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import DeepGuideSection from '../../../components/DeepGuideSection.astro';
+import brands from '../../../data/brands.json';
+import study from '../../../data/study-region.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '机场推荐', path: '/recommend/' },
+  { name: '推荐排行榜与口径说明', path: '/recommend/rankings/' },
+];
+
+const commercial15 = brands.filter((b) => b.displayOrder <= 15);
+const hkTop = [...study.brandMatrix].sort((a, b) => b.regions['香港'].downloadMbps - a.regions['香港'].downloadMbps);
+---
+
+<BaseLayout
+  title="机场推荐排行榜：商业展示顺序与历史数据口径分栏对照｜机场代理"
+  description="明确区分授权商业展示顺序与基于 2026-10-19 历史记录或首付门槛的客观排序，不虚构综合评分或稳定性榜首。"
+  pathname="/recommend/rankings/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>机场推荐排行榜（商业展示与客观维度分栏）</h1>
+      <p>任何未交代计算口径的“总榜第一”都不具备核查价值。本页将商业展示序与单一可复算维度严格分栏呈现。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <section class="card" style="margin-bottom:24px;">
+      <h2>一、商业展示顺序（15 家，依据授权商业展示规则）</h2>
+      <p class="muted" style="font-size:14px;">该顺序仅作商业展示，不等同性能、速度或安全排名；已授权启用的推广外链均附带 <code>nofollow sponsored</code> 与佣金披露，缺失入口及历史归档品牌保持暂停。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>定位</th>
+              <th>套餐档位数</th>
+              <th>核心研究点</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {commercial15.map((b) => (
+              <tr>
+                <td>#{String(b.displayOrder).padStart(2, '0')}</td>
+                <td><a href={b.canonicalUrl}><strong>{b.name}</strong></a></td>
+                <td><StatusBadge status={b.commercialTier} /></td>
+                <td>{b.planCount} 档</td>
+                <td>{b.researchFocus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>二、客观历史记录对照表（2026-10-19 非晚高峰 16 家完整五地区样本）</h2>
+      <p class="muted" style="font-size:14px;">按历史香港下载记录降序排列仅作样本检索，不构成现行实时速度排名。数据来自 <code>scripts/recompute-study.mjs</code>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>香港 (ms / Mbps)</th>
+              <th>新加坡 (ms / Mbps)</th>
+              <th>日本 (ms / Mbps)</th>
+              <th>台湾 (ms / Mbps)</th>
+              <th>美国 (ms / Mbps)</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {hkTop.map((r) => (
+              <tr>
+                <td><a href={`/brands/${r.brandId}/`}><strong>{r.brandName}</strong></a></td>
+                <td>{r.regions['香港'].latencyMs}ms / {r.regions['香港'].downloadMbps}Mbps</td>
+                <td>{r.regions['新加坡'].latencyMs}ms / {r.regions['新加坡'].downloadMbps}Mbps</td>
+                <td>{r.regions['日本'].latencyMs}ms / {r.regions['日本'].downloadMbps}Mbps</td>
+                <td>{r.regions['台湾'].latencyMs}ms / {r.regions['台湾'].downloadMbps}Mbps</td>
+                <td>{r.regions['美国'].latencyMs}ms / {r.regions['美国'].downloadMbps}Mbps</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <DeepGuideSection entryId="recommend-rankings" headingId="recommend-rankings-handbook" />
+  </div>
+</BaseLayout>

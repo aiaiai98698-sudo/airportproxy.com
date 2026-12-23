@@ -1,0 +1,18 @@
+---
+import PlatformClientsPage from '../../../components/PlatformClientsPage.astro';
+---
+<PlatformClientsPage
+  platformId="ios"
+  platformName="iOS / iPadOS"
+  title="iOS 与 iPhone 代理客户端大全：Shadowrocket、Stash、sing-box 官方入口｜机场代理"
+  h1="iOS / iPadOS 代理客户端指南：App Store 官方入口与授权边界"
+  description="梳理 Shadowrocket、Stash、Quantumult X、Surge 5、sing-box for iOS 等苹果生态客户端档案，明确正规 App Store 授权边界，拒绝共享账号风险。"
+  answerFirst="iOS 与 iPadOS 代理客户端均通过 Apple 官方 App Store 分发并调用系统 Network Extension 接口。常见付费商业软件包括 Shadowrocket、Stash、Quantumult X 与 Surge 5，免费开源选择包括 sing-box for iOS 与 Hiddify。注意：机场套餐通常不包含付费 App Store 软件授权。"
+  archGuide="不同 iOS 应用对最低系统版本（如 iOS 15/16/17+）以及是否同时支持 iPadOS、Apple Silicon Mac 或 Apple TV 有独立声明，须以 App Store 商店详情页实时标注为准。"
+  channelPolicy="本站仅收录 Apple App Store 官方商店入口。严禁使用来历不明的“共享 Apple ID”、企业签名安装包或第三方描述文件，避免触发设备锁机或隐私泄露风险。"
+  checklist={[
+    '确认自己所在地区 App Store 是否上架目标客户端，并核对付费授权是一次性买断还是订阅制。',
+    '先确认机场服务是否支持 Shadowrocket 订阅或 Clash YAML（供 Stash 使用），不要买错软件。',
+    '首次启动时 iOS 会请求添加 VPN 配置（本地网络扩展），属于系统常规授权机制。',
+  ]}
+/>

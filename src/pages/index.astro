@@ -1,0 +1,650 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RegionChart from '../components/RegionChart.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import brands from '../data/brands.json';
+import clients from '../data/clients.json';
+import compatibility from '../data/compatibility.json';
+import aiTools from '../data/ai-tools.json';
+import aiDrama from '../data/ai-short-drama.json';
+import freeResources from '../data/free-resources.json';
+import softwareTasks from '../data/software-tasks.json';
+
+const gsy = brands.find((b) => b.brandId === 'guangsuyun');
+
+const platformCards = [
+  {
+    id: 'windows',
+    name: 'Windows',
+    href: '/clients/windows/',
+    desc: '桌面客户端档案：Clash Verge Rev、v2rayN、FlClash、Hiddify 等 x64/arm64 软件。',
+    count: clients.filter((c) => c.platforms.includes('windows')).length,
+  },
+  {
+    id: 'macos',
+    name: 'macOS',
+    href: '/clients/macos/',
+    desc: '明确区分 Apple Silicon（M 系列）与 Intel 架构，核对 Surge Mac 与 Clash 系列。',
+    count: clients.filter((c) => c.platforms.includes('macos')).length,
+  },
+  {
+    id: 'android',
+    name: 'Android',
+    href: '/clients/android/',
+    desc: '覆盖手机与平板端 v2rayNG、FlClash、NekoBox 等官方 GitHub 发布与 ABI 架构。',
+    count: clients.filter((c) => c.platforms.includes('android')).length,
+  },
+  {
+    id: 'ios',
+    name: 'iOS',
+    href: '/clients/ios/',
+    desc: '说明 iPhone / iPad 正规 App Store 官方入口、地区许可与 Shadowrocket 等软件边界。',
+    count: clients.filter((c) => c.platforms.includes('ios')).length,
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    href: '/clients/linux/',
+    desc: '区分发行版包格式与 CPU 架构，覆盖图形桌面客户端及 v2rayA 透明网关。',
+    count: clients.filter((c) => c.platforms.includes('linux')).length,
+  },
+  {
+    id: 'openwrt',
+    name: 'OpenWrt',
+    href: '/clients/openwrt/',
+    desc: '说明固件内核条件与依赖，覆盖 OpenClash、PassWall2、Nikki 与 HomeProxy。',
+    count: clients.filter((c) => c.platforms.includes('openwrt')).length,
+  },
+];
+
+const questionArticles = [
+  {
+    tag: '基础认知',
+    title: '机场代理、VPN与客户端有什么区别？',
+    href: '/guides/proxy-vpn/',
+    desc: '先厘清网络服务商、代理客户端、内核（Mihomo/Xray/sing-box）与传统 VPN 的边界，避免买错软件或混淆订阅权限。',
+  },
+  {
+    tag: '故障诊断',
+    title: '订阅失败怎么办？分阶段排查清单',
+    href: '/diagnosis/subscription-failed/',
+    desc: '按网络连通、订阅链接格式、客户端内核版本与系统时间五个阶段定位导入报错，提供明确停止条件。',
+  },
+  {
+    tag: '消费决策',
+    title: '月付、年付还是一次性流量包怎么选？',
+    href: '/guides/payment-cycle/',
+    desc: '拆解首次实际现金支出、月均折算误区、流量重置规则与长期订阅风险，避免被折算月价误导。',
+  },
+  {
+    tag: '订阅格式',
+    title: 'Clash YAML、sing-box JSON 与节点 URI 适用条件',
+    href: '/guides/subscription-formats/',
+    desc: '为什么同一协议（如 VLESS）不代表任意客户端可直接导入？逐项对照主流配置文件格式边界。',
+  },
+  {
+    tag: '线路技术',
+    title: 'IEPL、IPLC、BGP 中转与直连的区别与适用条件',
+    href: '/network/routes/',
+    desc: '看懂机场宣传中的线路术语，区分官方标称架构与可核实性能证据，避免盲信单一名词。',
+  },
+  {
+    tag: '消费避坑',
+    title: '机场风险预警与购买前核查清单',
+    href: '/risk/',
+    desc: '不打无证据“安全分”，从运营证据、首次实付、续费退款规则与历史归档特征识别消费风险。',
+  },
+];
+
+const extendedHubs = [
+  {
+    title: 'AI 工具大全',
+    href: '/ai/',
+    count: `${aiTools.length} 份结构化档案`,
+    desc: '按对话、搜索、编程、办公、图像、视频筛选，附官方入口、免费与付费条件及使用限制。',
+  },
+  {
+    title: 'AI 短剧与漫剧制作',
+    href: '/ai/short-drama/',
+    count: `${aiDrama.length} 份工具 + 工作流与成本工具`,
+    desc: '复用主库实体并细化剧本、分镜、视频、配音、剪辑与版权合规核查，含估算器。',
+  },
+  {
+    title: '免费资源与实用工具',
+    href: '/resources/',
+    count: `${freeResources.length} 份分类档案`,
+    desc: '严格区分开源、免费公共服务、免费基础计划、免费额度与限时试用，不混为一谈。',
+  },
+  {
+    title: '软件工具与实用教程',
+    href: '/software/',
+    count: `${softwareTasks.length} 项任务 / 48 主关联 ID`,
+    desc: '覆盖 Windows、macOS、开源、AI、开发、办公、浏览器、客户端、建站与 NAS 十领域。',
+  },
+];
+---
+
+<BaseLayout
+  title="机场代理与使用指南｜机场推荐、客户端、订阅及品牌评测"
+  description="从设备、客户端、订阅格式到套餐与线路，提供机场代理知识、兼容性检查、品牌评测、套餐价格比较及真实历史性能研究。"
+  pathname="/"
+  includeSiteSchema={true}
+>
+  <!-- 第二部分：深海军蓝 Hero -->
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">代理接入知识与决策平台</div>
+        <h1>机场代理，先弄清接入条件</h1>
+        <p class="hero-subtitle">
+          从设备、客户端、订阅格式到套餐与线路，明确可用条件，掌握选择与排查方法。
+        </p>
+        <div class="hero-cta">
+          <a href="/tools/access-check/" class="btn btn-primary">开始接入检查</a>
+          <a href="/brands/" class="btn btn-ghost-dark">查看代理品牌</a>
+        </div>
+        <div class="hero-metrics tabular-nums">
+          <span><strong>34</strong> 家品牌资料</span>
+          <span><strong>28</strong> 款客户端档案</span>
+          <span><strong>231</strong> 条原始套餐行</span>
+          <span><strong>80</strong> 条历史地区样本</span>
+        </div>
+      </div>
+
+      <!-- 右侧白色交互卡片：代理接入检查 -->
+      <div class="hero-checker card" aria-labelledby="hero-checker-title">
+        <div class="checker-head">
+          <h2 id="hero-checker-title" style="font-size:19px;margin:0;">代理接入检查</h2>
+          <span class="badge badge-brand">演算示例</span>
+        </div>
+        <form id="home-access-form" action="/tools/access-check/" method="get" class="checker-form">
+          <div class="form-group">
+            <label class="form-label" for="home-os">操作系统</label>
+            <select id="home-os" name="os">
+              {compatibility.operatingSystems.map((os) => (
+                <option value={os.id} selected={os.id === 'windows'}>{os.label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-client">客户端</label>
+            <select id="home-client" name="client">
+              {clients.map((c) => (
+                <option value={c.clientId} selected={c.clientId === 'clash-verge-rev'}>{c.name}</option>
+              ))}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-format">订阅格式</label>
+            <select id="home-format" name="format">
+              {compatibility.subscriptionFormats.map((f) => (
+                <option value={f.id} selected={f.id === 'unknown'}>{f.label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-brand">品牌</label>
+            <select id="home-brand" name="brand">
+              {brands.map((b) => (
+                <option value={b.brandId} selected={b.brandId === 'guangsuyun'}>{b.name}</option>
+              ))}
+            </select>
+          </div>
+          <div id="home-checker-hint" class="notice notice-warn" role="status" aria-live="polite">
+            待确认：具体套餐的订阅格式及支持条件。
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">生成兼容性检查清单</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三部分：六大设备快捷入口 -->
+  <section class="section-tight" aria-labelledby="platforms-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="platforms-heading" style="margin-bottom:4px;">按设备平台查找代理客户端</h2>
+          <p class="muted" style="margin:0;">区分第三方通用客户端、内核与机场服务，仅提供核验官方项目或正规应用商店入口。</p>
+        </div>
+        <a href="/clients/" class="btn btn-outline btn-sm">全部 28 款客户端 →</a>
+      </div>
+      <div class="grid-6">
+        {platformCards.map((p) => (
+          <a href={p.href} class="platform-card">
+            <div class="platform-top">
+              <strong>{p.name}</strong>
+              <span class="badge badge-neutral tabular-nums">{p.count} 款</span>
+            </div>
+            <p>{p.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四部分：品牌评测与选购 -->
+  <section class="section-tight" aria-labelledby="featured-brand-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="featured-brand-heading" style="margin-bottom:4px;">品牌评测与选购入口</h2>
+          <p class="muted" style="margin:0;">商业展示区按授权顺序标注；客观查价、地区性能研究与兼容性检查独立计算。</p>
+        </div>
+        <a href="/recommend/" class="btn btn-outline btn-sm">查看推荐与选型规则 →</a>
+      </div>
+
+      <div class="brand-decision-grid">
+        <!-- 左侧约三分之二：光速云第一商业展示区域 -->
+        <div class="card featured-brand-card">
+          <div class="featured-brand-head">
+            <div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <StatusBadge status="primary_featured" />
+                <StatusBadge status="user_supplied" label="资料记录 · 在售待核" />
+              </div>
+              <h3 style="font-size:24px;margin:0;">光速云</h3>
+            </div>
+            <a href="/brands/guangsuyun/" class="btn btn-primary">查看完整品牌评测</a>
+          </div>
+
+          <p class="muted" style="margin:12px 0 16px;">
+            资料记载 2020 年运营，采用 IEPL 专线与企业级内网专线（部分套餐 IPLC）、VLESS 协议；记录自研客户端及 Clash、Shadowrocket 等第三方订阅支持，具体系统版本、订阅格式及套餐权限须在购买前核验。
+          </p>
+
+          <div class="grid-3 gsy-tiers tabular-nums">
+            <div class="tier-box">
+              <div class="tier-name">极速版（月付）</div>
+              <div class="tier-price">¥25 <small>/ 月</small></div>
+              <div class="tier-traffic">168GB / 月</div>
+              <div class="tier-note">首次实付 25 元</div>
+            </div>
+            <div class="tier-box">
+              <div class="tier-name">轻量版（年付）</div>
+              <div class="tier-price">¥99 <small>/ 年</small></div>
+              <div class="tier-traffic">69GB / 月</div>
+              <div class="tier-note">折合 8.25 元/月，首付仍为 99 元</div>
+            </div>
+            <div class="tier-box">
+              <div class="tier-name">致敬斯诺克 147（一次性）</div>
+              <div class="tier-price">¥147 <small>/ 一次性</small></div>
+              <div class="tier-traffic">247GB 总量</div>
+              <div class="tier-note">不按月重置，有效规则需核对</div>
+            </div>
+          </div>
+
+          <div class="notice notice-warn" style="margin-top:16px;">
+            <strong>口径说明：</strong>以上三档为原始资料记录价格（完整档案共载 7 档），当前在售状态、优惠码 <code>AMM</code> 适用范围及实际权益均待核实；不使用未经许可的官方品牌 Logo。
+          </div>
+
+          <div style="margin-top:14px;">
+            <AffiliateLink brandId="guangsuyun" compact />
+          </div>
+        </div>
+
+        <!-- 右侧约三分之一：选购前的三个问题 -->
+        <div class="card pre-buy-card">
+          <h3 style="margin-bottom:14px;">选购前的三个问题</h3>
+          <div class="pre-buy-list">
+            <a href="/guides/subscription-formats/" class="pre-buy-item">
+              <span class="pre-buy-num">01</span>
+              <div>
+                <strong>订阅与客户端是否匹配？</strong>
+                <p>核对操作系统、Clash YAML / sing-box JSON 与品牌第三方订阅限制。</p>
+              </div>
+            </a>
+            <a href="/plans/" class="pre-buy-item">
+              <span class="pre-buy-num">02</span>
+              <div>
+                <strong>首次实际付款是多少？</strong>
+                <p>区分年付月均折算价与实际首付现金，按周期对照 231 条价格资料。</p>
+              </div>
+            </a>
+            <a href="/research/region-comparison/" class="pre-buy-item">
+              <span class="pre-buy-num">03</span>
+              <div>
+                <strong>不同地区的性能如何比较？</strong>
+                <p>查看 16 家品牌 5 地区历史下载比例中位数与 300Mbps 双地区门槛。</p>
+              </div>
+            </a>
+          </div>
+          {gsy && (
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--color-border);display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="/tools/compare/" class="chip-link">品牌横向对比</a>
+              <a href="/tools/plan-match/" class="chip-link">预算实付匹配</a>
+              <a href="/tools/traffic/" class="chip-link">流量倍率计算</a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第五部分：线路研究 -->
+  <section class="section-tight" aria-labelledby="research-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="research-heading" style="margin-bottom:4px;">线路研究｜同品牌地区对照</h2>
+          <p class="muted" style="margin:0;">同一机场在不同节点地区的历史下载比例与延迟差异，图表由结构化原始数据复算生成。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/research/region-comparison/" class="btn btn-primary btn-sm">查看完整研究报告</a>
+          <a href="/tools/region-compare/" class="btn btn-outline btn-sm">打开地区对照工具</a>
+        </div>
+      </div>
+      <RegionChart showTable={true} headingLevel="h3" />
+    </div>
+  </section>
+
+  <!-- 第六部分：从问题进入知识库 -->
+  <section class="section-tight" aria-labelledby="questions-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="questions-heading" style="margin-bottom:4px;">从问题进入知识库</h2>
+          <p class="muted" style="margin:0;">Answer-First 直答结构，覆盖客户端、订阅格式、协议线路、性能解读与故障排查。</p>
+        </div>
+        <a href="/guides/" class="btn btn-outline btn-sm">全部接入指南 →</a>
+      </div>
+      <div class="grid-3">
+        {questionArticles.map((art) => (
+          <a href={art.href} class="article-card">
+            <span class="badge badge-brand" style="margin-bottom:10px;">{art.tag}</span>
+            <h3>{art.title}</h3>
+            <p>{art.desc}</p>
+            <span class="read-more">阅读指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第七部分：扩展知识库（四类紧凑入口） -->
+  <section class="section-tight" aria-labelledby="extended-hub-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="extended-hub-heading" style="margin-bottom:4px;">扩展知识库（四类可交互聚合专题）</h2>
+          <p class="muted" style="margin:0;">完整结构化导入授权知识库，支持分类筛选、全文检索、来源核验状态与使用限制标注。</p>
+        </div>
+        <a href="/search/" class="btn btn-outline btn-sm">全站检索入口 →</a>
+      </div>
+      <div class="grid-4">
+        {extendedHubs.map((hub) => (
+          <a href={hub.href} class="card-compact hub-card">
+            <span class="badge badge-neutral" style="margin-bottom:8px;">{hub.count}</span>
+            <h3 style="margin-bottom:6px;">{hub.title}</h3>
+            <p class="muted" style="font-size:13.5px;margin-bottom:10px;">{hub.desc}</p>
+            <span class="read-more">进入专题 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    background: linear-gradient(160deg, var(--color-hero) 0%, #1B3156 100%);
+    color: #FFFFFF;
+    padding: 48px 0 56px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #93C5FD;
+    background: rgba(147, 197, 253, 0.12);
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .home-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero-subtitle {
+    color: #CBD5E1;
+    font-size: 18px;
+    line-height: 1.65;
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .hero-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13.5px;
+    color: #CBD5E1;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .hero-metrics strong {
+    color: #FFFFFF;
+    font-size: 16px;
+    margin-right: 3px;
+  }
+  .hero-checker {
+    color: var(--color-text);
+  }
+  .checker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .checker-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .platform-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .platform-card:hover {
+    border-color: var(--color-brand);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+  }
+  .platform-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .platform-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+    line-height: 1.55;
+  }
+
+  .brand-decision-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .featured-brand-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .tier-box {
+    background: #F8FAFD;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+  .tier-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .tier-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-brand);
+    margin: 4px 0;
+  }
+  .tier-price small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .tier-traffic {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .tier-note {
+    font-size: 12px;
+    color: var(--color-muted);
+    margin-top: 4px;
+  }
+
+  .pre-buy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pre-buy-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: #F8FAFD;
+    color: var(--color-text);
+  }
+  .pre-buy-item:hover {
+    border-color: var(--color-brand);
+    background: var(--color-accent-soft);
+    text-decoration: none;
+  }
+  .pre-buy-num {
+    font-weight: 800;
+    color: var(--color-brand);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .pre-buy-item strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+  .pre-buy-item p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+
+  .article-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+  }
+  .article-card:hover {
+    border-color: var(--color-brand);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+  }
+  .article-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .article-card p {
+    font-size: 14px;
+    color: var(--color-muted);
+    flex: 1;
+    margin-bottom: 12px;
+  }
+  .read-more {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .hub-card {
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+  }
+  .hub-card:hover {
+    border-color: var(--color-brand);
+    text-decoration: none;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .brand-decision-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import clientsData from '../data/clients-lite.json';
+
+  const osEl = document.getElementById('home-os') as HTMLSelectElement | null;
+  const clientEl = document.getElementById('home-client') as HTMLSelectElement | null;
+  const formatEl = document.getElementById('home-format') as HTMLSelectElement | null;
+  const brandEl = document.getElementById('home-brand') as HTMLSelectElement | null;
+  const hintEl = document.getElementById('home-checker-hint');
+
+  function updateHomeHint() {
+    if (!osEl || !clientEl || !formatEl || !brandEl || !hintEl) return;
+    const os = osEl.value;
+    const cid = clientEl.value;
+    const fmt = formatEl.value;
+    const client = clientsData.find((c) => c.clientId === cid);
+    hintEl.className = 'notice notice-warn';
+    if (client && !client.platforms.includes(os)) {
+      hintEl.className = 'notice notice-danger';
+      hintEl.textContent = `平台暂无支持依据：${client.name} 资料仅列有 ${client.platformRaw}，不包含当前所选系统。`;
+      return;
+    }
+    if (fmt === 'unknown') {
+      hintEl.textContent = '待确认：具体套餐的订阅格式及支持条件。';
+      return;
+    }
+    if (client && fmt !== 'proprietary' && !client.subscriptionFormats.includes(fmt)) {
+      hintEl.className = 'notice notice-danger';
+      hintEl.textContent = `格式可能不匹配：${client.name} 常见格式为 ${client.configFormats.join(' / ')}，进入完整工具查看详情。`;
+      return;
+    }
+    hintEl.textContent = '初步资料匹配部分条件，仍须进入完整工具核对套餐订阅格式、版本与并发限制。';
+  }
+
+  [osEl, clientEl, formatEl, brandEl].forEach((el) => el?.addEventListener('change', updateHomeHint));
+</script>

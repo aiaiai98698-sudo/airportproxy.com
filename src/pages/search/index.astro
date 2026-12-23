@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '全站搜索', path: '/search/' },
+];
+
+const quickQueries = [
+  '机场代理',
+  '光速云',
+  'Clash Verge Rev',
+  'Windows',
+  'Shadowrocket',
+  '订阅失败',
+  'Clash YAML',
+  '99元年付',
+  '147元',
+  '新加坡',
+  '300Mbps',
+  '免费资源',
+  'AI短剧',
+];
+---
+
+<BaseLayout
+  title="全站搜索｜检索机场品牌、客户端、套餐、地区研究与知识库｜机场代理"
+  description="基于 Pagefind 离线全文搜索索引，支持中文检索机场品牌与别名、客户端软件、协议、订阅格式、套餐价格、故障排查及四大扩展知识库。"
+  pathname="/search/"
+  breadcrumbs={breadcrumbs}
+  forceNoindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>全站搜索（Pagefind 离线索引）</h1>
+      <p>
+        支持检索品牌、客户端、订阅格式、套餐首付、地区性能研究与四大扩展知识库；正文索引已排除导航、页脚与重复商业声明。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight" data-pagefind-ignore="all">
+    <div class="card" style="margin-bottom:24px;">
+      <form id="pf-search-form" class="search-form" role="search">
+        <label class="sr-only" for="pf-input">输入搜索关键词</label>
+        <input
+          type="search"
+          id="pf-input"
+          name="q"
+          placeholder="输入关键词，例如：光速云、Clash Verge Rev、99元年付、订阅失败、300Mbps、AI短剧…"
+          autocomplete="off"
+        />
+        <select id="pf-scope" aria-label="按专题范围筛选">
+          <option value="all">全部专题</option>
+          <option value="/brands/">品牌评测</option>
+          <option value="/clients/">客户端</option>
+          <option value="/guides/">接入指南</option>
+          <option value="/research/">线路研究</option>
+          <option value="/plans/">套餐与推荐</option>
+          <option value="/diagnosis/">故障与风险</option>
+          <option value="/ai/">AI 与短剧</option>
+          <option value="/resources/">免费资源</option>
+          <option value="/software/">软件教程</option>
+        </select>
+        <button type="submit" class="btn btn-primary">搜索</button>
+        <button type="button" id="pf-clear" class="btn btn-outline">清空</button>
+      </form>
+
+      <div class="quick-tags" style="margin-top:14px;">
+        <span class="muted" style="font-size:13px;">常用检索：</span>
+        {quickQueries.map((q) => (
+          <button type="button" class="chip-link quick-q" data-q={q}>{q}</button>
+        ))}
+      </div>
+    </div>
+
+    <div id="pf-status" class="muted" style="margin-bottom:14px;font-size:14px;" aria-live="polite">
+      请输入关键词开始检索。
+    </div>
+    <div id="pf-results" class="results-list"></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .search-form {
+    display: grid;
+    grid-template-columns: 1fr 180px auto auto;
+    gap: 10px;
+  }
+  .quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .quick-q {
+    cursor: pointer;
+  }
+  .results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  :global(.pf-result-card) {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  :global(.pf-result-card h2) {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  :global(.pf-result-url) {
+    font-size: 12.5px;
+    color: var(--color-research);
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  :global(.pf-result-excerpt) {
+    font-size: 14px;
+    color: var(--color-muted);
+    margin: 0;
+  }
+  :global(.pf-result-excerpt mark) {
+    background: #FEF08A;
+    color: var(--color-text);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  @media (max-width: 760px) {
+    .search-form { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { trackLocalEvent } from '../../lib/search/events';
+
+  interface PagefindResultData {
+    url: string;
+    excerpt: string;
+    content?: string;
+    meta?: { title?: string };
+    sub_results?: { title: string; url: string; excerpt: string }[];
+  }
+  interface PagefindApi {
+    init?: () => Promise<void>;
+    search: (q: string) => Promise<{ results: { data: () => Promise<PagefindResultData> }[] }>;
+  }
+
+  let pf: PagefindApi | null = null;
+  const inputEl = document.getElementById('pf-input') as HTMLInputElement;
+  const scopeEl = document.getElementById('pf-scope') as HTMLSelectElement;
+  const statusEl = document.getElementById('pf-status')!;
+  const resultsEl = document.getElementById('pf-results')!;
+
+  async function ensurePagefind(): Promise<PagefindApi | null> {
+    if (pf) return pf;
+    try {
+      const pfUrl = '/pagefind/pagefind.js';
+      const mod = (await import(/* @vite-ignore */ pfUrl)) as PagefindApi;
+      if (typeof mod.init === 'function') await mod.init();
+      pf = mod;
+      return pf;
+    } catch {
+      return null;
+    }
+  }
+
+  async function runSearch(query: string) {
+    const q = query.trim();
+    const scope = scopeEl.value;
+    if (!q) {
+      statusEl.textContent = '请输入关键词开始检索。';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent = `正在检索「${q}」…`;
+    const api = await ensurePagefind();
+    if (!api) {
+      statusEl.textContent = '搜索索引尚未构建（请先运行 npm run build:preview && npm run search:preview）。';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    const search = await api.search(q);
+    const items = await Promise.all(search.results.slice(0, 30).map((r) => r.data()));
+    const asciiTokens = q.match(/[A-Za-z0-9]{4,}/g) || [];
+    const filtered = items.filter((it) => {
+      if (scope !== 'all' && !it.url.startsWith(scope)) return false;
+      if (asciiTokens.length > 0) {
+        const hay = `${it.meta?.title || ''} ${it.content || ''} ${it.excerpt || ''}`.toLowerCase();
+        return asciiTokens.every((tok) => hay.includes(tok.toLowerCase()));
+      }
+      return true;
+    });
+
+    trackLocalEvent('site_search', { query: q, scope, count: filtered.length });
+    if (filtered.length === 0) {
+      trackLocalEvent('search_no_results', { query: q, scope });
+      statusEl.textContent = `未找到与「${q}」匹配的页面。`;
+      resultsEl.innerHTML = `
+        <div class="notice notice-warn">
+          <strong>暂无匹配结果：</strong>请尝试缩短关键词、切换“全部专题”范围，或使用
+          <a href="/sitemap/">HTML 网站地图</a> 与 <a href="/brands/">34 家品牌目录</a> 浏览。
+        </div>`;
+      return;
+    }
+
+    statusEl.textContent = `共找到 ${filtered.length} 条相关结果（检索词：「${q}」）：`;
+    resultsEl.innerHTML = filtered
+      .map((item) => {
+        const subLinks = (item.sub_results || [])
+          .slice(0, 3)
+          .map((sr) => `<a href="${sr.url}" class="chip-link" style="font-size:12px;">§ ${sr.title}</a>`)
+          .join('');
+        return `
+          <article class="pf-result-card">
+            <h2><a href="${item.url}">${item.meta?.title || item.url}</a></h2>
+            <div class="pf-result-url">${item.url}</div>
+            <p class="pf-result-excerpt">${item.excerpt}</p>
+            ${subLinks ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">${subLinks}</div>` : ''}
+          </article>`;
+      })
+      .join('');
+  }
+
+  document.getElementById('pf-search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runSearch(inputEl.value);
+  });
+  scopeEl.addEventListener('change', () => {
+    if (inputEl.value.trim()) runSearch(inputEl.value);
+  });
+  document.getElementById('pf-clear')?.addEventListener('click', () => {
+    inputEl.value = '';
+    scopeEl.value = 'all';
+    runSearch('');
+    inputEl.focus();
+  });
+  document.querySelectorAll<HTMLButtonElement>('.quick-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inputEl.value = btn.dataset.q || '';
+      runSearch(inputEl.value);
+    });
+  });
+
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ) {
+    inputEl.value = urlQ;
+    runSearch(urlQ);
+  }
+</script>

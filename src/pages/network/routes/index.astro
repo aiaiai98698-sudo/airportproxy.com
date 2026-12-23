@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'network-routes');
+if (!entry) throw new Error('Missing network-routes');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="IEPL、IPLC、BGP 中转与直连有什么区别？机场线路架构解析｜机场代理"
+  h1="IEPL、IPLC、BGP、中转与直连的定义、拓扑与适用条件"
+  description="客观解释机场常见线路术语 IEPL、IPLC、BGP 入口中转、公网直连与原生 IP 的技术含义、海底光缆地理约束、超售经济学与选购核查要点。"
+  answerFirst="IEPL（国际以太网专线）与 IPLC（国际私用出租线路）属于运营商级点对点跨境内网链路，不走常规国际公网拥堵路由，晚高峰抖动通常更低但租赁成本高；公网中转通过境内 BGP 入口转发至境外落地节点，性价比均衡；普通直连直接由本地宽带连向境外服务器，受运营商跨网拥塞影响最大。但线路名称仅为服务商宣传描述，不等于实际实测表现。"
+  pathname="/network/routes/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '网络技术', path: '/network/' },
+    { name: '线路架构区别', path: '/network/routes/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="网络技术"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '同品牌地区性能对照研究', href: '/research/region-comparison/' },
+    { label: '主流代理协议对比', href: '/network/protocols/' },
+    { label: '地区性能比较工具', href: '/tools/region-compare/' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

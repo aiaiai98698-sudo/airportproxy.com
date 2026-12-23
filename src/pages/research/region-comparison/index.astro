@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import RegionChart from '../../../components/RegionChart.astro';
+import DeepGuideSection from '../../../components/DeepGuideSection.astro';
+import study from '../../../data/study-region.json';
+import { buildArticleJsonLd, buildDatasetJsonLd } from '../../../lib/seo/meta';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '线路与性能研究', path: '/research/' },
+  { name: '同品牌地区性能差异研究', path: '/research/region-comparison/' },
+];
+
+type RegionMap = Record<string, { latencyMs: number; downloadMbps: number }>;
+type NumMap = Record<string, number>;
+const matrixRows = study.brandMatrix.map((row) => ({
+  brandId: row.brandId,
+  brandName: row.brandName,
+  regs: row.regions as RegionMap,
+  ratios: row.ratiosVsHk as NumMap,
+  deltas: row.latencyDeltaVsHk as NumMap,
+}));
+
+const jsonLd = [
+  buildArticleJsonLd({
+    title: '同一机场，不同地区的下载性能差多少？｜16 家品牌 80 条历史记录对照研究｜机场代理',
+    description: '基于 2026-10-19 非晚高峰 16 家品牌五地区 80 条历史记录，复算同品牌相对香港下载比例中位数（新加坡 81.45%、日本 27.09%、台湾 21.80%、美国 3.51%）与 300Mbps 双地区门槛。',
+    pathname: '/research/region-comparison/',
+    dateModified: '2026-12-22',
+  }),
+  buildDatasetJsonLd({
+    name: '同品牌五地区历史性能对照数据集（2026-10-19 非晚高峰，16 家品牌 80 条记录）',
+    description: '包含 16 家机场品牌在香港、台湾、新加坡、日本、美国五个地区的历史延迟(ms)与下载速度(Mbps)记录及相对香港比例复算。',
+    pathname: '/research/region-comparison/',
+    dateModified: '2026-12-22',
+  }),
+];
+---
+
+<BaseLayout
+  title="同一机场，不同地区的下载性能差多少？｜同品牌地区对照研究｜机场代理"
+  description="基于 2026-10-19 非晚高峰 16 家品牌五地区 80 条历史记录，复算同品牌相对香港下载比例中位数与 300Mbps 双地区门槛，公开复算公式与证据局限。"
+  pathname="/research/region-comparison/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  ogType="article"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge badge-research">原创可复算研究</span>
+        <span class="badge badge-warn">历史文字记录 · 非实时测速</span>
+      </div>
+      <h1>同一机场，不同地区的下载性能差多少？</h1>
+      <p>
+        基于 {study.brandCount} 家品牌、{study.regionsOrder.length} 个地区共 {study.recordCount} 条 {study.observedAt} {study.timeWindow} 历史文字记录，量化同一机场内部跨地区下载衰减与延迟增量。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">直接结论（Answer-First）</div>
+      <p style="margin:0;">
+        在纳入的 <strong>{study.brandCount} 家品牌、{study.recordCount} 条 {study.observedAt} 非晚高峰历史记录</strong>中，以各品牌自身香港下载速度为 100% 基准：
+        新加坡下载比例中位数为 <strong>81.45%</strong>（延迟差中位数 +19ms），日本骤降至 <strong>27.09%</strong>（+30.5ms），台湾为 <strong>21.80%</strong>（+15ms），美国仅为 <strong>3.51%</strong>（+121.5ms）。
+        当双地区下载门槛设为 300Mbps 时，<strong>香港＋新加坡同时达标为 15/16 家</strong>，而香港＋日本、香港＋台湾、香港＋美国均为 <strong>0/16 家</strong>。
+      </p>
+    </div>
+
+    <RegionChart showTable={true} />
+
+    <!-- 交互式门槛复算控件 -->
+    <section class="card" style="margin-top:24px;" aria-labelledby="threshold-sim-heading">
+      <h2 id="threshold-sim-heading">交互式双地区门槛复算（实时读取 80 条结构化数据）</h2>
+      <p class="muted" style="font-size:14px;">
+        公式：<code>min(地区A下载值, 地区B下载值) ≥ 设定下载门槛</code>。拖动或输入任意门槛值，立即核对 16 家样本中同时达标的家数：
+      </p>
+      <div class="threshold-bar">
+        <div class="form-group">
+          <label class="form-label" for="study-threshold">双地区下载门槛（Mbps）</label>
+          <input type="number" id="study-threshold" min="0" max="1000" step="10" value="300" />
+        </div>
+        <div class="threshold-presets">
+          <button type="button" class="btn btn-outline btn-sm" data-preset="100">100 Mbps</button>
+          <button type="button" class="btn btn-outline btn-sm" data-preset="150">150 Mbps</button>
+          <button type="button" class="btn btn-primary btn-sm" data-preset="300">300 Mbps（基准）</button>
+          <button type="button" class="btn btn-outline btn-sm" data-preset="400">400 Mbps</button>
+        </div>
+      </div>
+      <div class="grid-4 tabular-nums" id="threshold-results" style="margin-top:16px;">
+        {study.dualRegion300Mbps.map((d) => (
+          <div class="card-compact" style="background:#F8FAFD;" data-pair={d.regionB}>
+            <div class="muted" style="font-size:13px;">香港 ＋ {d.regionB}</div>
+            <div style="font-size:24px;font-weight:800;color:var(--color-brand);margin:4px 0;" data-pair-val>
+              {d.passingCount} / {d.totalBrands} 家
+            </div>
+            <div class="muted" style="font-size:12px;">公式：min(HK, {d.regionB}) ≥ <span data-th-num>300</span>Mbps</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="card prose" style="margin-top:24px;">
+      <h2>一、研究问题、样本来源与纳入排除规则</h2>
+      <ul>
+        <li><strong>核心研究问题</strong>：购买一家香港节点下载速度较高的机场后，如果业务需要切换到新加坡、日本、台湾或美国节点，在历史记录中的下载速度比例与延迟增量大致处于什么量级？</li>
+        <li><strong>资料来源</strong>：用户提供的 <code>推广机场品牌清单 V2.2</code>，各品牌 <code>{study.observedAt}</code> {study.timeWindow} 历史文字测速资料。</li>
+        <li><strong>研究单位</strong>：1 家品牌在 1 个地区的 1 条历史延迟（ms）与下载速度（Mbps）记录。</li>
+        <li><strong>纳入规则</strong>：同一资料日期（2026-10-19）、相同时段标注（非晚高峰）、且具备完整 5 地区（香港、台湾、新加坡、日本、美国）有效数字记录的 16 家品牌（共 80 条）。</li>
+        <li><strong>排除规则</strong>：排除缺失值、未知值、标称带宽宣传（如 2.5Gbps 峰值）、重复摘要及缺少完整 5 地区数据的其余 18 家品牌。</li>
+      </ul>
+
+      <h2>二、复算公式与可执行脚本</h2>
+      <ol>
+        <li><strong>单品牌地区下载比例</strong>：<code>地区下载比例 = 指定地区下载速度 ÷ 同品牌香港下载速度 × 100%</code>（单条比例保留原始浮点精度参与排序）。</li>
+        <li><strong>中位数计算</strong>：样本数 n = 16 为偶数，排序后取第 8 位与第 9 位数值的算术平均，最终展示保留两位小数。</li>
+        <li><strong>相对香港延迟差</strong>：<code>延迟差 = 指定地区延迟(ms) − 同品牌香港延迟(ms)</code>，同样取 16 个配对差值的中位数。</li>
+        <li><strong>本地复算命令</strong>：工程内执行 <code>npm run research:recompute</code>（运行 <code>scripts/recompute-study.mjs</code>）即可从 <code>src/data/performance.json</code> 完整重现 <code>src/data/study-region.json</code>，网页图表与命令行复算共用同一算法，杜绝硬编码结论。</li>
+      </ol>
+
+      <h2>三、16 家品牌 80 条完整历史记录矩阵（2026-10-19 非晚高峰）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>香港 (基准)</th>
+              <th>新加坡 (比例 / 延迟差)</th>
+              <th>日本 (比例 / 延迟差)</th>
+              <th>台湾 (比例 / 延迟差)</th>
+              <th>美国 (比例 / 延迟差)</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {matrixRows.map((row) => (
+              <tr>
+                <td><a href={`/brands/${row.brandId}/`}><strong>{row.brandName}</strong></a></td>
+                <td>{row.regs['香港'].latencyMs}ms / <strong>{row.regs['香港'].downloadMbps}</strong>Mbps</td>
+                <td>{row.regs['新加坡'].latencyMs}ms / {row.regs['新加坡'].downloadMbps}Mbps <small class="muted">({row.ratios['新加坡'].toFixed(2)}%, +{row.deltas['新加坡']}ms)</small></td>
+                <td>{row.regs['日本'].latencyMs}ms / {row.regs['日本'].downloadMbps}Mbps <small class="muted">({row.ratios['日本'].toFixed(2)}%, +{row.deltas['日本']}ms)</small></td>
+                <td>{row.regs['台湾'].latencyMs}ms / {row.regs['台湾'].downloadMbps}Mbps <small class="muted">({row.ratios['台湾'].toFixed(2)}%, +{row.deltas['台湾']}ms)</small></td>
+                <td>{row.regs['美国'].latencyMs}ms / {row.regs['美国'].downloadMbps}Mbps <small class="muted">({row.ratios['美国'].toFixed(2)}%, +{row.deltas['美国']}ms)</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>四、异常观察、证据局限与更新触发条件</h2>
+      <div class="notice notice-warn">
+        <strong>必须阅读的证据局限：</strong>
+        <ul style="margin:8px 0 0;padding-left:20px;">
+          {study.limitations.map((lim) => <li>{lim}</li>)}
+        </ul>
+      </div>
+      <p style="margin-top:14px;">
+        <strong>样本内极值观察</strong>：16 家中仅小明 Cloud 在新加坡为 287Mbps（低于 300Mbps 门槛），其余 15 家均同时满足香港与新加坡 ≥300Mbps；Firefly 在美国样本录得 30Mbps（5.48%），为 16 家中相对最高值，但依然远低于其香港 547Mbps 记录。
+      </p>
+      <p>
+        <strong>更新触发条件</strong>：仅当在明确授权测试环境中取得包含测试时间、本地运营商、设备、客户端版本、测速目标与原始截图的新增完整样本时，才新建新一期观测快照，不直接覆盖 2026-10-19 历史记录。
+      </p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/tools/region-compare/" class="btn btn-primary btn-sm">使用地区对照计算器（支持任意基准地区交换）</a>
+        <a href="/research/methodology/" class="btn btn-outline btn-sm">查看完整方法论</a>
+        <a href="/research/historical-samples/" class="btn btn-outline btn-sm">查看 80 条扁平样本表</a>
+      </div>
+    </section>
+
+    <DeepGuideSection entryId="research-region-comparison" headingId="region-study-deep-handbook" />
+  </div>
+</BaseLayout>
+
+<style>
+  .threshold-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .threshold-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  import studyData from '../../../data/study-region.json';
+
+  const inputEl = document.getElementById('study-threshold') as HTMLInputElement | null;
+  const presetBtns = document.querySelectorAll<HTMLButtonElement>('[data-preset]');
+
+  function recomputeThresholds(val: number) {
+    const threshold = Number.isFinite(val) && val >= 0 ? val : 0;
+    const targets = ['新加坡', '日本', '台湾', '美国'];
+    for (const reg of targets) {
+      let pass = 0;
+      for (const row of studyData.brandMatrix) {
+        const hk = (row.regions as Record<string, { downloadMbps: number }>)['香港'].downloadMbps;
+        const other = (row.regions as Record<string, { downloadMbps: number }>)[reg].downloadMbps;
+        if (Math.min(hk, other) >= threshold) pass++;
+      }
+      const card = document.querySelector(`[data-pair="${reg}"]`);
+      const valEl = card?.querySelector('[data-pair-val]');
+      const thEl = card?.querySelector('[data-th-num]');
+      if (valEl) valEl.textContent = `${pass} / ${studyData.brandMatrix.length} 家`;
+      if (thEl) thEl.textContent = String(threshold);
+    }
+  }
+
+  inputEl?.addEventListener('input', () => recomputeThresholds(Number(inputEl.value)));
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = Number(btn.dataset.preset);
+      if (inputEl) inputEl.value = String(v);
+      recomputeThresholds(v);
+    });
+  });
+</script>

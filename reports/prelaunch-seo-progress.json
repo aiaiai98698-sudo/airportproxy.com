@@ -1,0 +1,29 @@
+{
+  "project": "airportproxy.com (机场代理 / AirportProxy)",
+  "domainSource": "src/data/site-config.json & astro.config.mjs (https://airportproxy.com/)",
+  "specVersion": "V6.0 (2026-12-10)",
+  "updatedAt": "2026-12-23",
+  "currentStage": "awaiting-deployment",
+  "stageBreakdown": {
+    "localPreviewVerified": "PASS",
+    "isolatedProductionCandidateVerified": "PASS",
+    "productionApacheOnlineVerified": "BLOCKED (awaiting-deployment)",
+    "searchPlatformsVerifiedAndSubmitted": "NOT_RUN (awaiting-deployment-and-verification)"
+  },
+  "urlScope": {
+    "totalHtmlPages": 115,
+    "xmlSitemapIndexableUrls": 113,
+    "excludedNoindexRoutes": [
+      "/404.html",
+      "/search/"
+    ]
+  },
+  "inheritedV2AuditIssuesFixed": 8,
+  "openBlockersLocal": 0,
+  "nextHumanSteps": [
+    "上传 artifacts/release/ 至生产 Apache 服务器并确认 VirtualHost HTTPS/www 301 生效",
+    "用 curl -I 线上抽检 /、/brands/guangsuyun/、/robots.txt、/sitemap.xml、/nonexistent-404/",
+    "配置四大站长平台真实环境变量（GOOGLE/BING/BAIDU/SHENMA）或 DNS TXT 完成所有权验证",
+    "向 Google Search Console / Bing Webmaster Tools 提交 https://airportproxy.com/sitemap.xml（可选启用 IndexNow）"
+  ]
+}

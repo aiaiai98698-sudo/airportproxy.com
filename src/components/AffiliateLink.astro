@@ -1,0 +1,97 @@
+---
+import siteConfig from '../data/site-config.json';
+import affiliates from '../data/affiliates.json';
+
+interface Props {
+  brandId: string;
+  label?: string;
+  compact?: boolean;
+}
+
+const { brandId, label = '前往官方注册入口', compact = false } = Astro.props;
+const rec = affiliates.find((a) => a.brandId === brandId);
+const isEnabled = Boolean(
+  siteConfig.affiliatesEnabled &&
+    rec?.enabled &&
+    rec?.originalUrl &&
+    (rec.linkValidity === 'verified' || rec.displayPermission === 'owner_authorized')
+);
+---
+
+{rec && (
+  <div
+    class={`affiliate-box ${compact ? 'affiliate-compact' : ''}`}
+    data-affiliate-brand={brandId}
+    data-affiliate-enabled={isEnabled ? 'true' : 'false'}
+    data-affiliate-original-url={rec.originalUrl || ''}
+    data-pagefind-ignore="all"
+  >
+    {isEnabled && rec.originalUrl ? (
+      <div class="affiliate-live">
+        <div class="affiliate-live-row">
+          <a
+            href={rec.originalUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="btn btn-primary affiliate-outbound-link"
+            data-brand-id={brandId}
+          >
+            {label}
+          </a>
+          {rec.couponCode && (
+            <span class="badge badge-brand">资料优惠码：{rec.couponCode}</span>
+          )}
+        </div>
+        <p class="affiliate-disclosure">{rec.disclosureText}</p>
+      </div>
+    ) : (
+      <div class="affiliate-paused">
+        <div class="affiliate-paused-head">
+          <span class="badge badge-warn">
+            {rec.linkValidity === 'missing' ? '暂缺原始入口链接' : '历史归档或暂未启用'}
+          </span>
+          {rec.couponCode && <span class="badge badge-neutral">资料优惠码：{rec.couponCode}（待核）</span>}
+        </div>
+        <p class="affiliate-paused-text">
+          当前入口状态：<strong>{rec.linkValidity === 'missing' ? '原始资料未提供注册链接' : rec.linkValidity === 'invalid_format' ? '原始链接格式异常已暂停' : '该品牌为历史归档状态，推广入口已暂停'}</strong>。
+          为保障访问安全，此类品牌不开放直达外链。
+        </p>
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  .affiliate-box {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    background: #F8FAFD;
+  }
+  .affiliate-compact {
+    padding: 12px 14px;
+  }
+  .affiliate-live-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .affiliate-paused-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .affiliate-paused-text {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+  .affiliate-disclosure {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import { getEntry, render } from 'astro:content';
+import { buildFaqJsonLd } from '../lib/seo/meta';
+
+interface Props {
+  entryId: string;
+  headingId?: string;
+  includeFaqSchema?: boolean;
+}
+
+const { entryId, headingId = 'deep-handbook', includeFaqSchema = true } = Astro.props;
+const entry = await getEntry('clusters', entryId);
+if (!entry) {
+  throw new Error(`DeepGuideSection: missing cluster content entry "${entryId}"`);
+}
+const { Content, headings } = await render(entry);
+const h2Headings = headings.filter((h) => h.depth === 2);
+const faqs = entry.data.faqs || [];
+const faqJsonLd = includeFaqSchema && faqs.length > 0 ? buildFaqJsonLd(faqs) : null;
+---
+
+{faqJsonLd && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+)}
+
+<section class="deep-handbook-wrap" id={headingId} aria-labelledby={`${headingId}-title`}>
+  <div class="deep-handbook-header card">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <span class="badge badge-brand">核心百科与实战决策手册</span>
+      <span class="badge badge-neutral">更新日期：{entry.data.updatedAt}</span>
+      {h2Headings.length > 0 && <span class="badge badge-research tabular-nums">共 {h2Headings.length} 大核心章节</span>}
+    </div>
+    <h2 id={`${headingId}-title`} style="margin-bottom:8px;">{entry.data.sectionTitle}</h2>
+    {entry.data.sectionSubtitle && (
+      <p class="muted" style="margin-bottom:14px;font-size:15px;">{entry.data.sectionSubtitle}</p>
+    )}
+    {h2Headings.length > 0 && (
+      <nav class="deep-toc" aria-label="本手册章节导航" data-pagefind-ignore="all">
+        <div class="deep-toc-label">快速跳转章节：</div>
+        <div class="deep-toc-chips">
+          {h2Headings.map((h) => (
+            <a href={`#${h.slug}`} class="chip-link">{h.text}</a>
+          ))}
+          {faqs.length > 0 && <a href={`#${headingId}-faq`} class="chip-link">高频 AEO 问答（{faqs.length}）</a>}
+        </div>
+      </nav>
+    )}
+  </div>
+
+  <div class="card prose deep-handbook-body" style="margin-top:20px;">
+    <Content />
+  </div>
+
+  {faqs.length > 0 && (
+    <div class="card" id={`${headingId}-faq`} style="margin-top:20px;">
+      <h2 style="margin-bottom:14px;">专题高频追问（AEO 直接答案）</h2>
+      <div class="deep-faq-list">
+        {faqs.map((f) => (
+          <details class="deep-faq-item" open>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .deep-handbook-wrap {
+    margin-top: 32px;
+  }
+  .deep-toc {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+  .deep-toc-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+  }
+  .deep-toc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .deep-handbook-body :global(table) {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .deep-handbook-body :global(blockquote) {
+    margin: 18px 0;
+    padding: 14px 18px;
+    background: var(--color-warn-bg);
+    border-left: 4px solid var(--color-warn);
+    border-radius: 8px;
+    color: #7D460E;
+    font-size: 14.5px;
+  }
+  .deep-handbook-body :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+  .deep-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .deep-faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    background: #F8FAFD;
+  }
+  .deep-faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-text);
+  }
+  .deep-faq-item p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+</style>

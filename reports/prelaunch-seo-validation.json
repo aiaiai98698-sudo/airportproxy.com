@@ -1,0 +1,136 @@
+{
+  "auditedAt": "2026-12-23",
+  "specVersion": "V6.0 (2026-12-10)",
+  "targetDir": "artifacts/release",
+  "domain": "https://airportproxy.com/",
+  "pagesChecked": 115,
+  "sitemapUrlsCount": 113,
+  "gates": {
+    "A_contentIntegrityAndDepth": {
+      "status": "PASS",
+      "errors": [],
+      "protectedClusterCount": 39
+    },
+    "B_technicalSeoGeoAeo": {
+      "status": "PASS",
+      "errors": []
+    },
+    "C_internalLinksAssetsAffiliatesSearch": {
+      "status": "PASS",
+      "errors": [],
+      "affiliatesVerified": 34
+    },
+    "D_deploymentAndLocalMultiUa": {
+      "status": "PASS",
+      "errors": [],
+      "multiUaLocalMatrix": [
+        {
+          "endpoint": "/",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "text/html; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/brands/guangsuyun/",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "text/html; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/research/region-comparison/",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "text/html; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/robots.txt",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "text/plain; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/sitemap.xml",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "application/xml; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/llms.txt",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "text/plain; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/rss.xml",
+          "statuses": {
+            "StandardBrowser": 200,
+            "Googlebot-Sim": 200,
+            "bingbot-Sim": 200,
+            "Baiduspider-Sim": 200,
+            "YisouSpider-Sim": 200
+          },
+          "contentType": "application/xml; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        },
+        {
+          "endpoint": "/nonexistent-v6-404/",
+          "statuses": {
+            "StandardBrowser": 404,
+            "Googlebot-Sim": 404,
+            "bingbot-Sim": 404,
+            "Baiduspider-Sim": 404,
+            "YisouSpider-Sim": 404
+          },
+          "contentType": "text/html; charset=utf-8",
+          "identicalAcrossAllUAs": true
+        }
+      ],
+      "productionOnlineApache": "BLOCKED (awaiting-deployment)",
+      "searchPlatformVerification": {
+        "googleSearchConsole": "NOT_CONFIGURED (zero-placeholder env hook ready)",
+        "bingWebmasterTools": "NOT_CONFIGURED (zero-placeholder env hook & IndexNow dry-run ready)",
+        "baiduZiyuan": "NOT_CONFIGURED (zero-placeholder env hook ready)",
+        "shenmaUcQuark": "NOT_CONFIGURED (zero-placeholder env hook ready; confirm current portal rules before verification)"
+      }
+    }
+  },
+  "overallLocalGateStatus": "PASS",
+  "lifecycleStage": "awaiting-deployment",
+  "perUrlSampleCount": 115
+}

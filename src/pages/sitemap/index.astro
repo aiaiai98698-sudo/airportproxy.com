@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import brands from '../../data/brands.json';
+import clients from '../../data/clients.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: 'HTML 网站地图', path: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图｜机场代理（airportproxy.com）全站栏目索引"
+  description="机场代理（airportproxy.com）完整 HTML 网站地图，覆盖接入指南、6 大平台 28 款客户端、34 家品牌档案、地区性能研究、决策工具与四大扩展知识库。"
+  pathname="/sitemap/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>HTML 网站地图</h1>
+      <p>按主题集群完整列出全站有效静态页面，便于访客与维护审核逐页核查。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="grid-2">
+      <section class="card">
+        <h2>一、核心入口与接入指南</h2>
+        <ul>
+          <li><a href="/">首页｜机场代理（airportproxy.com）</a></li>
+          <li><a href="/guides/">代理接入指南总览</a></li>
+          <li><a href="/guides/proxy-vpn/">机场代理、VPN 与客户端区别</a></li>
+          <li><a href="/guides/subscription/">机场订阅原理与安全导入</a></li>
+          <li><a href="/guides/subscription-formats/">Clash YAML、sing-box JSON 与节点 URI</a></li>
+          <li><a href="/guides/system-proxy/">系统代理、TUN 与 DNS 模式</a></li>
+          <li><a href="/guides/device-compatibility/">多设备与跨平台兼容性</a></li>
+          <li><a href="/guides/payment-cycle/">月付、年付与一次性流量包成本</a></li>
+        </ul>
+
+        <h2 style="margin-top:24px;">二、网络技术、研究、故障与风险</h2>
+        <ul>
+          <li><a href="/network/">网络技术百科总览</a></li>
+          <li><a href="/network/protocols/">主流代理协议对比</a></li>
+          <li><a href="/network/routes/">IEPL、IPLC、BGP 与直连区别</a></li>
+          <li><a href="/research/">线路与性能研究总览</a></li>
+          <li><a href="/research/region-comparison/">同品牌五地区性能对照研究（16 家 / 80 记录）</a></li>
+          <li><a href="/research/methodology/">性能研究方法论与局限</a></li>
+          <li><a href="/research/historical-samples/">80 条历史性能样本总表</a></li>
+          <li><a href="/diagnosis/">故障排查中心</a></li>
+          <li><a href="/diagnosis/subscription-failed/">订阅失败 5 阶段排查</a></li>
+          <li><a href="/diagnosis/client-startup/">客户端无法启动排查</a></li>
+          <li><a href="/diagnosis/connection-timeout/">连接超时排查</a></li>
+          <li><a href="/risk/">机场风险与消费避坑</a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>三、推荐、套餐、交互工具与扩展知识库</h2>
+        <ul>
+          <li><a href="/recommend/">机场推荐与选型指南</a></li>
+          <li><a href="/recommend/rankings/">机场推荐排行榜（商业与客观分栏）</a></li>
+          <li><a href="/recommend/beginner/">新手入门机场选型</a></li>
+          <li><a href="/recommend/large-traffic/">大流量机场套餐选型</a></li>
+          <li><a href="/recommend/multiple-devices/">多设备与跨平台选型</a></li>
+          <li><a href="/plans/">套餐价格数据库（231 条价格行）</a></li>
+          <li><a href="/plans/value/">性价比同口径分析</a></li>
+          <li><a href="/tools/">决策工具合集</a></li>
+          <li><a href="/tools/access-check/">代理接入与兼容性检查器</a></li>
+          <li><a href="/tools/client-check/">客户端快速匹配器</a></li>
+          <li><a href="/tools/region-compare/">地区性能比较工具</a></li>
+          <li><a href="/tools/compare/">品牌横向比较工具</a></li>
+          <li><a href="/tools/plan-match/">套餐与现金预算匹配工具</a></li>
+          <li><a href="/tools/traffic/">流量与倍率计算器</a></li>
+          <li><a href="/ai/">AI 工具大全（45 项）</a></li>
+          <li><a href="/ai/short-drama/">AI 短剧与漫剧制作专题（40 项）</a></li>
+          <li><a href="/resources/">免费资源库（48 项）</a></li>
+          <li><a href="/software/">软件工具与实用教程（50 任务 / 48 主 ID）</a></li>
+        </ul>
+
+        <h2 style="margin-top:24px;">四、站点治理</h2>
+        <ul>
+          <li><a href="/about/">关于机场代理</a></li>
+          <li><a href="/about/editorial/">编辑方法与证据分级</a></li>
+          <li><a href="/about/disclosure/">商业披露与推广说明</a></li>
+          <li><a href="/about/privacy/">隐私与本地工具声明</a></li>
+          <li><a href="/search/">全站搜索</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>五、全部 34 家机场品牌档案</h2>
+      <div class="sitemap-chips">
+        {brands.map((b) => (
+          <a href={b.canonicalUrl} class="chip-link">#{String(b.displayOrder).padStart(2, '0')} {b.name}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>六、六大平台专题与全部 28 款代理客户端档案</h2>
+      <div class="sitemap-chips" style="margin-bottom:14px;">
+        <a href="/clients/" class="chip-link"><strong>客户端总览</strong></a>
+        <a href="/clients/windows/" class="chip-link">Windows 专题</a>
+        <a href="/clients/macos/" class="chip-link">macOS 专题</a>
+        <a href="/clients/android/" class="chip-link">Android 专题</a>
+        <a href="/clients/ios/" class="chip-link">iOS / iPadOS 专题</a>
+        <a href="/clients/linux/" class="chip-link">Linux 专题</a>
+        <a href="/clients/openwrt/" class="chip-link">OpenWrt 专题</a>
+      </div>
+      <div class="sitemap-chips">
+        {clients.map((c) => (
+          <a href={c.canonicalUrl} class="chip-link">{c.name}</a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sitemap-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

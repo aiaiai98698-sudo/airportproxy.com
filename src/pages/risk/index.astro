@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'risk-guide');
+if (!entry) throw new Error('Missing risk-guide');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="机场风险预警与消费避坑指南：首付陷阱、续费与隐私核查｜机场代理"
+  h1="机场风险与消费避坑：购前 8 维核查框架与止损工程手册"
+  description="不给品牌打无证据“安全分”，而是从运营证据、首次实付、续费退款、入口真实性、隐私边界与历史归档特征提供可落地的防踩坑与止损方法。"
+  answerFirst="机场代理属于高度依赖持续运维的网络订阅消费，任何平台都无法提供 100% 永不跑路的保证。最有效的避坑方式不是轻信“五星安全评分”，而是遵守四条硬纪律：首单尽量选低首付月付、识破“折合月价”掩盖的年付现金锁资、绝不共享账号或泄露订阅链接、以及将单次官网打不开与长期停止运营审慎区分。"
+  pathname="/risk/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '风险与避坑指南', path: '/risk/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="风险与避坑"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '月付、年付与一次性成本解析', href: '/guides/payment-cycle/' },
+    { label: '34 家品牌档案与冲突标注', href: '/brands/' },
+    { label: '套餐与预算匹配工具', href: '/tools/plan-match/' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

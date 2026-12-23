@@ -1,0 +1,35 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="商业披露与推广链接管理规范｜机场代理"
+  h1="商业披露与推广链接透明规范"
+  description="说明机场代理的商业推广机制、光速云第一主推展示边界、nofollow sponsored 规范以及关闭推广后的独立工具价值。"
+  answerFirst={'本站商业展示专区（如首页光速云专区及 15 家商业展示顺序）包含已获站长授权启用的推广入口，所有启用外链均严格保留原始链接并标注 rel="nofollow sponsored noopener" 与清晰佣金披露；缺失链接及历史归档品牌入口保持暂停。同时，全部交互工具与地区研究计算结果严格独立，关闭全部商业推广后不会发生任何变化。'}
+  pathname="/about/disclosure/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '关于本站', path: '/about/' },
+    { name: '商业披露', path: '/about/disclosure/' },
+  ]}
+  categoryLabel="商业披露"
+  relatedLinks={[
+    { label: '编辑方法与证据分级', href: '/about/editorial/' },
+    { label: '机场风险与消费避坑', href: '/risk/' },
+  ]}
+>
+  <h2>一、商业展示与客观评价分离原则</h2>
+  <ul>
+    <li>商业展示顺序仅作用于明确标注的商业展示区块，不代表速度第一、稳定性认证或安全背书。</li>
+    <li><a href="/tools/access-check/">代理接入检查器</a>、<a href="/tools/region-compare/">地区性能比较工具</a>、<a href="/tools/compare/">品牌横向比较</a>、<a href="/tools/plan-match/">套餐预算匹配</a>与<a href="/tools/traffic/">流量计算器</a>均由客观规则驱动，不受任何推广配置影响。</li>
+    <li>关闭全部商业推广开关后，用户仍可完整查阅全部 34 家品牌档案、28 款客户端、四大扩展知识库并运行全部工具。</li>
+  </ul>
+
+  <h2>二、推广链接技术规范</h2>
+  <ul>
+    <li>完整保留原始链接、Hash、推广代码、大小写与参数顺序，不擅自注入额外统计参数或隐藏跳转。</li>
+    <li>所有已核验并启用的推广外链均附加 <code>target="_blank"</code> 与 <code>rel="nofollow sponsored noopener"</code>，并在邻近可见位置标注：「含推广链接，通过链接注册可能为本站带来佣金。」</li>
+    <li>存在格式异常、多候选入口或归属未明的原始链接默认暂停展示，等待人工复核。</li>
+  </ul>
+</ArticleLayout>

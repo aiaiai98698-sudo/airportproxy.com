@@ -1,0 +1,69 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import plans from '../../../data/plans.json';
+
+const entry = await getEntry('clusters', 'recommend-large-traffic');
+if (!entry) throw new Error('Missing recommend-large-traffic');
+const { Content, headings } = await render(entry);
+
+const largePlans = plans
+  .filter((p) => p.sourceStatus !== 'historical' && p.billingCycle === 'monthly' && p.trafficScope === 'monthly_reset' && (p.trafficGb ?? 0) >= 500)
+  .sort((a, b) => (a.firstPayment ?? 9999) - (b.firstPayment ?? 9999))
+  .slice(0, 15);
+---
+
+<ArticleLayout
+  title="大流量机场套餐怎么选？500GB 以上月付档位与倍率核算｜机场代理"
+  h1="大流量机场套餐选型：先算倍率与真实有效流量"
+  description="对比资料库中每月 500GB 以上大流量月付套餐，解析节点倍率消耗、流媒体与大文件同步场景下的流量预算核算方法。"
+  answerFirst="大流量用户选套餐不能只看标称 GB 数，必须同时核实节点倍率（例如 2 倍倍率下 500GB 名义流量仅对应 250GB 实际传输）以及是否为每月重置。先用流量倍率计算器换算真实需求，再按同等月付口径对比每 GB 成本。"
+  pathname="/recommend/large-traffic/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '机场推荐', path: '/recommend/' },
+    { name: '大流量选型', path: '/recommend/large-traffic/' },
+  ]}
+  categoryLabel="场景选型"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '流量与倍率计算器', href: '/tools/traffic/', desc: '换算实际传输与计费倍率' },
+    { label: '套餐价格数据库', href: '/plans/', desc: '查看全部 231 条价格行' },
+  ]}
+>
+  <h2>一、大流量用户的 3 个核查重点</h2>
+  <ul>
+    <li><strong>全节点倍率</strong>：部分低价大流量套餐对高速专线节点标注 2x、3x 甚至 5x 倍率；购前须确认主力节点倍率。</li>
+    <li><strong>区分月重置与年度总量</strong>：例如某些“365 天 2000G”属于全年总量而非每月 2000GB，请勿误判。</li>
+    <li><strong>地区下载瓶颈</strong>：参考本站 <a href="/research/region-comparison/">同品牌地区性能对照研究</a>，非香港/新加坡地区（如日本、美国）在历史记录中的下载速度中位数显著低于香港。</li>
+  </ul>
+
+  <h2>二、每月 500GB 以上月付档位参考（资料记录，在售待核）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名称</th>
+          <th>首次实付</th>
+          <th>每月流量</th>
+          <th>档案入口</th>
+        </tr>
+      </thead>
+      <tbody class="tabular-nums">
+        {largePlans.map((p) => (
+          <tr>
+            <td><strong>{p.brandName}</strong></td>
+            <td>{p.planName}</td>
+            <td>¥{p.firstPayment}</td>
+            <td>{p.rawTraffic}</td>
+            <td><a href={`/brands/${p.brandId}/`}>查看详情 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <Content />
+</ArticleLayout>

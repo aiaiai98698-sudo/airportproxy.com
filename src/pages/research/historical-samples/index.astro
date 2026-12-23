@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../../components/DeepGuideSection.astro';
+import performance from '../../../data/performance.json';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '线路与性能研究', path: '/research/' },
+  { name: '80 条历史样本总表', path: '/research/historical-samples/' },
+];
+---
+
+<BaseLayout
+  title="16 家品牌 80 条五地区历史性能样本总表（2026-10-19）｜机场代理"
+  description="公开 16 家机场品牌在香港、台湾、新加坡、日本、美国共 80 条 2026-10-19 非晚高峰历史文字记录，供人工复核研究计算过程。"
+  pathname="/research/historical-samples/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>80 条五地区历史性能样本总表（2026-10-19）</h1>
+      <p>逐条核对自授权文档《推广机场品牌清单 V2.2》。所有记录均标记为 <code>historical</code>，仅作同品牌跨地区对照研究底表。</p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="notice notice-warn" style="margin-bottom:20px;">
+      未经公开许可，本站不提供原始私有 CSV 公开下载按钮；本页静态 HTML 表格仅供核对研究页复算结果，不代表当前速度。
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>地区</th>
+              <th>历史延迟 (ms)</th>
+              <th>历史下载 (Mbps)</th>
+              <th>标注日期</th>
+              <th>时段</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {performance.map((r, idx) => (
+              <tr>
+                <td>{idx + 1}</td>
+                <td><a href={`/brands/${r.brandId}/`}><strong>{r.brandName}</strong></a></td>
+                <td>{r.region}</td>
+                <td>{r.latencyMs} ms</td>
+                <td><strong>{r.downloadMbps} Mbps</strong></td>
+                <td>{r.observedAt}</td>
+                <td>{r.timeWindow}</td>
+                <td><span class="badge badge-warn">历史文字记录</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <DeepGuideSection entryId="research-historical-samples" headingId="historical-samples-handbook" />
+  </div>
+</BaseLayout>

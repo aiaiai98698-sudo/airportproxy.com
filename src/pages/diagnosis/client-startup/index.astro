@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('clusters', 'diagnosis-client-startup');
+if (!entry) throw new Error('Missing diagnosis-client-startup');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title="代理客户端无法启动怎么办？架构、端口占用与 TUN 服务权限排障手册｜机场代理"
+  h1="代理客户端无法启动的原因排查、端口清理与安全恢复手册"
+  description="针对 Windows、macOS 与 Linux 下代理客户端闪退、打不开、7890/7897 端口冲突、损坏配置复原及 TUN 虚拟网卡服务权限异常，提供可执行命令与撤销步骤。"
+  answerFirst="代理客户端无法启动绝大多数归因于四类本机环境问题：① 安装包与 CPU 架构不匹配（如 Intel Mac 误装 arm64 或 Windows x64/arm64 混装）；② 本地监听端口（7890/7897/10808）被残留内核进程或另一代理软件占用；③ 上次导入的损坏 YAML/JSON 配置引发内核崩溃退出；④ TUN 服务模式权限或企业 VPN 虚拟网卡冲突。严禁为强行启动来历不明软件而关闭系统安全防护。"
+  pathname="/diagnosis/client-startup/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '故障排查', path: '/diagnosis/' },
+    { name: '客户端无法启动', path: '/diagnosis/client-startup/' },
+  ]}
+  updatedAt={entry.data.updatedAt}
+  categoryLabel="故障诊断"
+  faqs={entry.data.faqs}
+  headings={headings}
+  relatedLinks={[
+    { label: '系统代理与 TUN 模式', href: '/guides/system-proxy/', desc: '理解系统代理与虚拟网卡权限边界' },
+    { label: 'Windows 客户端指南', href: '/clients/windows/', desc: '核对 Windows x64/arm64 官方源' },
+    { label: 'macOS 客户端指南', href: '/clients/macos/', desc: '区分 Apple Silicon 与 Intel 安装包' },
+  ]}
+>
+  <Content />
+</ArticleLayout>

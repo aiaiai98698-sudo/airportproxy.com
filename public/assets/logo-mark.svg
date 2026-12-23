@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="机场代理 AirportProxy Logo">
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="#2258D2"/>
+  <path d="M12 30 L19 19 L26 24 L32 14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="30" r="3.5" fill="#FFFFFF"/>
+  <circle cx="32" cy="14" r="3.5" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>

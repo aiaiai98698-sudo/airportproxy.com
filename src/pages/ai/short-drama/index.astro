@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import DeepGuideSection from '../../../components/DeepGuideSection.astro';
+import aiDrama from '../../../data/ai-short-drama.json';
+import aiTools from '../../../data/ai-tools.json';
+
+const aiToolIdSet = new Set(aiTools.map((x) => x.entityId));
+const AI_ID_ALIAS: Record<string, string> = {
+  'ai-canva': 'ai-canva-ai',
+  'ai-kling': 'ai-kling-ai',
+};
+function resolveAiAnchorId(primaryId: string): string | null {
+  const mapped = AI_ID_ALIAS[primaryId] || primaryId;
+  return aiToolIdSet.has(mapped) ? mapped : null;
+}
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: 'AI 工具大全', path: '/ai/' },
+  { name: 'AI 短剧与漫剧制作专题', path: '/ai/short-drama/' },
+];
+
+const stages = [...new Set(aiDrama.map((t) => t.stageCategory).filter(Boolean))];
+const reusedCount = aiDrama.filter((t) => t.reusedFromAi).length;
+
+const nineSteps = [
+  '1. 题材与剧本大纲（核对原创版权与改编授权）',
+  '2. 人物设定与角色视觉基准图（锁定服装、年龄与特征词）',
+  '3. 分镜脚本与景别节奏拆解（明确每镜时长与对白）',
+  '4. 静态关键帧与场景资产生成（统一画风与光照）',
+  '5. 图生视频 / 运镜镜头生成（记录抽卡重试次数）',
+  '6. 角色配音、口型对齐与音效音乐（核查声音/音乐授权）',
+  '7. 非线性剪辑、字幕与节奏精修',
+  '8. 画质放大与平台规格交付（横屏/竖屏与码率）',
+  '9. 发布前版权核查与平台 AI 生成内容合规标识',
+];
+---
+
+<BaseLayout
+  title="AI 短剧与 AI 漫剧制作工具大全（40 项）、九步工作流与成本估算｜机场代理"
+  description="完整收录 40 份 AI 短剧与漫剧制作工具档案（22 项复用 AI 主库实体），涵盖剧本、分镜、视频生成、配音、剪辑工作流、成本计算器及版权合规清单。"
+  pathname="/ai/short-drama/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge badge-brand">40 份短剧工具档案</span>
+        <span class="badge badge-research">复用主库实体 {reusedCount} 项</span>
+        <span class="badge badge-warn">整理日期 2026-12-11 · 未实测成片质量</span>
+      </div>
+      <h1>AI 短剧与 AI 漫剧制作专题（40 项工具）</h1>
+      <p>
+        同一产品复用 AI 工具主库实体 ID（严格区分不同产品/模型，如即梦与 Seedance、Flow 与 Veo 绝不错误合并）。内置九步制作工作流、透明成本估算器与版权标识检查清单。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <!-- 九步工作流 + 版权合规提醒 -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <section class="card">
+        <h2>一、AI 短剧 / 漫剧九步制作工作流</h2>
+        <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.8;">
+          {nineSteps.map((s) => <li>{s}</li>)}
+        </ol>
+      </section>
+      <section class="card">
+        <h2>二、版权、肖像、声音与 AI 内容标识合规底线</h2>
+        <div class="notice notice-warn" style="margin-bottom:12px;">
+          <strong>严禁侵权与非法素材：</strong>不得使用盗版小说剧本、未经授权的真人肖像或声音克隆、侵权影视搬运片段或破解共享账号。
+        </div>
+        <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.75;">
+          <li><strong>剧本与原著权</strong>：使用自有原创剧本或具备明确书面改编授权的作品。</li>
+          <li><strong>视觉与角色权</strong>：核查对应 AI 平台付费档位的商用授权条款（免费版常限非商用或带水印）。</li>
+          <li><strong>配音与音乐权</strong>：配音音色与背景音乐须具备合法商业许可，避免侵犯他人声音权。</li>
+          <li><strong>平台 AI 标识</strong>：按发行平台及适用法律法规如实添加「AI 生成」声明标识。</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- 交互式短剧制作成本估算器 -->
+    <section class="card" style="margin-bottom:24px;" aria-labelledby="drama-cost-heading">
+      <h2 id="drama-cost-heading">三、AI 短剧制作成本估算器（纯用户输入估算，非官方报价）</h2>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="form-group">
+          <label class="form-label" for="dc-episodes">总集数</label>
+          <input type="number" id="dc-episodes" min="1" value="10" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-shots">每集镜头数</label>
+          <input type="number" id="dc-shots" min="1" value="25" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-retry">平均抽卡重试倍率</label>
+          <input type="number" id="dc-retry" min="1" step="0.5" value="3" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-unit">单次生成估算费（元）</label>
+          <input type="number" id="dc-unit" min="0" step="0.1" value="0.8" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-sub">平台会员分摊（元）</label>
+          <input type="number" id="dc-sub" min="0" value="300" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-audio">配音与素材授权（元）</label>
+          <input type="number" id="dc-audio" min="0" value="150" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-hours">人工后期工时（小时）</label>
+          <input type="number" id="dc-hours" min="0" value="20" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dc-rate">人工时薪估算（元/时）</label>
+          <input type="number" id="dc-rate" min="0" value="80" />
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;">
+        <button type="button" id="dc-calc" class="btn btn-primary btn-sm">重新计算估算成本</button>
+        <button type="button" id="dc-reset" class="btn btn-outline btn-sm">重置默认假设</button>
+      </div>
+      <div id="dc-output" class="notice notice-info tabular-nums"></div>
+    </section>
+
+    <!-- 40 份短剧工具筛选聚合 -->
+    <div class="card-compact" data-pagefind-ignore="all" style="margin-bottom:20px;">
+      <div class="sd-filter-bar">
+        <input type="search" id="sd-search" placeholder="搜索短剧工具名、环节（剧本/分镜/视频/配音/剪辑）或任务…" aria-label="搜索短剧工具" />
+        <select id="sd-stage" aria-label="按制作环节筛选">
+          <option value="all">全部制作环节（{aiDrama.length} 项）</option>
+          {stages.map((st) => (
+            <option value={st}>{st}（{aiDrama.filter((t) => t.stageCategory === st).length}）</option>
+          ))}
+        </select>
+        <button type="button" id="sd-reset" class="btn btn-outline btn-sm">清空筛选</button>
+      </div>
+      <div id="sd-count" class="muted" style="font-size:13px;margin-top:8px;">共显示 {aiDrama.length} / {aiDrama.length} 项短剧制作工具</div>
+    </div>
+
+    <div class="grid-3" id="sd-grid">
+      {aiDrama.map((t) => (
+        <article
+          class="card-compact sd-card"
+          id={t.localId}
+          data-sd-card
+          data-stage={t.stageCategory}
+          data-text={`${t.name} ${t.stageCategory} ${t.productType} ${t.corePositioning} ${t.limitations} ${t.keywords.join(' ')}`.toLowerCase()}
+        >
+          <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="badge badge-brand">{t.stageCategory}</span>
+            {t.reusedFromAi && resolveAiAnchorId(t.primaryEntityId) ? (
+              <a href={`/ai/#${resolveAiAnchorId(t.primaryEntityId)}`} class="badge badge-research">复用主实体 {resolveAiAnchorId(t.primaryEntityId)}</a>
+            ) : t.reusedFromAi ? (
+              <span class="badge badge-research">关联实体 {t.primaryEntityId}</span>
+            ) : (
+              <span class="badge badge-neutral">独立垂直实体</span>
+            )}
+          </div>
+          <h3 style="font-size:17.5px;margin-bottom:4px;">{t.name}</h3>
+          <div class="muted" style="font-size:12.5px;margin-bottom:8px;">{t.code} · {t.productType || '垂直工具'}</div>
+          <p style="font-size:13.5px;margin-bottom:8px;">{t.corePositioning}</p>
+          <p class="muted" style="font-size:12.5px;margin-bottom:8px;"><strong>验证任务：</strong>{t.tutorialTask}</p>
+          <div class="limit-box"><strong>限制与权利：</strong>{t.limitations}</div>
+          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--color-border);">
+            <div class="muted" style="font-size:12px;">更新：{t.updatedAt} · {t.statusRaw?.slice(0, 26) || '资料记录'}</div>
+            {t.officialUrl && (
+              <a href={t.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;">
+                官方或候选入口 ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div id="sd-empty" class="notice notice-warn" hidden style="margin-top:20px;">未找到匹配的短剧制作工具，请重置筛选条件。</div>
+
+    <DeepGuideSection entryId="hub-ai-short-drama" headingId="short-drama-handbook" />
+  </div>
+</BaseLayout>
+
+<style>
+  .sd-filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 250px auto;
+    gap: 10px;
+  }
+  .sd-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .limit-box {
+    background: var(--color-warn-bg);
+    border: 1px solid var(--color-warn-border);
+    color: #7D460E;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 720px) {
+    .sd-filter-bar { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { calculateDramaCost } from '../../../lib/calculators/drama-cost';
+
+  const getNum = (id: string) => Number((document.getElementById(id) as HTMLInputElement | null)?.value ?? 0);
+  const outEl = document.getElementById('dc-output');
+
+  function runCost() {
+    if (!outEl) return;
+    const res = calculateDramaCost({
+      episodeCount: getNum('dc-episodes'),
+      shotsPerEpisode: getNum('dc-shots'),
+      retryFactor: getNum('dc-retry'),
+      costPerGenerationCny: getNum('dc-unit'),
+      subscriptionMonthlyCny: getNum('dc-sub'),
+      audioAndAssetsCny: getNum('dc-audio'),
+      manualHours: getNum('dc-hours'),
+      hourlyRateCny: getNum('dc-rate'),
+    });
+    if (!res.valid) {
+      outEl.className = 'notice notice-danger';
+      outEl.textContent = res.errorMessage || '输入有误';
+      return;
+    }
+    outEl.className = 'notice notice-info tabular-nums';
+    outEl.innerHTML = `<strong>估算总成本：¥${res.totalEstimatedCny}</strong>（单集约 ¥${res.costPerEpisodeCny}）｜总镜头 ${res.totalShots} 个，含抽卡共 ${res.totalGenerations} 次生成（生成费 ¥${res.generationCostCny}＋会员与素材 ¥${res.directToolsCostCny - res.generationCostCny}＋人工 ¥${res.laborCostCny}）。<br><small>${res.disclaimer}</small>`;
+  }
+
+  document.getElementById('dc-calc')?.addEventListener('click', runCost);
+  document.getElementById('dc-reset')?.addEventListener('click', () => {
+    const defaults: Record<string, string> = {
+      'dc-episodes': '10', 'dc-shots': '25', 'dc-retry': '3', 'dc-unit': '0.8',
+      'dc-sub': '300', 'dc-audio': '150', 'dc-hours': '20', 'dc-rate': '80',
+    };
+    for (const [k, v] of Object.entries(defaults)) {
+      const el = document.getElementById(k) as HTMLInputElement | null;
+      if (el) el.value = v;
+    }
+    runCost();
+  });
+  runCost();
+
+  // Filter 40 cards
+  const qEl = document.getElementById('sd-search') as HTMLInputElement | null;
+  const sEl = document.getElementById('sd-stage') as HTMLSelectElement | null;
+  const rEl = document.getElementById('sd-reset');
+  const cntEl = document.getElementById('sd-count');
+  const emptyEl = document.getElementById('sd-empty');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-sd-card]')];
+
+  function filterSd() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const st = sEl?.value || 'all';
+    let shown = 0;
+    for (const card of cards) {
+      const vis = (!q || (card.dataset.text || '').includes(q)) && (st === 'all' || card.dataset.stage === st);
+      card.hidden = !vis;
+      if (vis) shown++;
+    }
+    if (cntEl) cntEl.textContent = `共显示 ${shown} / ${cards.length} 项短剧制作工具`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+  qEl?.addEventListener('input', filterSd);
+  sEl?.addEventListener('change', filterSd);
+  rEl?.addEventListener('click', () => {
+    if (qEl) qEl.value = '';
+    if (sEl) sEl.value = 'all';
+    filterSd();
+  });
+</script>

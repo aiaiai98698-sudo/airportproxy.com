@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策工具', path: '/tools/' },
+  { name: '套餐与预算匹配工具', path: '/tools/plan-match/' },
+];
+---
+
+<BaseLayout
+  title="机场套餐与现金预算匹配工具：严格按首次实付筛选｜机场代理"
+  description="按首次实际支付现金、付款周期与流量周期精准筛选 231 条机场套餐；10 元预算绝不误匹配 99 元年付，一次性流量包不冒充每月重置。"
+  pathname="/tools/plan-match/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>套餐与预算匹配工具（真实首次付款口径）</h1>
+      <p>
+        杜绝“折合几元/月”的预算错配：您的现金预算只与套餐首次实付金额比较；勾选每月流量需求时自动排除一次性流量包与年度总量包。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="card" style="margin-bottom:24px;">
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="form-group">
+          <label class="form-label" for="pm-budget">首次实际付款预算上限（元）</label>
+          <input type="number" id="pm-budget" min="0" step="5" value="30" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pm-cycle">付款周期</label>
+          <select id="pm-cycle">
+            <option value="all">全部周期（按真实首付过滤）</option>
+            <option value="monthly">仅月付</option>
+            <option value="annual">仅年付</option>
+            <option value="onetime">仅一次性流量包</option>
+            <option value="quarterly">仅季付</option>
+            <option value="semiannual">仅半年付</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pm-monthly-gb">每月重置流量下限（GB，可选）</label>
+          <input type="number" id="pm-monthly-gb" min="0" step="20" value="100" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pm-hist">历史归档品牌记录</label>
+          <select id="pm-hist">
+            <option value="separate">单列在底部展示</option>
+            <option value="hide">隐藏历史归档</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="pm-preset-10" class="btn btn-outline btn-sm">测试 10 元低预算边界</button>
+        <button type="button" id="pm-preset-150" class="btn btn-outline btn-sm">测试 150 元含一次性包</button>
+        <button type="button" id="pm-reset" class="btn btn-secondary btn-sm">重置默认条件</button>
+      </div>
+    </div>
+
+    <div id="pm-output" aria-live="polite"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import plansData from '../../../data/plans-lite.json';
+  import { matchPlans, type PlanMatchQuery } from '../../../lib/calculators/plans';
+  import { trackLocalEvent } from '../../../lib/search/events';
+
+  const budgetEl = document.getElementById('pm-budget') as HTMLInputElement;
+  const cycleEl = document.getElementById('pm-cycle') as HTMLSelectElement;
+  const monthGbEl = document.getElementById('pm-monthly-gb') as HTMLInputElement;
+  const histEl = document.getElementById('pm-hist') as HTMLSelectElement;
+  const outEl = document.getElementById('pm-output')!;
+
+  function render() {
+    const res = matchPlans(plansData, {
+      maxFirstPayment: Number(budgetEl.value),
+      billingCycle: cycleEl.value as PlanMatchQuery['billingCycle'],
+      minMonthlyTrafficGb: Number(monthGbEl.value) || 0,
+      includeHistorical: histEl.value === 'separate',
+    });
+
+    if (!res.valid) {
+      outEl.innerHTML = `<div class="notice notice-danger">${res.errorMessage}</div>`;
+      return;
+    }
+
+    const renderTable = (rows: typeof res.matchedCurrentRecords) =>
+      rows.length === 0
+        ? '<p class="muted">当前条件下无匹配记录。</p>'
+        : `<div class="table-wrap"><table class="tabular-nums"><thead><tr><th>品牌</th><th>套餐</th><th>周期</th><th>首次实付</th><th>流量</th><th>重置口径</th></tr></thead><tbody>
+          ${rows
+            .map(
+              (p) => `<tr>
+                <td><a href="/brands/${p.brandId}/"><strong>${p.brandName}</strong></a></td>
+                <td>${p.planName}</td>
+                <td>${p.rawCycle || p.billingCycle}</td>
+                <td><strong>¥${p.firstPayment}</strong></td>
+                <td>${p.rawTraffic || 'null'}</td>
+                <td>${p.rawPeriod || p.trafficScope}</td>
+              </tr>`
+            )
+            .join('')}
+          </tbody></table></div>`;
+
+    outEl.innerHTML = `
+      <div class="notice notice-info" style="margin-bottom:16px;">${res.excludedReasonNote}</div>
+      <div class="card" style="margin-bottom:20px;">
+        <h2>常规资料匹配结果（${res.matchedCurrentRecords.length} 条，在售均待核实）</h2>
+        ${renderTable(res.matchedCurrentRecords)}
+      </div>
+      ${
+        histEl.value === 'separate'
+          ? `<div class="card">
+              <h2>历史归档品牌单列结果（${res.matchedHistoricalRecords.length} 条，仅留档参考）</h2>
+              ${renderTable(res.matchedHistoricalRecords)}
+            </div>`
+          : ''
+      }`;
+
+    trackLocalEvent('plan_tool_completed', {
+      budget: Number(budgetEl.value),
+      matched: res.matchedCurrentRecords.length,
+    });
+  }
+
+  [budgetEl, monthGbEl].forEach((el) => el.addEventListener('input', render));
+  [cycleEl, histEl].forEach((el) => el.addEventListener('change', render));
+
+  document.getElementById('pm-preset-10')?.addEventListener('click', () => {
+    budgetEl.value = '10';
+    cycleEl.value = 'all';
+    monthGbEl.value = '0';
+    render();
+  });
+  document.getElementById('pm-preset-150')?.addEventListener('click', () => {
+    budgetEl.value = '150';
+    cycleEl.value = 'onetime';
+    monthGbEl.value = '0';
+    render();
+  });
+  document.getElementById('pm-reset')?.addEventListener('click', () => {
+    budgetEl.value = '30';
+    cycleEl.value = 'all';
+    monthGbEl.value = '100';
+    histEl.value = 'separate';
+    render();
+  });
+
+  render();
+</script>

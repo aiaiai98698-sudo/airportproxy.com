@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '决策与核查工具', path: '/tools/' },
+];
+
+const tools = [
+  {
+    name: '代理接入与兼容性检查器',
+    href: '/tools/access-check/',
+    badge: '核心专属工具',
+    desc: '按 6 层（系统/架构 → 客户端 → 订阅格式 → 品牌订阅 → 套餐并发 → 证据与未知项）逐项核查，支持本地下载检查清单，绝不索取真实订阅链接。',
+  },
+  {
+    name: '地区性能比较工具',
+    href: '/tools/region-compare/',
+    badge: '可复算研究工具',
+    desc: '任选 16 家历史样本品牌与基准/对照地区，支持一键交换地区、计算下载比例与延迟差，以及自定义双地区下载门槛。',
+  },
+  {
+    name: '品牌横向比较工具',
+    href: '/tools/compare/',
+    badge: '2–4 家对照',
+    desc: '自由选择 2 至 4 家品牌，客观对照首次实付、付款周期、流量、客户端条件、历史记录、冲突注记与待核项。',
+  },
+  {
+    name: '套餐与预算匹配工具',
+    href: '/tools/plan-match/',
+    badge: '真实首付口径',
+    desc: '按首次实际支付现金筛选 231 条套餐，严格禁止月均折算冒充低首付或一次性总量冒充月度重置。',
+  },
+  {
+    name: '流量与倍率计算器',
+    href: '/tools/traffic/',
+    badge: '倍率不重复乘',
+    desc: '清晰区分「实际传输量」与「已计费倍率用量」，估算剩余额度并遵循未知周期不编造重置日原则。',
+  },
+  {
+    name: '客户端快速匹配器',
+    href: '/tools/client-check/',
+    badge: '28 款客户端筛选',
+    desc: '根据操作系统与订阅格式快速定位合法官方客户端档案，并一键带入完整 6 层兼容性检查器。',
+  },
+];
+---
+
+<BaseLayout
+  title="代理接入与消费决策工具合集（6 款本地计算工具）｜机场代理"
+  description="提供代理接入与兼容性检查器、地区性能对照、品牌横向比较、实付预算匹配、流量倍率计算及客户端匹配工具；纯本地运行，不受商业推广配置影响。"
+  pathname="/tools/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>代理接入与消费决策工具合集</h1>
+      <p>
+        所有工具均基于本地结构化数据库在浏览器端独立运行，不调用未经授权的外部 API，绝不收集您的真实订阅链接或账号，且完全独立于商业推广开关。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="grid-3">
+      {tools.map((t) => (
+        <a href={t.href} class="card" style="color:var(--color-text);display:flex;flex-direction:column;">
+          <span class="badge badge-brand" style="align-self:flex-start;margin-bottom:10px;">{t.badge}</span>
+          <h2 style="font-size:20px;margin-bottom:8px;">{t.name}</h2>
+          <p class="muted" style="font-size:14px;flex:1;">{t.desc}</p>
+          <span style="color:var(--color-brand);font-weight:600;">打开工具 →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

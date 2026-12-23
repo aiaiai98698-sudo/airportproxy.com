@@ -1,0 +1,36 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import siteConfig from '../../data/site-config.json';
+---
+
+<ArticleLayout
+  title="关于机场代理（airportproxy.com）｜独立定位与站长联系｜机场代理"
+  h1="关于机场代理（AirportProxy）"
+  description="了解机场代理（airportproxy.com）的站点主张、三大内容体系、数据来源原则及站长纠错联系方式。"
+  answerFirst="机场代理（airportproxy.com）是以“先弄清接入条件，再选择适合的机场”为主张的独立中文技术知识与消费决策门户。本站不运营任何机场节点、不代售账号、也不代表任何被收录品牌客服。"
+  pathname="/about/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '关于本站', path: '/about/' },
+  ]}
+  categoryLabel="站点说明"
+  relatedLinks={[
+    { label: '编辑方法与证据分级', href: '/about/editorial/' },
+    { label: '商业披露与推广说明', href: '/about/disclosure/' },
+    { label: '隐私与本地工具声明', href: '/about/privacy/' },
+  ]}
+>
+  <h2>一、本站解决什么核心问题？</h2>
+  <p>
+    在购买任何网络订阅服务前，用户真正需要先弄清的是：自己的操作系统、CPU 架构、客户端软件、订阅格式、网络条件、流量倍率与首次实付预算，是否与准备选择的服务匹配？本站围绕这一问题建立三大内容体系（教程与排障、品牌与地区研究、消费决策工具）与四类扩展知识库（AI 工具、AI 短剧、免费资源、软件实用教程）。
+  </p>
+
+  <h2>二、站长联系与编辑纠错</h2>
+  <p>
+    如发现资料勘误、链接失效、品牌价格变动或版权归属问题，请通过以下唯一官方通道联系站长：
+  </p>
+  <ul>
+    <li>站长 Telegram：<a href={siteConfig.webmasterTgUrl} target="_blank" rel="noopener noreferrer">{siteConfig.webmasterTg}</a></li>
+    <li><strong>重要边界</strong>：该联系方式仅用于机场代理（<code>airportproxy.com</code>）本站的编辑纠错与站点沟通，<strong>绝非任何机场服务商的品牌客服或售后通道</strong>。</li>
+  </ul>
+</ArticleLayout>

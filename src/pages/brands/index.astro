@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import DeepGuideSection from '../../components/DeepGuideSection.astro';
+import brands from '../../data/brands.json';
+import { buildItemListJsonLd } from '../../lib/seo/meta';
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '品牌评测与档案', path: '/brands/' },
+];
+
+const commercialBrands = brands.filter((b) => b.displayOrder <= 15);
+const otherBrands = brands.filter((b) => b.displayOrder > 15);
+
+const itemListJsonLd = buildItemListJsonLd({
+  name: '机场品牌数据库（34 家收录档案）',
+  pathname: '/brands/',
+  items: brands.map((b) => ({ name: b.name, path: b.canonicalUrl })),
+});
+---
+
+<BaseLayout
+  title="机场品牌评测与 34 家机场品牌大全｜客户端兼容与套餐档案｜机场代理"
+  description="完整收录 34 家机场品牌档案（15 家商业展示序与 19 家其他收录），提供原始套餐首付、客户端与订阅条件、历史地区性能资料及已知冲突透明标注。"
+  pathname="/brands/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={itemListJsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1>机场品牌评测与 34 家品牌档案库</h1>
+      <p>
+        完整登记 15 家指定商业展示品牌与 19 家其他收录品牌（含 4 家历史归档）。每份档案明确区分用户提供资料、历史记录与资料冲突，绝不虚构实时在售或长期实测体验。
+      </p>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="notice notice-info" style="margin-bottom:20px;">
+      <strong>排序与独立性声明：</strong>第一区块严格按授权资料顺序展示 15 家商业展示品牌（首推光速云）；客观横向对比与预算筛选请使用
+      <a href="/tools/compare/">品牌横向比较工具</a> 或 <a href="/tools/plan-match/">套餐预算匹配工具</a>，其计算不受任何推广排序影响。
+    </div>
+
+    <div class="card-compact filter-bar" data-pagefind-ignore="all" style="margin-bottom:24px;">
+      <div class="filter-controls">
+        <input type="search" id="brand-search" placeholder="搜索品牌名称、协议（如 VLESS/Trojan）或研究方向…" aria-label="筛选品牌" />
+        <select id="brand-filter" aria-label="按条件筛选品牌">
+          <option value="all">全部 34 家品牌</option>
+          <option value="commercial">商业展示序（15 家）</option>
+          <option value="other">其他收录档案（19 家）</option>
+          <option value="speed">含 2026-10-19 五地区历史记录（16 家）</option>
+          <option value="onetime">含一次性流量包记录</option>
+          <option value="conflict">存在已知资料差异/冲突</option>
+          <option value="historical">历史归档品牌（4 家）</option>
+        </select>
+        <button type="button" id="brand-reset" class="btn btn-outline btn-sm">重置筛选</button>
+      </div>
+      <div id="brand-count-status" class="muted" style="font-size:13px;margin-top:8px;">共显示 34 家品牌</div>
+    </div>
+
+    <h2 style="margin-bottom:14px;">一、指定商业展示品牌（15 家）</h2>
+    <div class="grid-3 brand-grid" id="brands-commercial-grid">
+      {commercialBrands.map((b) => (
+        <article
+          class="card-compact brand-card"
+          data-brand-item
+          data-name={b.name.toLowerCase()}
+          data-text={`${b.name} ${b.researchFocus} ${b.protocols.join(' ')} ${b.routes.join(' ')}`.toLowerCase()}
+          data-tier="commercial"
+          data-speed={b.hasHistoricalSpeed ? 'yes' : 'no'}
+          data-onetime={b.hasOnetimePlan ? 'yes' : 'no'}
+          data-conflict={b.conflictNotes.length > 0 ? 'yes' : 'no'}
+          data-historical={b.isHistoricalArchive ? 'yes' : 'no'}
+        >
+          <div class="brand-card-top">
+            <span class="order-num tabular-nums">#{String(b.displayOrder).padStart(2, '0')}</span>
+            <StatusBadge status={b.commercialTier} />
+            {b.conflictNotes.length > 0 && <StatusBadge status="conflict" label="含差异注记" />}
+          </div>
+          <h3><a href={b.canonicalUrl}>{b.name}</a></h3>
+          <p class="muted" style="font-size:13.5px;margin-bottom:10px;">{b.researchFocus}</p>
+          <div class="brand-meta tabular-nums">
+            <span>套餐记录：{b.planCount} 档</span>
+            <span>月付起：{b.minFirstPaymentMonthly !== null ? `¥${b.minFirstPaymentMonthly}` : '待核'}</span>
+            <span>年付起：{b.minFirstPaymentAnnual !== null ? `¥${b.minFirstPaymentAnnual}` : '无/待核'}</span>
+          </div>
+          <div class="brand-tags">
+            {b.protocols.slice(0, 3).map((p) => <span class="badge badge-neutral">{p}</span>)}
+            {b.hasHistoricalSpeed && <span class="badge badge-research">含5区历史记录</span>}
+          </div>
+          <a href={b.canonicalUrl} class="btn btn-outline btn-sm" style="width:100%;margin-top:12px;">
+            {b.brandId === 'guangsuyun' ? '查看旗舰深度评测 →' : '查看品牌档案 →'}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <h2 style="margin-top:36px;margin-bottom:14px;">二、其他收录品牌与历史归档（19 家）</h2>
+    <div class="grid-3 brand-grid" id="brands-other-grid">
+      {otherBrands.map((b) => (
+        <article
+          class="card-compact brand-card"
+          data-brand-item
+          data-name={b.name.toLowerCase()}
+          data-text={`${b.name} ${b.researchFocus} ${b.protocols.join(' ')} ${b.routes.join(' ')}`.toLowerCase()}
+          data-tier="other"
+          data-speed={b.hasHistoricalSpeed ? 'yes' : 'no'}
+          data-onetime={b.hasOnetimePlan ? 'yes' : 'no'}
+          data-conflict={b.conflictNotes.length > 0 ? 'yes' : 'no'}
+          data-historical={b.isHistoricalArchive ? 'yes' : 'no'}
+        >
+          <div class="brand-card-top">
+            <span class="order-num tabular-nums">#{String(b.displayOrder).padStart(2, '0')}</span>
+            <StatusBadge status={b.isHistoricalArchive ? 'historical' : 'catalog_other'} />
+            {b.conflictNotes.length > 0 && !b.isHistoricalArchive && <StatusBadge status="conflict" label="含差异注记" />}
+          </div>
+          <h3><a href={b.canonicalUrl}>{b.name}</a></h3>
+          <p class="muted" style="font-size:13.5px;margin-bottom:10px;">{b.researchFocus}</p>
+          <div class="brand-meta tabular-nums">
+            <span>套餐记录：{b.planCount} 档</span>
+            <span>月付起：{b.minFirstPaymentMonthly !== null ? `¥${b.minFirstPaymentMonthly}` : '待核'}</span>
+            <span>年付起：{b.minFirstPaymentAnnual !== null ? `¥${b.minFirstPaymentAnnual}` : '无/待核'}</span>
+          </div>
+          <div class="brand-tags">
+            {b.protocols.slice(0, 3).map((p) => <span class="badge badge-neutral">{p}</span>)}
+            {b.hasHistoricalSpeed && <span class="badge badge-research">含5区历史记录</span>}
+          </div>
+          <a href={b.canonicalUrl} class="btn btn-outline btn-sm" style="width:100%;margin-top:12px;">查看品牌档案 →</a>
+        </article>
+      ))}
+    </div>
+
+    <div id="brand-empty" class="notice notice-warn" hidden style="margin-top:20px;">
+      未找到匹配条件的品牌，请清空关键词或切换筛选条件。
+    </div>
+
+    <DeepGuideSection entryId="brands-hub" headingId="brands-hub-handbook" />
+  </div>
+</BaseLayout>
+
+<style>
+  .filter-controls {
+    display: grid;
+    grid-template-columns: 1fr 260px auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .order-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-muted);
+  }
+  .brand-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .brand-card h3 a {
+    color: var(--color-text);
+  }
+  .brand-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--color-text);
+    background: #F8FAFD;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .brand-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+  @media (max-width: 720px) {
+    .filter-controls { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const searchEl = document.getElementById('brand-search') as HTMLInputElement | null;
+  const filterEl = document.getElementById('brand-filter') as HTMLSelectElement | null;
+  const resetEl = document.getElementById('brand-reset');
+  const statusEl = document.getElementById('brand-count-status');
+  const emptyEl = document.getElementById('brand-empty');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-brand-item]')];
+
+  function applyFilter() {
+    const q = (searchEl?.value || '').trim().toLowerCase();
+    const f = filterEl?.value || 'all';
+    let visible = 0;
+    for (const card of cards) {
+      const txt = card.dataset.text || '';
+      const matchQ = !q || txt.includes(q);
+      let matchF = true;
+      if (f === 'commercial') matchF = card.dataset.tier === 'commercial';
+      else if (f === 'other') matchF = card.dataset.tier === 'other';
+      else if (f === 'speed') matchF = card.dataset.speed === 'yes';
+      else if (f === 'onetime') matchF = card.dataset.onetime === 'yes';
+      else if (f === 'conflict') matchF = card.dataset.conflict === 'yes';
+      else if (f === 'historical') matchF = card.dataset.historical === 'yes';
+      const show = matchQ && matchF;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    if (statusEl) statusEl.textContent = `共显示 ${visible} / ${cards.length} 家品牌`;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  }
+
+  searchEl?.addEventListener('input', applyFilter);
+  filterEl?.addEventListener('change', applyFilter);
+  resetEl?.addEventListener('click', () => {
+    if (searchEl) searchEl.value = '';
+    if (filterEl) filterEl.value = 'all';
+    applyFilter();
+  });
+</script>

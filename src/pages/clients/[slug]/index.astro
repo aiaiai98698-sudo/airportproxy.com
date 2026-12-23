@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import DeepEntitySection from '../../../components/DeepEntitySection.astro';
+import clients from '../../../data/clients.json';
+import { buildSoftwareAppJsonLd, buildFaqJsonLd } from '../../../lib/seo/meta';
+
+export function getStaticPaths() {
+  return clients.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const clientFaqs: { question: string; answer: string }[] = client.faqs || [];
+const relatedClients = clients.filter((c) => client.relatedClientIds.includes(c.clientId));
+
+const breadcrumbs = [
+  { name: '首页', path: '/' },
+  { name: '客户端大全', path: '/clients/' },
+  { name: client.name, path: client.canonicalUrl },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  buildSoftwareAppJsonLd({
+    name: client.name,
+    description: client.metaDescription || client.answerFirst,
+    pathname: client.canonicalUrl,
+    operatingSystems: client.platforms,
+  }),
+];
+if (clientFaqs.length > 0) {
+  jsonLd.push(buildFaqJsonLd(clientFaqs));
+}
+---
+
+<BaseLayout
+  title={`${client.seoTitle}｜机场代理`}
+  description={client.metaDescription || client.answerFirst}
+  pathname={client.canonicalUrl}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} dark />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge badge-brand">客户端独立档案 #{String(client.order).padStart(2, '0')}</span>
+        <StatusBadge status={client.evidenceStatus} label="客户端知识库 V2.0" />
+      </div>
+      <h1>{client.h1}</h1>
+      <p>{client.metaDescription || client.answerFirst}</p>
+      <div style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#94A3B8;">
+        <span>资料检查日期：<time datetime={client.checkedAt}>{client.checkedAt}</time></span>
+        <span>适用平台：{client.platformRaw}</span>
+        <span>授权/费用：{client.pricing}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container section-tight">
+    <div class="answer-first">
+      <div class="answer-first-label">档案速答（Answer-First）</div>
+      <p style="margin:0;">{client.answerFirst}</p>
+    </div>
+
+    <div class="client-shell">
+      <article class="client-main">
+        <section class="card prose">
+          <h2>一、实体参数与官方入口核验</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th style="width:180px;">客户端名称 / ID</th><td><strong>{client.name}</strong>（<code>{client.clientId}</code>）</td></tr>
+                <tr><th>软件分类</th><td>{client.category === 'router_plugin' ? 'OpenWrt / 路由器插件' : '第三方通用图形客户端'}</td></tr>
+                <tr><th>资料记载平台</th><td>{client.platformRaw}</td></tr>
+                <tr><th>常见设备架构</th><td>{client.architecture.join('、') || '以官方发布为准'}</td></tr>
+                <tr><th>最低系统要求</th><td>{client.minOS}</td></tr>
+                <tr><th>关联网络内核</th><td>{client.core.join('、') || '见官方说明'}</td></tr>
+                <tr><th>常见协议范围</th><td>{client.protocols.join('、') || '依具体版本与内核'}</td></tr>
+                <tr><th>常见配置/订阅格式</th><td>{client.configFormats.join('、') || '待核实'}</td></tr>
+                <tr><th>许可与收费口径</th><td>{client.license}｜{client.pricing}</td></tr>
+                <tr><th>地区与商店说明</th><td>{client.region}</td></tr>
+                <tr>
+                  <th>核验官方入口</th>
+                  <td>
+                    {client.officialEntry ? (
+                      <a href={client.officialEntry} target="_blank" rel="noopener noreferrer">{client.officialEntry} ↗</a>
+                    ) : (
+                      <span>待人工核验官方来源</span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:14px;"><strong>功能事实与研究重点：</strong>{client.factsNote}。独立研究方向：{client.researchFocus}。</p>
+        </section>
+
+        <section class="card prose" style="margin-top:24px;">
+          <h2>二、兼容性边界与安装前必核条件</h2>
+          <p>{client.limitations}</p>
+          <ul>
+            <li><strong>软件与服务分离</strong>：安装 {client.name} 本身不附带任何节点服务；同样，购买机场套餐也不必然包含收费客户端授权。</li>
+            <li><strong>协议不等同订阅格式</strong>：即使机场服务支持 VLESS / Trojan，也必须确认其下发的配置格式（如 {client.configFormats.join(' / ')}）能被当前版本 {client.name} 正确解析。</li>
+            <li><strong>版本与校验安全</strong>：仅从上方官方入口获取安装包，不要下载第三方搬运包、破解软件或关闭系统安全保护。</li>
+          </ul>
+          {client.geoRelations && (
+            <div class="notice notice-info" style="margin-top:14px;">
+              <strong>GEO 实体关系摘要：</strong>{client.geoRelations}
+            </div>
+          )}
+        </section>
+
+        {clientFaqs.length > 0 && (
+          <section class="card" style="margin-top:24px;">
+            <h2>三、{client.name} 常见问题（AEO 问答）</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              {clientFaqs.map((f) => (
+                <details class="faq-box" open>
+                  <summary>{f.question}</summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <DeepEntitySection entryId={`client-${client.clientId}`} />
+      </article>
+
+      <aside class="client-aside" data-pagefind-ignore="all">
+        <div class="card-compact" style="margin-bottom:16px;">
+          <h3>带入兼容性检查器</h3>
+          <p class="muted" style="font-size:13.5px;">使用 6 层检查引擎核对 {client.name} 与您的操作系统、订阅格式及目标机场的匹配条件。</p>
+          <a
+            href={`/tools/access-check/?os=${client.platforms[0] || 'windows'}&client=${client.clientId}&format=unknown&brand=guangsuyun`}
+            class="btn btn-primary btn-sm"
+            style="width:100%;"
+          >
+            检测 {client.name} 兼容性
+          </a>
+        </div>
+
+        <div class="card-compact" style="margin-bottom:16px;">
+          <h3>所属平台专题</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {client.platforms.map((p) => (
+              <a href={`/clients/${p}/`} class="chip-link">{p} 专题 →</a>
+            ))}
+          </div>
+        </div>
+
+        {relatedClients.length > 0 && (
+          <div class="card-compact">
+            <h3>同平台可比客户端</h3>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px;">
+              {relatedClients.map((rc) => (
+                <li><a href={rc.canonicalUrl}>{rc.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .client-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 24px;
+    align-items: start;
+  }
+  .client-aside { position: sticky; top: 104px; }
+  .faq-box {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    background: #F8FAFD;
+  }
+  .faq-box summary { font-weight: 700; cursor: pointer; }
+  .faq-box p { margin: 8px 0 0; font-size: 14.5px; color: var(--color-muted); }
+  @media (max-width: 980px) {
+    .client-shell { grid-template-columns: 1fr; }
+    .client-aside { position: static; }
+  }
+</style>
